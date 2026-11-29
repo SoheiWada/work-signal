@@ -7389,10 +7389,12 @@
   },
   "20261126-ai-financing-financial-stability-central-banks": {
     "threads": {
-      "status": "attempting",
-      "updated_at": "2026-11-29T02:18:53+00:00",
+      "status": "published",
+      "updated_at": "2026-11-29T02:18:58+00:00",
       "stage": "publish_requested",
-      "container_id": "18136587571690068"
+      "container_id": "18136587571690068",
+      "remote_id": "18282723499306126",
+      "permalink": "https://www.threads.com/@work_signal_japan/post/DgTvX1JGtyO"
     }
   }
 }

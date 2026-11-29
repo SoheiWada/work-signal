@@ -7987,10 +7987,12 @@
   },
   "20261125-fcc-spacex-starmind-orbital-data-center": {
     "threads": {
-      "status": "attempting",
-      "updated_at": "2026-11-29T12:26:14+00:00",
+      "status": "published",
+      "updated_at": "2026-11-29T12:26:16+00:00",
       "stage": "publish_requested",
-      "container_id": "18106132046373118"
+      "container_id": "18106132046373118",
+      "remote_id": "18106132046373118",
+      "permalink": "https://www.threads.com/@work_signal_japan/post/DgU04Ewlvcf"
     }
   }
 }

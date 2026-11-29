@@ -1,5 +1,44 @@
 [
   {
+    "id": "20261120-cisco-expressway-unauthenticated-root-rce-cve-2026-76466",
+    "title": "Cisco Expresswayの未認証RCE、CISAがKEV登録──クラスタ構成は修正版へ更新を",
+    "summary": "Cisco Expressway Seriesのクラスタ構成に、認証なしでOSの管理者権限によるコード実行に至り得る脆弱性（CVE-2026-76466）がある。CiscoはCVSS 9.8、Criticalと評価。CISAの悪用確認カタログにも登録されたため、該当組織は修正版への更新と侵害点検を急ぎたい。",
+    "category": "SECURITY",
+    "score": 84,
+    "published_at": "2026-11-29",
+    "published_at_time": "2026-11-29T10:59:34.663Z",
+    "source_url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-vcs-static-cred-hr7EWZ8t",
+    "status": "published",
+    "format": "brief",
+    "quick_take": "Cisco Expressway Seriesのクラスタ構成に、認証なしでOSの管理者権限によるコード実行に至り得る脆弱性（CVE-2026-76466）がある。CiscoはCVSS 9.8、Criticalと評価。CISAの悪用確認カタログにも登録されたため、該当組織は修正版への更新と侵害点検を急ぎたい。",
+    "sections": [
+      {
+        "title": "影響範囲と確認状況",
+        "body": "Ciscoの公式勧告では、クラスタ構成のExpressway-CとExpressway-Eが対象で、仮想・物理の両方が含まれる。修正済みのリリースはX15.5.20。X14以前は修正済みの系列への移行が必要で、公式の回避策はない。Ciscoは11月23日の改訂でKEV登録を追記したが、同社自身による悪用の直接証拠はないとしている。カナダのサイバー当局も11月20日のKEV登録を確認している。"
+      },
+      {
+        "title": "読者への具体的な対応",
+        "body": "クラスタの全ノードのバージョンを確認して、メーカーの案内に従い修正済みの版へ移行する。更新だけで過去の侵害が解消されるわけではないため、露出していた機器についてはセキュリティ担当者によるログ確認とインシデント対応も行う。更新までの間はネットワークへの露出を最小化する。ただし露出制限は公式の修正の代替ではない。"
+      },
+      {
+        "title": "不確実性・留保",
+        "body": "Cisco公式勧告とカナダ政府の公表に基づく。KEV登録とCiscoの直接観測を区別し、被害規模、攻撃手順、未照合の個別事例は掲載しない。\n\n参考資料\n- https://www.cyber.gc.ca/en/alerts-advisories/cisco-security-advisory-av26-1073"
+      }
+    ],
+    "social_publish": true,
+    "social_platforms": [
+      "threads",
+      "instagram",
+      "instagram_story",
+      "facebook"
+    ],
+    "social_security_severity": "CRITICAL",
+    "social_security_product": "Cisco Expressway-C／Expressway-E（クラスタ構成、X15.5.3以前）",
+    "social_security_action": "X15.5.20以降への更新、旧系列からの移行、侵害点検",
+    "publication_key": "7aa349272c8b463082bc4313b6b6adf673db6315256a9f9b27a67246b5630991",
+    "publication_policy_version": "work-signal-autopublish-2026-11-01-v1"
+  },
+  {
     "id": "20261127-wp-rocket-unauthenticated-rce-cve-2026-125812",
     "title": "WP Rocketに未認証RCE、実際の攻撃を観測──3.24.2以降への更新を",
     "summary": "WordPress向けプラグインWP Rocketで、認証なしで任意のコードを実行できる脆弱性（CVE-2026-125812）が見つかった。Patchstackは11月25日から実際の悪用を観測し、深刻度をCVSS 9.8と評価している。対象のサイトは直ちに3.24.2以降へ更新したい。",

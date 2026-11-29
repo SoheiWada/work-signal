@@ -7319,10 +7319,12 @@
       "permalink": "https://www.threads.com/@work_signal_japan/post/DgTvFOwGpdy"
     },
     "instagram_story": {
-      "status": "attempting",
-      "updated_at": "2026-11-29T02:16:42+00:00",
+      "status": "published",
+      "updated_at": "2026-11-29T02:16:46+00:00",
       "stage": "publish_requested",
-      "container_id": "18164986078488337"
+      "container_id": "18164986078488337",
+      "remote_id": "18094740212696139",
+      "permalink": "https://www.instagram.com/stories/work_signal_japan/4040780488982066658"
     }
   }
 }

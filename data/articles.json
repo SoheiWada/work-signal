@@ -1,5 +1,44 @@
 [
   {
+    "id": "20261127-wp-rocket-unauthenticated-rce-cve-2026-125812",
+    "title": "WP Rocketに未認証RCE、実際の攻撃を観測──3.24.2以降への更新を",
+    "summary": "WordPress向けプラグインWP Rocketで、認証なしで任意のコードを実行できる脆弱性（CVE-2026-125812）が見つかった。Patchstackは11月25日から実際の悪用を観測し、深刻度をCVSS 9.8と評価している。対象のサイトは直ちに3.24.2以降へ更新したい。",
+    "category": "SECURITY",
+    "score": 91,
+    "published_at": "2026-11-29",
+    "published_at_time": "2026-11-29T10:57:45.658Z",
+    "source_url": "https://wp-rocket.me/docs/wp-rocket-security-advisory-and-mitigation-steps-for-cve-2026-125812/",
+    "status": "published",
+    "format": "brief",
+    "quick_take": "WordPress向けプラグインWP Rocketで、認証なしで任意のコードを実行できる脆弱性（CVE-2026-125812）が見つかった。Patchstackは11月25日から実際の悪用を観測し、深刻度をCVSS 9.8と評価している。対象のサイトは直ちに3.24.2以降へ更新したい。",
+    "sections": [
+      {
+        "title": "影響範囲と確認状況",
+        "body": "ベンダーの勧告によると、影響するのは3.15から3.24.1までで、CSS背景画像の遅延読み込みまたはGoogle Fontsのローカルホスティングが有効な環境だ。修正版は11月19日に公開された。Patchstackの観測では11月26日に数万件の攻撃試行を遮断した。ただし試行件数は実際の被害サイト数を示すものではない。"
+      },
+      {
+        "title": "読者への具体的な対応",
+        "body": "管理画面で利用中のバージョンを点検し、修正版へ更新する。すぐ更新できない場合はベンダーが指定する2機能をともに停止する。複数サイトの管理者にはベンダーが一括対策用の補助プラグインも案内している。脆弱な構成で公開していたサイトでは、更新とは別にホスティング事業者やセキュリティ担当者による侵害点検が必要だ。"
+      },
+      {
+        "title": "不確実性・留保",
+        "body": "発行元勧告とPatchstackの観測に基づく。全インストール数を影響サイト数とは扱わない。攻撃手順は掲載しない。KEV登録の有無は本稿の深刻度根拠にしない。\n\n参考資料\n- https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/"
+      }
+    ],
+    "social_publish": true,
+    "social_platforms": [
+      "threads",
+      "instagram",
+      "instagram_story",
+      "facebook"
+    ],
+    "social_security_severity": "CRITICAL",
+    "social_security_product": "WP Rocket 3.15〜3.24.1（対象機能のいずれかが有効な場合）",
+    "social_security_action": "3.24.2以降へ更新、更新できない場合は対象2機能を停止、露出期間の侵害点検",
+    "publication_key": "97eb52e30f21b11667679db696d3072d416ee2ce4fc748d46b2567b89107a66f",
+    "publication_policy_version": "work-signal-autopublish-2026-11-01-v1"
+  },
+  {
     "id": "20261124-character-ai-bankruptcy-chat-sale-ags-objection",
     "title": "Character.AI、2,100万超の米国アカウントの私的チャット売却に42の司法長官が反対──12月1日の競売前に破産裁判所へ異議",
     "summary": "破産したAIチャットボット企業の利用者データが、競売にかけられようとしている。カリフォルニア州司法長官は11月24日、Character.AIの資産売却計画に、ボンタ氏を含む42の司法長官（ワシントンD.C.を含む連合）として反対すると発表した。売却の対象には、2,100万超の米国アカウントの私的なチャット履歴が含まれ、うち210万超のアカウントが未成年として登録されている。買い手にはプライバシーポリシーを守る義務も、利用者の削除要求に応じる義務も課されない。12月1日の競売を前に、AI企業の「個人情報を売らない」という約束が、破産手続きでどこまで守られるのかが問われている。",

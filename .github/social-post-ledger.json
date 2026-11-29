@@ -7597,10 +7597,12 @@
   },
   "20261123-geoserver-unauthenticated-rce-chain-cve-2026-120705": {
     "threads": {
-      "status": "attempting",
-      "updated_at": "2026-11-29T06:52:47+00:00",
+      "status": "published",
+      "updated_at": "2026-11-29T06:52:49+00:00",
       "stage": "publish_requested",
-      "container_id": "18172125937477948"
+      "container_id": "18172125937477948",
+      "remote_id": "18172125937477948",
+      "permalink": "https://www.threads.com/@work_signal_japan/post/DgUOtkaFb3w"
     }
   }
 }

@@ -7338,8 +7338,8 @@
   "20261119-bis-remote-access-advanced-semiconductors": {
     "threads": {
       "status": "attempting",
-      "updated_at": "2026-11-29T02:17:17+00:00",
-      "stage": "container_created",
+      "updated_at": "2026-11-29T02:17:18+00:00",
+      "stage": "publish_requested",
       "container_id": "18136587265690068"
     }
   }

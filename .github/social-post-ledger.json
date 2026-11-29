@@ -7620,5 +7620,11 @@
       "remote_id": "1522891270900103_122113285473543397",
       "permalink": "https://www.facebook.com/122108994201543397/posts/122113285473543397"
     }
+  },
+  "20261124-hexpm-cve-2026-129514-rce": {
+    "threads": {
+      "status": "attempting",
+      "updated_at": "2026-11-29T06:53:31+00:00"
+    }
   }
 }

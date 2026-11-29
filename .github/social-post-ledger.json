@@ -7467,10 +7467,12 @@
   },
   "20261125-openai-gpt6-protein-design": {
     "threads": {
-      "status": "attempting",
-      "updated_at": "2026-11-29T02:21:45+00:00",
+      "status": "published",
+      "updated_at": "2026-11-29T02:21:48+00:00",
       "stage": "publish_requested",
-      "container_id": "17888301180510763"
+      "container_id": "17888301180510763",
+      "remote_id": "17888301180510763",
+      "permalink": "https://www.threads.com/@work_signal_japan/post/DgTvsnXERIP"
     }
   }
 }

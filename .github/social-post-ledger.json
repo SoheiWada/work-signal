@@ -7761,10 +7761,12 @@
       "permalink": "https://www.threads.com/@work_signal_japan/post/DgUtBaIoGOt"
     },
     "instagram_story": {
-      "status": "attempting",
-      "updated_at": "2026-11-29T11:17:53+00:00",
+      "status": "published",
+      "updated_at": "2026-11-29T11:17:57+00:00",
       "stage": "publish_requested",
-      "container_id": "18165078346488337"
+      "container_id": "18165078346488337",
+      "remote_id": "17921195853524371",
+      "permalink": "https://www.instagram.com/stories/work_signal_japan/4041052870875820680"
     }
   }
 }

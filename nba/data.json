@@ -3,12 +3,12 @@
   "provider": "balldontlie",
   "season": 2026,
   "throughDate": "2026-11-28",
-  "fetchedAt": "2026-11-28T18:17:18.925Z",
-  "lastAttemptAt": "2026-11-28T18:17:18.925Z",
+  "fetchedAt": "2026-11-29T03:05:58.950Z",
+  "lastAttemptAt": "2026-11-29T03:05:58.950Z",
   "refreshState": "ok",
   "paginationComplete": true,
   "standingsAvailable": true,
-  "countedGames": 281,
+  "countedGames": 283,
   "standingsReason": null,
   "teams": [
     {
@@ -29,7 +29,7 @@
       "code": "BKN",
       "name": "Brooklyn Nets",
       "conference": "East",
-      "wins": 4,
+      "wins": 5,
       "losses": 14
     },
     {
@@ -37,7 +37,7 @@
       "name": "Charlotte Hornets",
       "conference": "East",
       "wins": 4,
-      "losses": 13
+      "losses": 14
     },
     {
       "code": "CHI",
@@ -162,7 +162,7 @@
       "code": "ORL",
       "name": "Orlando Magic",
       "conference": "East",
-      "wins": 7,
+      "wins": 8,
       "losses": 10
     },
     {
@@ -219,10 +219,32 @@
       "name": "Washington Wizards",
       "conference": "East",
       "wins": 7,
-      "losses": 12
+      "losses": 13
     }
   ],
   "sets": [
+    [
+      {
+        "id": "21718205",
+        "date": "2026-11-28",
+        "home": "CHA",
+        "away": "BKN",
+        "homeScore": 116,
+        "awayScore": 118,
+        "competition": "regular",
+        "countsForStandings": true
+      },
+      {
+        "id": "21718204",
+        "date": "2026-11-28",
+        "home": "WAS",
+        "away": "ORL",
+        "homeScore": 91,
+        "awayScore": 116,
+        "competition": "regular",
+        "countsForStandings": true
+      }
+    ],
     [
       {
         "id": "21718203",
@@ -691,98 +713,6 @@
         "away": "MIL",
         "homeScore": 132,
         "awayScore": 129,
-        "competition": "regular",
-        "countsForStandings": true
-      }
-    ],
-    [
-      {
-        "id": "21718155",
-        "date": "2026-11-20",
-        "home": "LAL",
-        "away": "SAC",
-        "homeScore": 106,
-        "awayScore": 104,
-        "competition": "regular",
-        "countsForStandings": true
-      },
-      {
-        "id": "21718154",
-        "date": "2026-11-20",
-        "home": "DEN",
-        "away": "HOU",
-        "homeScore": 133,
-        "awayScore": 124,
-        "competition": "regular",
-        "countsForStandings": true
-      },
-      {
-        "id": "21718153",
-        "date": "2026-11-20",
-        "home": "UTA",
-        "away": "PHX",
-        "homeScore": 101,
-        "awayScore": 111,
-        "competition": "regular",
-        "countsForStandings": true
-      },
-      {
-        "id": "21718152",
-        "date": "2026-11-20",
-        "home": "OKC",
-        "away": "NOP",
-        "homeScore": 126,
-        "awayScore": 120,
-        "competition": "regular",
-        "countsForStandings": true
-      },
-      {
-        "id": "21718151",
-        "date": "2026-11-20",
-        "home": "CHI",
-        "away": "WAS",
-        "homeScore": 94,
-        "awayScore": 98,
-        "competition": "regular",
-        "countsForStandings": true
-      },
-      {
-        "id": "21718150",
-        "date": "2026-11-20",
-        "home": "DET",
-        "away": "TOR",
-        "homeScore": 102,
-        "awayScore": 105,
-        "competition": "regular",
-        "countsForStandings": true
-      },
-      {
-        "id": "21718149",
-        "date": "2026-11-20",
-        "home": "CLE",
-        "away": "IND",
-        "homeScore": 128,
-        "awayScore": 119,
-        "competition": "regular",
-        "countsForStandings": true
-      },
-      {
-        "id": "21718148",
-        "date": "2026-11-20",
-        "home": "BKN",
-        "away": "ORL",
-        "homeScore": 111,
-        "awayScore": 113,
-        "competition": "regular",
-        "countsForStandings": true
-      },
-      {
-        "id": "21718147",
-        "date": "2026-11-20",
-        "home": "ATL",
-        "away": "CHA",
-        "homeScore": 111,
-        "awayScore": 97,
         "competition": "regular",
         "countsForStandings": true
       }

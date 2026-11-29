@@ -7509,10 +7509,12 @@
       "permalink": "https://www.instagram.com/stories/work_signal_japan/4040783695241633671"
     },
     "facebook": {
-      "status": "attempting",
-      "updated_at": "2026-11-29T02:23:20+00:00",
+      "status": "published",
+      "updated_at": "2026-11-29T02:23:22+00:00",
       "stage": "publish_response_received",
-      "container_id": "1522891270900103_122113220391543397"
+      "container_id": "1522891270900103_122113220391543397",
+      "remote_id": "1522891270900103_122113220391543397",
+      "permalink": "https://www.facebook.com/122108994201543397/posts/122113220391543397"
     }
   }
 }

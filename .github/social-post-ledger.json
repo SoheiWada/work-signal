@@ -7458,7 +7458,9 @@
     },
     "facebook": {
       "status": "attempting",
-      "updated_at": "2026-11-29T02:21:26+00:00"
+      "updated_at": "2026-11-29T02:21:28+00:00",
+      "stage": "publish_requested",
+      "container_id": ""
     }
   }
 }

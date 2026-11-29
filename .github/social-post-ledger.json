@@ -7806,7 +7806,9 @@
   "20261127-boj-tamura-rate-hike-pace-december-mpm": {
     "threads": {
       "status": "attempting",
-      "updated_at": "2026-11-29T11:18:50+00:00"
+      "updated_at": "2026-11-29T11:18:57+00:00",
+      "stage": "publish_requested",
+      "container_id": "18104824445562263"
     }
   }
 }

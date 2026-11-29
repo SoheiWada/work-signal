@@ -7676,7 +7676,9 @@
   "20261127-japan-ai-act-amendment-outline-penalties": {
     "threads": {
       "status": "attempting",
-      "updated_at": "2026-11-29T06:55:26+00:00"
+      "updated_at": "2026-11-29T06:55:33+00:00",
+      "stage": "publish_requested",
+      "container_id": "17938344261421771"
     }
   }
 }

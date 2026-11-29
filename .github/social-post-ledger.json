@@ -7493,10 +7493,12 @@
   },
   "20261123-central-banks-ai-monetary-policy": {
     "threads": {
-      "status": "attempting",
-      "updated_at": "2026-11-29T02:22:45+00:00",
+      "status": "published",
+      "updated_at": "2026-11-29T02:22:50+00:00",
       "stage": "publish_requested",
-      "container_id": "18136588084690068"
+      "container_id": "18136588084690068",
+      "remote_id": "18016744145760877",
+      "permalink": "https://www.threads.com/@work_signal_japan/post/DgTv0FLkSCf"
     }
   }
 }

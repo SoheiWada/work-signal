@@ -7546,7 +7546,9 @@
   "20261124-google-deepmind-humanitys-first-exam": {
     "threads": {
       "status": "attempting",
-      "updated_at": "2026-11-29T02:27:07+00:00"
+      "updated_at": "2026-11-29T02:27:17+00:00",
+      "stage": "publish_requested",
+      "container_id": "17940631692401126"
     }
   }
 }

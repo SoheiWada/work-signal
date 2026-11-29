@@ -1,5 +1,41 @@
 [
   {
+    "id": "20261124-google-deepmind-humanitys-first-exam",
+    "title": "Google DeepMind、LLMの「毎回正解」を測るHumanity’s First Examを公開──12月15日まで設問募集",
+    "summary": "Google DeepMindは11月24日、LLMが日常的な問題に繰り返し正解できるかを測る新評価Humanity’s First Exam（HFE）をKaggleで公開した。544のテキスト・画像設問で20の基礎能力を対象とする。12月15日まで設問も募集する。",
+    "category": "AI",
+    "score": 88,
+    "published_at": "2026-11-29",
+    "published_at_time": "2026-11-29T02:23:25.045Z",
+    "source_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/",
+    "status": "published",
+    "format": "brief",
+    "quick_take": "Google DeepMindは11月24日、LLMが日常的な問題に繰り返し正解できるかを測る新評価Humanity’s First Exam（HFE）をKaggleで公開した。544のテキスト・画像設問で20の基礎能力を対象とする。12月15日まで設問も募集する。",
+    "sections": [
+      {
+        "title": "能力の高さだけでなく再現性を測る",
+        "body": "従来の難問を中心とした評価とは異なり、HFEは基礎的な問題とわずかな変形に対して繰り返し正答できるかを評価する。公式の例題には、画像の中の文字の色を順に答える問題がある。高度な推論能力を持つことと、日常的な処理が安定していることは別の評価軸になる。"
+      },
+      {
+        "title": "実務への影響",
+        "body": "業務向けAIを選ぶ際には、単一の正答率に加え、同じ入力や少し異なる入力での反復試験を行いたい。例えば書類確認や画像認識で、同一ルールに従うべき処理の安定性を測り、失敗時に人が確認する工程を設ける。HFEは自社の実際の業務を直接測るものではないため、社内評価と組み合わせる必要がある。"
+      },
+      {
+        "title": "公開評価への参加",
+        "body": "公式発表は公開リーダーボードと3週間のKaggleコンペを案内している。現行モデルが間違える日常的な問題を募集し、評価データを更新していく。"
+      }
+    ],
+    "social_publish": true,
+    "social_platforms": [
+      "threads",
+      "instagram",
+      "instagram_story",
+      "facebook"
+    ],
+    "publication_key": "1ecbdb6acdf9ae5335ad934535d623d72126a856faf92b28818c3333683c0900",
+    "publication_policy_version": "work-signal-autopublish-2026-11-01-v1"
+  },
+  {
     "id": "20261124-openai-ifood-remote-agents",
     "title": "iFood、1万5,000超のリポジトリをAI開発基盤で横断管理──非同期実行と結果の構造化で修正業務を効率化",
     "summary": "OpenAIは2026年11月24日、iFoodの社内AI開発基盤の導入事例を公開した。1万5,000超のコードリポジトリを対象とし、2万5,000件超の実行を完了したという。実行を非同期化し、結果の形式を統一する設計が特徴だ。",

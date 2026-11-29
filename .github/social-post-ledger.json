@@ -7650,8 +7650,8 @@
   "20261124-character-ai-bankruptcy-chat-sale-ags-objection": {
     "threads": {
       "status": "attempting",
-      "updated_at": "2026-11-29T06:54:45+00:00",
-      "stage": "container_created",
+      "updated_at": "2026-11-29T06:54:47+00:00",
+      "stage": "publish_requested",
       "container_id": "18136606531690068"
     }
   }

@@ -1,5 +1,45 @@
 [
   {
+    "id": "20261123-anthropic-enterprise-frontier-safeguards-beta",
+    "title": "Anthropic、ゼロデータ保持と両立する企業向け安全監視「Enterprise Frontier Safeguards」を公開ベータへ──顧客管理の保存領域で横断監視",
+    "summary": "Anthropicは11月23日、企業向けの自動安全監視Enterprise Frontier Safeguards（EFS）を公開ベータに移行した。顧客が管理するクラウド保存領域のデータを使って複数のリクエストにまたがる不正利用を検知する仕組みだ。顧客の入出力はその領域に配信された後、Anthropicやクラウド事業者によるコピーの保持を行わないと説明している。",
+    "category": "AI",
+    "score": 81,
+    "published_at": "2026-11-29",
+    "published_at_time": "2026-11-29T11:11:37.049Z",
+    "source_url": "https://claude.com/blog/zero-data-retention-with-enterprise-frontier-safeguards",
+    "status": "published",
+    "format": "brief",
+    "quick_take": "Anthropicは11月23日、企業向けの自動安全監視Enterprise Frontier Safeguards（EFS）を公開ベータに移行した。顧客が管理するクラウド保存領域のデータを使って複数のリクエストにまたがる不正利用を検知する仕組みだ。顧客の入出力はその領域に配信された後、Anthropicやクラウド事業者によるコピーの保持を行わないと説明している。",
+    "sections": [
+      {
+        "title": "顧客の管理領域で安全監視",
+        "body": "個々のリクエストを評価する従来の安全対策に加え、EFSは複数のリクエストを横断してリスクを検知する。顧客はS3またはGoogle Cloud Storageに保管領域を用意し、アクセス制御、監査ログ、暗号化鍵を管理する。入出力は自動監視が扱うが、Anthropicやクラウド事業者の担当者による閲覧や学習への利用は行わないとしている。"
+      },
+      {
+        "title": "検知結果と導入条件",
+        "body": "検知結果のSafety Caseには入出力本文を含めず、顧客がストレージやAPIで確認できる。SIEMとの連携も可能だ。100社超の企業と開発を進め、Fortune 100の約4分の1が含まれる。Claude Platform、Claude Platform on AWS、Amazon Bedrock、Claude on Google Cloudが対象で、Microsoft Foundryは今後対応予定。利用可能な顧客には開始方法が通知される。"
+      },
+      {
+        "title": "実務への示唆",
+        "body": "企業はZDRという表示だけでなく、入出力の保存場所、監視の権限、暗号鍵、監査体制を確認したい。保存領域の費用は通常どおりクラウド事業者から請求される。"
+      },
+      {
+        "title": "不確実性・留保",
+        "body": "EFS自体は9月に発表済みで、今回の新規情報は公開ベータ。適格顧客が対象で、追加料金や個別モデルの対象範囲はこの発表では確認できない。監視の検知品質は発表元の説明であり独立検証ではない。"
+      }
+    ],
+    "social_publish": true,
+    "social_platforms": [
+      "threads",
+      "instagram",
+      "instagram_story",
+      "facebook"
+    ],
+    "publication_key": "40c92e9c7bcf2c22e274f2f081e07fc5b240328957533a480c4849e4d96d7421",
+    "publication_policy_version": "work-signal-autopublish-2026-11-01-v1"
+  },
+  {
     "id": "20261125-anthropic-messages-api-rust-migration",
     "title": "Anthropic、Messages APIをPythonからRustへ移行──Claudeが書き、検証がボトルネックになった現場記録",
     "summary": "Anthropicは11月25日、Messages APIのPythonからRustへの移行を報告した。Claudeが中核処理の初版を約1週間で作成した一方、開発の中心課題は本番と同じ振る舞いを確かめることだった。同社計測では1リクエスト当たりCPU使用量が約70%減り、顧客のClaude Codeリクエストにおける初回トークンまでの中央値が約20%短縮された。",

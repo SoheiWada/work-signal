@@ -7372,7 +7372,9 @@
     },
     "instagram_story": {
       "status": "attempting",
-      "updated_at": "2026-11-29T02:18:05+00:00"
+      "updated_at": "2026-11-29T02:18:10+00:00",
+      "stage": "container_created",
+      "container_id": "18164986285488337"
     }
   }
 }

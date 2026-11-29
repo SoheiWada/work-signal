@@ -7858,7 +7858,9 @@
   "20261125-anthropic-messages-api-rust-migration": {
     "threads": {
       "status": "attempting",
-      "updated_at": "2026-11-29T11:20:47+00:00"
+      "updated_at": "2026-11-29T11:20:54+00:00",
+      "stage": "publish_requested",
+      "container_id": "18103876121099606"
     }
   }
 }

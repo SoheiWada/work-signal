@@ -7702,7 +7702,9 @@
   "20261120-cisco-expressway-unauthenticated-root-rce-cve-2026-76466": {
     "threads": {
       "status": "attempting",
-      "updated_at": "2026-11-29T11:15:48+00:00"
+      "updated_at": "2026-11-29T11:16:04+00:00",
+      "stage": "container_created",
+      "container_id": "18136627291690068"
     }
   }
 }

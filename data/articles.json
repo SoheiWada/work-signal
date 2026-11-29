@@ -1,5 +1,45 @@
 [
   {
+    "id": "20261124-xen-orchestra-empty-object-token-bypass",
+    "title": "Xen Orchestraに認証回避のCRITICAL脆弱性──管理権限取得の恐れ、xo-server 5.213.1などで修正",
+    "summary": "Xen Orchestraのサーバーコンポーネントxo-serverに、認証トークンの型検証不足を利用した重大な認証回避の問題が報告された。開発元リポジトリの公式セキュリティ勧告は深刻度CRITICAL、CVSS v3.1で9.8と評価し、修正版を案内している。仮想化基盤を管理する運用担当者は、対象版と更新状況を早急に確認したい。",
+    "category": "SECURITY",
+    "score": 91,
+    "published_at": "2026-11-29",
+    "published_at_time": "2026-11-29T02:05:50.474Z",
+    "source_url": "https://github.com/vatesfr/xen-orchestra/security/advisories/GHSA-2r3w-c2vx-fv5g",
+    "status": "published",
+    "format": "brief",
+    "quick_take": "Xen Orchestraのサーバーコンポーネントxo-serverに、認証トークンの型検証不足を利用した重大な認証回避の問題が報告された。開発元リポジトリの公式セキュリティ勧告は深刻度CRITICAL、CVSS v3.1で9.8と評価し、修正版を案内している。仮想化基盤を管理する運用担当者は、対象版と更新状況を早急に確認したい。",
+    "sections": [
+      {
+        "title": "認証トークンの扱いに問題",
+        "body": "公式勧告によると、REST APIがCookie内のJSONオブジェクトを認証トークンとして受け付け、文字列であることを十分に検証しない。空のオブジェクトがトークン一覧の先頭を検索する条件となり、未失効の有効なトークンが返る場合、所有者として認証される可能性がある。実際にどの利用者として認証されるかは条件に左右され、すべての試行が成功するわけではない。"
+      },
+      {
+        "title": "影響と管理者が取るべき対応",
+        "body": "公式の影響対象はxo-server 5.213.0、修正版は5.213.1および5.211.2。管理者権限を取得されると、管理対象プールやホストへの影響に発展し得る。運用担当者は導入版を確認し、適切な修正版へ更新する。認証トークンの発行状況とアクセスログも点検したい。実際の悪用が広範に確認されたという根拠は本勧告からは確認できない。"
+      },
+      {
+        "title": "照合上の留保",
+        "body": "公式勧告ページは2026年11月20日公開と表示する一方、GitHub Reviewed候補プールのpublished_atは11月23日となっている。記事の発表日は開発元ページを採用する。今回の再確認では開発元GHSAにCVE-2026-133469が表示されている。"
+      }
+    ],
+    "social_publish": true,
+    "social_platforms": [
+      "threads",
+      "instagram",
+      "instagram_story",
+      "facebook"
+    ],
+    "social_threads_text": "Xen Orchestraのxo-serverに、認証なしで管理権限を取得される可能性があるCRITICAL 9.8の脆弱性が報告されました。対象は5.213.0で、公式勧告は5.213.1と5.211.2を修正版として示しています。仮想化基盤の管理者は、更新状況と認証トークンの確認を。識別子はCVE-2026-133469です。\nhttps://signal.amberlight.co.jp/articles/20261124-xen-orchestra-empty-object-token-bypass/\nhttps://github.com/vatesfr/xen-orchestra/security/advisories/GHSA-2r3w-c2vx-fv5g",
+    "social_security_severity": "CRITICAL",
+    "social_security_product": "Xen Orchestra xo-server 5.213.0",
+    "social_security_action": "公式勧告記載の修正版5.213.1または5.211.2への更新と、認証トークンの点検",
+    "publication_key": "8d4d7fb03dda08705520a327639011f0f83aec4a0988cce16a8f7f1d9c45e083",
+    "publication_policy_version": "work-signal-autopublish-2026-11-01-v1"
+  },
+  {
     "id": "20261119-bis-remote-access-advanced-semiconductors",
     "title": "米商務省、先端半導体の輸出管理を強化──海外データセンター経由のアクセスにも対応",
     "summary": "米商務省産業安全保障局（BIS）は11月19日、先端半導体の輸出管理を改め、海外データセンター経由で大量の計算能力を利用する場合に対応する規則を施行した。5か国向けの追加許可要件も設け、旧AI Diffusion Ruleを正式に廃止する。意見募集は2027年1月19日まで。",

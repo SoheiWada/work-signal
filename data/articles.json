@@ -1,5 +1,48 @@
 [
   {
+    "id": "20261125-drupal-sa-core-2026-019-cve-2026-136716",
+    "title": "Drupalにサイト乗っ取りの脆弱性、実証済みの悪用でCISAがKEV登録──修正版への更新とupdate.phpの実行を",
+    "summary": "Drupalは11月25日、Drupal coreのインストーラーに残るアクセスバイパスの脆弱性（CVE-2026-136716）を「Highly critical」として公表し、実際に悪用されていると明記した。先週の修正でインストーラーの脆弱性をふさいだ後も、異常・未完了のインストール状態にあるサイトは、運用中のサイトを含め乗っ取りが可能なまま残っていた。米CISAは11月27日にこの脆弱性をKEVカタログへ追加し、連邦機関に対応期限11月30日を課した。修正版への更新に加え、update.phpの実行とインストーラーの保護が求められる。",
+    "category": "SECURITY",
+    "score": 84,
+    "published_at": "2026-11-29",
+    "published_at_time": "2026-11-29T05:05:26.078Z",
+    "source_url": "https://www.drupal.org/sa-core-2026-019",
+    "status": "published",
+    "format": "brief",
+    "quick_take": "Drupalは11月25日、Drupal coreのインストーラーに残るアクセスバイパスの脆弱性（CVE-2026-136716）を「Highly critical」として公表し、実際に悪用されていると明記した。先週の修正でインストーラーの脆弱性をふさいだ後も、異常・未完了のインストール状態にあるサイトは、運用中のサイトを含め乗っ取りが可能なまま残っていた。米CISAは11月27日にこの脆弱性をKEVカタログへ追加し、連邦機関に対応期限11月30日を課した。修正版への更新に加え、update.phpの実行とインストーラーの保護が求められる。",
+    "sections": [
+      {
+        "title": "先週の修正でふさぎきれなかったインストーラーの穴",
+        "body": "Drupal coreにはサイトをインストールするための`install.php`がある。Drupalは先週のSA-CORE-2026-017でインストーラー内の複数の脆弱性を修正したが、11月25日のSA-CORE-2026-019によれば、異常・未完了のインストール状態にあるサイトはその後もサイト乗っ取りが可能な脆弱な状態のまま残っていた。運用中のサイトも含まれ、サイトが脆弱な状態にあるかどうかは管理画面からは分からない。すでに侵害されたサイトは、脆弱な状態に見えなくなっている場合もあるという。Drupalは「This is being exploited in the wild」（実際に悪用されている）と明記し、SA-CORE-2026-017の修正後にインストーラーを遠隔から到達可能なままにしていたサイトは、すでに侵害されていた可能性があると警告している。対象はDrupal 10.6.23未満、11.0.0以上11.3.23未満、11.4.0以上11.4.14未満で、11.2.x以下と10.5.x以下はサポート終了のため修正版は提供されない。Drupal 8とDrupal 9もサポート終了済みだ。"
+      },
+      {
+        "title": "CISAがKEVに登録、連邦機関の対応期限は11月30日",
+        "body": "米CISAは11月27日、CVE-2026-136716をKnown Exploited Vulnerabilities（KEV）カタログへ追加した。対応期限は11月30日で、法医学的なトリアージ（BOD 26-04に基づく）も求められている。KEVへの登録は、脆弱性が実際に悪用されていることを米政府が公式に認めたことを意味し、連邦機関には期限までの対応が義務づけられる。Drupalのセキュリティチームはこの問題とSA-CORE-2026-017の両方をDrupal Stewardで保護しており、Stewardの推奨緩和策を使うサイトやプラットフォームは既知の攻撃手法からは保護されているが、追加の攻撃手法が見つかる場合に備え、近く更新するよう求めている。"
+      },
+      {
+        "title": "読者への具体的な影響",
+        "body": "Drupalを運用する読者は、まず自サイトのDrupal coreの版を確認し、修正版へ更新すること。11.4.xは11.4.14へ、11.3.xは11.3.23へ、10.6.xは10.6.23へ更新する。更新後は必ず`update.php`を実行すること。運用中のサイトの脆弱な状態を修正するには、更新フックの実行が必要だとDrupalは明記している。次に、新規・既存を問わず全サイトでインストーラーを保護すること（インストーラーの保護手順に従う）。あわせて、サイトのログで不正アクセス、特に管理者アカウント（user 1）による予期しない変更や同アカウントへの不審な変更がないか確認し、user 1のメールアドレスが自分の管理下にあるものになっているか確認し、user 1のパスワードのリセットを検討すること。侵害の疑いがある場合は、Drupalの「サイトがハッキングされた場合」の手順に従う。サポート終了の版（11.2.x以下、10.5.x以下、Drupal 8／9）を使っているサイトは修正版が提供されないため、移行するか、インストーラーの遮断などの補完的な対策を講じる必要がある。Drupalを使っていない読者にとっても、インストーラーやセットアップ用のエンドポイントを運用環境に残し続ける危険性を示す事例として、自社の公開サービスの点検材料になる。"
+      },
+      {
+        "title": "不確実性・留保",
+        "body": "本記事はDrupal公式セキュリティ勧告SA-CORE-2026-019（https://www.drupal.org/sa-core-2026-019 ）を本回で直接確認し、2026年11月25日付、「Highly critical」の評価、アクセスバイパス、CVE-2026-136716、影響版（<10.6.23、>=11.0.0 <11.3.23、>=11.4.0 <11.4.14）、「This is being exploited in the wild」の明記、修正版（11.4.14／11.3.23／10.6.23）、update.phpの実行の必要性、インストーラーの保護、user 1の確認、サポート終了版に修正版がないことを確認した。CISAのKEVカタログ（https://www.cisa.gov/known-exploited-vulnerabilities-catalog ）も本回で直接確認し、CVE-2026-136716の追加日2026-11-27、対応期限2026-11-30、法医学的トリアージの要否（Yes）を確認した。勧告にCVSSスコアの記載はなく、本稿でもCVSSは用いていない。脆弱な状態にあるサイトの数や、悪用の規模・攻撃者の特定は公表されておらず、本稿では断定していない。開発元のHighly critical（21/25）を根拠にCRITICALと判断した。CVSS値とは区別する。第2段階の重複確認（sitemap再取得＋当日Issue再取得）を原稿完成直前に実施し、新規の重複なし（最新記事は20261125-fed-bowman-modernizing-bank-supervisionのまま、最新OPEN Issueは#584のまま）。\n\n参考資料\n- https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json （CISA公式GitHub配布のKEV JSON、2026.11.27版）\n- https://www.cisa.gov/known-exploited-vulnerabilities-catalog （CISA Known Exploited Vulnerabilities Catalog。CVE-2026-136716の追加日2026-11-27、対応期限2026-11-30、法医学的トリアージ要）\n- https://www.drupal.org/sa-core-2026-017 （Drupal公式セキュリティ勧告 SA-CORE-2026-017。先週のインストーラー修正、CVE-2026-132165）"
+      }
+    ],
+    "social_publish": true,
+    "social_platforms": [
+      "threads",
+      "instagram",
+      "instagram_story",
+      "facebook"
+    ],
+    "social_security_severity": "CRITICAL",
+    "social_security_product": "Drupal core <10.6.23、11.0.0〜<11.3.23、11.4.0〜<11.4.14（install.phpが遠隔から到達可能な、異常・未完了のインストール状態のサイト）",
+    "social_security_action": "修正版（10.6.23／11.3.23／11.4.14）への更新とupdate.phpの実行、インストーラーの保護、user 1の確認",
+    "publication_key": "1706d3aacc1aee7e3ab01a2c3bd67c87cea109534a240dbd4ce4f153d41b7f9f",
+    "publication_policy_version": "work-signal-autopublish-2026-11-01-v1"
+  },
+  {
     "id": "20261124-google-deepmind-humanitys-first-exam",
     "title": "Google DeepMind、LLMの「毎回正解」を測るHumanity’s First Examを公開──12月15日まで設問募集",
     "summary": "Google DeepMindは11月24日、LLMが日常的な問題に繰り返し正解できるかを測る新評価Humanity’s First Exam（HFE）をKaggleで公開した。544のテキスト・画像設問で20の基礎能力を対象とする。12月15日まで設問も募集する。",

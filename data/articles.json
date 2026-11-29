@@ -1,5 +1,41 @@
 [
   {
+    "id": "20261127-boj-tamura-rate-hike-pace-december-mpm",
+    "title": "日銀・田村審議委員、数か月に一度0.25ポイントの利上げを念頭に──中立金利は個人見解で2%程度",
+    "summary": "日本銀行の田村審議委員は11月26日の記者会見で、経済・物価と金融環境を確認しながら、数か月に一度0.25パーセントポイントずつ利上げするペースを基本的に想定していると説明した。個人として念頭に置く中立金利は2%程度とした。",
+    "category": "経済",
+    "score": 91,
+    "published_at": "2026-11-29",
+    "published_at_time": "2026-11-29T11:01:24.646Z",
+    "source_url": "https://www.boj.or.jp/about/press/kaiken_2026/kk261127a.pdf",
+    "status": "published",
+    "format": "brief",
+    "quick_take": "日本銀行の田村審議委員は11月26日の記者会見で、経済・物価と金融環境を確認しながら、数か月に一度0.25パーセントポイントずつ利上げするペースを基本的に想定していると説明した。個人として念頭に置く中立金利は2%程度とした。",
+    "sections": [
+      {
+        "title": "利上げペースの考え方",
+        "body": "日銀が27日に公表した会見要旨によると、田村委員は金融環境の反応を観察しながら政策金利を調整すべきだとした。物価の上振れリスクが高まれば、まず利上げ頻度を引き上げ、なお必要なら幅の拡大も検討する考えを示した。"
+      },
+      {
+        "title": "中立金利と次回会合",
+        "body": "2%程度の中立金利は本人の実務経験や企業・金融機関の声を踏まえた見解で、確定的な推計値ではない。12月の金融政策決定会合までに得られるデータを確認して判断するとしている。企業・家計は金利上昇を複数のシナリオで資金計画に反映しておきたい。"
+      },
+      {
+        "title": "不確実性・留保",
+        "body": "一人の審議委員の見解であり、日本銀行全体の決定や12月利上げの確約ではない。将来の金利水準を断定しない。"
+      }
+    ],
+    "social_publish": true,
+    "social_platforms": [
+      "threads",
+      "instagram",
+      "instagram_story",
+      "facebook"
+    ],
+    "publication_key": "560259d1faff1000fd9be0ae35826bb9ebc68f3e1896f0341777b1d2bfe97a1a",
+    "publication_policy_version": "work-signal-autopublish-2026-11-01-v1"
+  },
+  {
     "id": "20261120-cisco-expressway-unauthenticated-root-rce-cve-2026-76466",
     "title": "Cisco Expresswayの未認証RCE、CISAがKEV登録──クラスタ構成は修正版へ更新を",
     "summary": "Cisco Expressway Seriesのクラスタ構成に、認証なしでOSの管理者権限によるコード実行に至り得る脆弱性（CVE-2026-76466）がある。CiscoはCVSS 9.8、Criticalと評価。CISAの悪用確認カタログにも登録されたため、該当組織は修正版への更新と侵害点検を急ぎたい。",

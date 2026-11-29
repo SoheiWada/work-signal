@@ -7962,8 +7962,8 @@
   "20261113-fed-financial-stability-report-ai-top-risk": {
     "threads": {
       "status": "attempting",
-      "updated_at": "2026-11-29T12:25:26+00:00",
-      "stage": "container_created",
+      "updated_at": "2026-11-29T12:25:28+00:00",
+      "stage": "publish_requested",
       "container_id": "18136632769690068"
     }
   }

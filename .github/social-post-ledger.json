@@ -7363,10 +7363,12 @@
   },
   "20261116-anthropic-cvd-policy-timelines": {
     "threads": {
-      "status": "attempting",
-      "updated_at": "2026-11-29T02:18:01+00:00",
+      "status": "published",
+      "updated_at": "2026-11-29T02:18:03+00:00",
       "stage": "publish_requested",
-      "container_id": "18658100245025451"
+      "container_id": "18658100245025451",
+      "remote_id": "18658100245025451",
+      "permalink": "https://www.threads.com/@work_signal_japan/post/DgTvRSrGjrp"
     }
   }
 }

@@ -7779,10 +7779,12 @@
   },
   "20261127-boj-kamiyama-digital-money-tokenization": {
     "threads": {
-      "status": "attempting",
-      "updated_at": "2026-11-29T11:18:17+00:00",
+      "status": "published",
+      "updated_at": "2026-11-29T11:18:19+00:00",
       "stage": "publish_requested",
-      "container_id": "18140756569730924"
+      "container_id": "18140756569730924",
+      "remote_id": "18140756569730924",
+      "permalink": "https://www.threads.com/@work_signal_japan/post/DgUtGUMIJ8u"
     }
   }
 }

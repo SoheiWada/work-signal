@@ -7883,10 +7883,12 @@
   },
   "20261127-tokyo-cpi-november-29pct": {
     "threads": {
-      "status": "attempting",
-      "updated_at": "2026-11-29T11:21:39+00:00",
+      "status": "published",
+      "updated_at": "2026-11-29T11:21:42+00:00",
       "stage": "publish_requested",
-      "container_id": "17903036352610729"
+      "container_id": "17903036352610729",
+      "remote_id": "17903036352610729",
+      "permalink": "https://www.threads.com/@work_signal_japan/post/DgUte5MFdQ0"
     }
   }
 }

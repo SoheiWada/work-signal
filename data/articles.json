@@ -1,5 +1,49 @@
 [
   {
+    "id": "20261120-ai-scientific-verification-infrastructure",
+    "title": "AIと科学の検証をどう読むか──リーマン予想・創薬ベンチマーク・GPUカーネルの形式検証",
+    "summary": "11月20〜21日の3発表は、AI関連の科学・計算の成果をどのように検証するかという問いを示している。数学の証明、創薬課題の成績、ソフトウェアの形式検証は証拠の意味が異なる。各発行元の主張と独立した確認の範囲を区別して読む必要がある。",
+    "category": "AI",
+    "score": 90,
+    "published_at": "2026-11-29",
+    "published_at_time": "2026-11-29T11:29:37.363Z",
+    "source_url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+    "status": "published",
+    "format": "deep_dive",
+    "quick_take": "11月20〜21日の3発表は、AI関連の科学・計算の成果をどのように検証するかという問いを示している。数学の証明、創薬課題の成績、ソフトウェアの形式検証は証拠の意味が異なる。各発行元の主張と独立した確認の範囲を区別して読む必要がある。",
+    "sections": [
+      {
+        "title": "数学：証明の検証",
+        "body": "Lean FROとMathlib Initiativeは11月21日付の共同声明で、Levent Alpögeが20日に公開した1700万行のLeanライブラリについて、定理の記述との一致、コンパイル、独立した証明検査器による確認などを根拠に正しいとする見解を表明した。一方で11月29日の確認時点でもClay Mathematics Instituteの公式ページはActive表記であり、同研究所による最終認定を確認したわけではない。"
+      },
+      {
+        "title": "創薬：課題の成績を測る",
+        "body": "OpenAIは20日、医薬品化学の99問を用いるMedChemBenchを紹介した。117件の論文・特許と761種類の分子構造が対象で、GPT-6.2 Astraはxhigh設定で利用可能な得点の84.5%を得たという。これは評価課題の成績で、新薬開発の成功率を意味しない。"
+      },
+      {
+        "title": "計算：実装の仕様適合性を確認",
+        "body": "CertiKは20日、Columbia Universityの研究者らとのTensorLeanの成果を発表した。149のコンパイル済みGPUカーネルを評価し、83がLean仕様を満たすことを証明、6ライブラリで38件のバグを発見したと報告する。証明は明示された仕様や条件の範囲内で成立する。"
+      },
+      {
+        "title": "実務で確認すべき証拠",
+        "body": "数学では定理と証明器、研究評価では課題設計と評価条件、ソフトウェアでは仕様と適用範囲を確認する。単一の数字や「検証済み」のラベルで異なる種類の成果を同列に扱わないことが重要だ。"
+      },
+      {
+        "title": "不確実性・留保",
+        "body": "原典発表の内容を照合した解説で、証明の独自実行や創薬実験、GPU検証の再現は行っていない。ClayのActive表記を明記し、リーマン予想の最終解決を断定しない。\n\n参考資料\n- https://www.claymath.org/millennium/riemann-hypothesis/\n- https://openai.com/index/introducing-medchembench/\n- https://www.certik.com/ko/blog/tensorlean-certik-and-columbia-university-researchers-formally-verified-production-ai-kernels-from-deepseek-and-flashattention"
+      }
+    ],
+    "social_publish": true,
+    "social_platforms": [
+      "threads",
+      "instagram",
+      "instagram_story",
+      "facebook"
+    ],
+    "publication_key": "f04bb91c0b8c41a58749f0422ab333033e19293aec3595db60b5b5498bc5a399",
+    "publication_policy_version": "work-signal-autopublish-2026-11-01-v1"
+  },
+  {
     "id": "20261123-anthropic-enterprise-frontier-safeguards-beta",
     "title": "Anthropic、ゼロデータ保持と両立する企業向け安全監視「Enterprise Frontier Safeguards」を公開ベータへ──顧客管理の保存領域で横断監視",
     "summary": "Anthropicは11月23日、企業向けの自動安全監視Enterprise Frontier Safeguards（EFS）を公開ベータに移行した。顧客が管理するクラウド保存領域のデータを使って複数のリクエストにまたがる不正利用を検知する仕組みだ。顧客の入出力はその領域に配信された後、Anthropicやクラウド事業者によるコピーの保持を行わないと説明している。",

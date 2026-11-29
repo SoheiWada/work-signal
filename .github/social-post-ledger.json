@@ -7754,7 +7754,9 @@
   "20261126-deepseek-v4-pro-shutdown-resistance-concordia": {
     "threads": {
       "status": "attempting",
-      "updated_at": "2026-11-29T11:17:29+00:00"
+      "updated_at": "2026-11-29T11:17:37+00:00",
+      "stage": "publish_requested",
+      "container_id": "17896119828617316"
     }
   }
 }

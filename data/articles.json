@@ -1,5 +1,49 @@
 [
   {
+    "id": "20261122-ai-development-pacing-governance",
+    "title": "AI開発を律する3つの仕組み──能力指標・独立評価・脆弱性開示期限",
+    "summary": "11月に公表されたOpenAIとAnthropicの3つの取り組みを、AI開発の統制という観点で整理する。能力の測定、独立評価、脆弱性の開示はそれぞれ異なる課題に対処するもので、業界全体の共通ルールが成立したわけではない。",
+    "category": "AI",
+    "score": 89,
+    "published_at": "2026-11-29",
+    "published_at_time": "2026-11-29T12:20:05.379Z",
+    "source_url": "https://openai.com/index/perplexity-and-intelligence/",
+    "status": "published",
+    "format": "deep_dive",
+    "quick_take": "11月に公表されたOpenAIとAnthropicの3つの取り組みを、AI開発の統制という観点で整理する。能力の測定、独立評価、脆弱性の開示はそれぞれ異なる課題に対処するもので、業界全体の共通ルールが成立したわけではない。",
+    "sections": [
+      {
+        "title": "能力の進展を比較する",
+        "body": "OpenAIの主席科学者Jakub Pachockiは11月22日、パープレキシティを開発者間の比較や安全基準の議論に使う案を提示した。データセットの違いや学習後の能力向上を十分に捉えられないことなど、指標自体の限界も説明している。"
+      },
+      {
+        "title": "外部評価者を開発に近づける",
+        "body": "11月16日、OpenAIはApollo Research、METR、Transluce、Goodfireとの独立評価の第1段階を発表。各組織のアクセスや評価範囲、公表と責任ある開示に関する手続きを設ける。個々の評価がすべての安全性を証明するものではない。"
+      },
+      {
+        "title": "脆弱性開示の猶予を見直す",
+        "body": "Anthropicは11月16日、協調的脆弱性開示の期限をHIGH・CRITICALで90日から30日、その他で45日に短縮すると発表した。2027年1月1日以降に報告する案件が対象で、進行中の案件の期限は維持される。"
+      },
+      {
+        "title": "企業の調達と運用にどう生かすか",
+        "body": "能力指標の変化だけでなく、第三者による評価の範囲、評価後の修正、脆弱性情報を受け取った際の社内対応期限を確認する。三つの取り組みを区別して管理することで、性能と安全性の評価を混同しにくくなる。"
+      },
+      {
+        "title": "不確実性・留保",
+        "body": "3社ではなく2社の3発表を横断する編集分析。パープレキシティ案は個人の提案で、業界合意や法的上限ではない。既報の独立評価は背景の一要素として扱う。\n\n参考資料\n- https://openai.com/index/our-first-phase-of-embedded-assessments/\n- https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines"
+      }
+    ],
+    "social_publish": true,
+    "social_platforms": [
+      "threads",
+      "instagram",
+      "instagram_story",
+      "facebook"
+    ],
+    "publication_key": "794ce8be04c0b0c998a9f9d9bb3d6f720f1188c7d85cea7fec5fcca6e089a12f",
+    "publication_policy_version": "work-signal-autopublish-2026-11-01-v1"
+  },
+  {
     "id": "20261113-fed-financial-stability-report-ai-top-risk",
     "title": "FRB金融安定報告を読む──AIが市場関係者の懸念で最多、データセンター資金調達にも注目",
     "summary": "FRBの2026年11月金融安定報告によれば、9～10月に調査した23の市場関係者のうち87%がAI関連のリスクを挙げた。春の調査では50%だった。AI投資と金融安定の関係を理解するため、速報ではなく報告書の基礎データとして整理する。",

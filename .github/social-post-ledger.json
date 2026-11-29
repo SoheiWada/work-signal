@@ -7442,7 +7442,9 @@
   "20261124-openai-ifood-remote-agents": {
     "threads": {
       "status": "attempting",
-      "updated_at": "2026-11-29T02:20:44+00:00"
+      "updated_at": "2026-11-29T02:20:53+00:00",
+      "stage": "publish_requested",
+      "container_id": "18472647472184151"
     }
   }
 }

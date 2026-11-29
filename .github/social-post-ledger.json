@@ -7727,10 +7727,12 @@
   },
   "20261127-wp-rocket-unauthenticated-rce-cve-2026-125812": {
     "threads": {
-      "status": "attempting",
-      "updated_at": "2026-11-29T11:16:56+00:00",
+      "status": "published",
+      "updated_at": "2026-11-29T11:16:58+00:00",
       "stage": "publish_requested",
-      "container_id": "18435881509149912"
+      "container_id": "18435881509149912",
+      "remote_id": "18435881509149912",
+      "permalink": "https://www.threads.com/@work_signal_japan/post/DgUs8b0IM3T"
     }
   }
 }

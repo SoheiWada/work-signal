@@ -2,13 +2,13 @@
   "version": 1,
   "provider": "balldontlie",
   "season": 2026,
-  "throughDate": "2026-11-28",
-  "fetchedAt": "2026-11-29T03:05:58.950Z",
-  "lastAttemptAt": "2026-11-29T03:05:58.950Z",
+  "throughDate": "2026-11-29",
+  "fetchedAt": "2026-11-29T18:45:11.297Z",
+  "lastAttemptAt": "2026-11-29T18:45:11.297Z",
   "refreshState": "ok",
   "paginationComplete": true,
   "standingsAvailable": true,
-  "countedGames": 283,
+  "countedGames": 286,
   "standingsReason": null,
   "teams": [
     {
@@ -43,7 +43,7 @@
       "code": "CHI",
       "name": "Chicago Bulls",
       "conference": "East",
-      "wins": 6,
+      "wins": 7,
       "losses": 12
     },
     {
@@ -85,7 +85,7 @@
       "code": "HOU",
       "name": "Houston Rockets",
       "conference": "West",
-      "wins": 14,
+      "wins": 15,
       "losses": 5
     },
     {
@@ -93,7 +93,7 @@
       "name": "Indiana Pacers",
       "conference": "East",
       "wins": 6,
-      "losses": 13
+      "losses": 14
     },
     {
       "code": "LAC",
@@ -127,7 +127,7 @@
       "code": "MIL",
       "name": "Milwaukee Bucks",
       "conference": "East",
-      "wins": 2,
+      "wins": 3,
       "losses": 18
     },
     {
@@ -156,7 +156,7 @@
       "name": "Oklahoma City Thunder",
       "conference": "West",
       "wins": 10,
-      "losses": 9
+      "losses": 10
     },
     {
       "code": "ORL",
@@ -170,7 +170,7 @@
       "name": "Philadelphia 76ers",
       "conference": "East",
       "wins": 16,
-      "losses": 4
+      "losses": 5
     },
     {
       "code": "PHX",
@@ -224,6 +224,36 @@
   ],
   "sets": [
     [
+      {
+        "id": "21718208",
+        "date": "2026-11-28",
+        "home": "HOU",
+        "away": "PHI",
+        "homeScore": 131,
+        "awayScore": 93,
+        "competition": "regular",
+        "countsForStandings": true
+      },
+      {
+        "id": "21718207",
+        "date": "2026-11-28",
+        "home": "MIL",
+        "away": "OKC",
+        "homeScore": 119,
+        "awayScore": 111,
+        "competition": "regular",
+        "countsForStandings": true
+      },
+      {
+        "id": "21718206",
+        "date": "2026-11-28",
+        "home": "CHI",
+        "away": "IND",
+        "homeScore": 108,
+        "awayScore": 107,
+        "competition": "regular",
+        "countsForStandings": true
+      },
       {
         "id": "21718205",
         "date": "2026-11-28",

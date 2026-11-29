@@ -7832,7 +7832,9 @@
   "20261123-anthropic-enterprise-frontier-safeguards-beta": {
     "threads": {
       "status": "attempting",
-      "updated_at": "2026-11-29T11:19:56+00:00"
+      "updated_at": "2026-11-29T11:20:03+00:00",
+      "stage": "publish_requested",
+      "container_id": "18146229343612131"
     }
   }
 }

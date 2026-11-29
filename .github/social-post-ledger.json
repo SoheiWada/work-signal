@@ -7520,7 +7520,9 @@
   "20261123-microsoft-rocket-rl-infrastructure-mai-base-2": {
     "threads": {
       "status": "attempting",
-      "updated_at": "2026-11-29T02:23:25+00:00"
+      "updated_at": "2026-11-29T02:23:45+00:00",
+      "stage": "container_created",
+      "container_id": "18136588207690068"
     }
   }
 }

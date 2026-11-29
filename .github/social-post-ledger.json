@@ -7285,10 +7285,12 @@
   },
   "20261123-openai-cisco-shirudo-self-defending-linux": {
     "threads": {
-      "status": "attempting",
-      "updated_at": "2026-11-29T01:06:48+00:00",
+      "status": "published",
+      "updated_at": "2026-11-29T01:06:50+00:00",
       "stage": "publish_requested",
-      "container_id": "18120041891037365"
+      "container_id": "18120041891037365",
+      "remote_id": "18120041891037365",
+      "permalink": "https://www.threads.com/@work_signal_japan/post/DgTnHg7lJiD"
     }
   }
 }

@@ -7909,10 +7909,12 @@
   },
   "20261120-ai-scientific-verification-infrastructure": {
     "threads": {
-      "status": "attempting",
-      "updated_at": "2026-11-29T11:33:58+00:00",
+      "status": "published",
+      "updated_at": "2026-11-29T11:34:00+00:00",
       "stage": "publish_requested",
-      "container_id": "17926262229453994"
+      "container_id": "17926262229453994",
+      "remote_id": "17926262229453994",
+      "permalink": "https://www.threads.com/@work_signal_japan/post/DgUu5LLFh_r"
     }
   }
 }

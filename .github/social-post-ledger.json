@@ -7724,5 +7724,11 @@
       "remote_id": "1522891270900103_122113362429543397",
       "permalink": "https://www.facebook.com/122108994201543397/posts/122113362429543397"
     }
+  },
+  "20261127-wp-rocket-unauthenticated-rce-cve-2026-125812": {
+    "threads": {
+      "status": "attempting",
+      "updated_at": "2026-11-29T11:16:49+00:00"
+    }
   }
 }

@@ -7935,10 +7935,12 @@
   },
   "20261122-ai-development-pacing-governance": {
     "threads": {
-      "status": "attempting",
-      "updated_at": "2026-11-29T12:24:12+00:00",
+      "status": "published",
+      "updated_at": "2026-11-29T12:24:18+00:00",
       "stage": "publish_requested",
-      "container_id": "18136632745690068"
+      "container_id": "18136632745690068",
+      "remote_id": "18100457006394508",
+      "permalink": "https://www.threads.com/@work_signal_japan/post/DgU0pOLFh0G"
     }
   }
 }

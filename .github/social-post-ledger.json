@@ -7988,7 +7988,9 @@
   "20261125-fcc-spacex-starmind-orbital-data-center": {
     "threads": {
       "status": "attempting",
-      "updated_at": "2026-11-29T12:26:08+00:00"
+      "updated_at": "2026-11-29T12:26:14+00:00",
+      "stage": "publish_requested",
+      "container_id": "18106132046373118"
     }
   }
 }

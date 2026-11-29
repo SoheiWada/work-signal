@@ -1,5 +1,45 @@
 [
   {
+    "id": "20261125-anthropic-messages-api-rust-migration",
+    "title": "Anthropic、Messages APIをPythonからRustへ移行──Claudeが書き、検証がボトルネックになった現場記録",
+    "summary": "Anthropicは11月25日、Messages APIのPythonからRustへの移行を報告した。Claudeが中核処理の初版を約1週間で作成した一方、開発の中心課題は本番と同じ振る舞いを確かめることだった。同社計測では1リクエスト当たりCPU使用量が約70%減り、顧客のClaude Codeリクエストにおける初回トークンまでの中央値が約20%短縮された。",
+    "category": "AI",
+    "score": 82,
+    "published_at": "2026-11-29",
+    "published_at_time": "2026-11-29T11:09:50.210Z",
+    "source_url": "https://www.anthropic.com/research/migrating-api-to-rust",
+    "status": "published",
+    "format": "brief",
+    "quick_take": "Anthropicは11月25日、Messages APIのPythonからRustへの移行を報告した。Claudeが中核処理の初版を約1週間で作成した一方、開発の中心課題は本番と同じ振る舞いを確かめることだった。同社計測では1リクエスト当たりCPU使用量が約70%減り、顧客のClaude Codeリクエストにおける初回トークンまでの中央値が約20%短縮された。",
+    "sections": [
+      {
+        "title": "テスト合格と実運用の一致は別物",
+        "body": "2024年初頭から2026年秋までにAPIトラフィックは約1,800倍に増加した。2026年5月には同社全体でマージされるコードの80%超をClaudeが書いていたが、移行用のRust版は4月時点でテストの約98%に合格しても、本番の入力比較では約4分の1しか一致しなかった。既存のテストの移植にも弱められた検証条件が100件超見つかった。"
+      },
+      {
+        "title": "本番を使った検証と人間のレビュー",
+        "body": "新旧のAPIで処理を比較し、モデルは一度だけ実行して結果を再利用した。差異の位置と大きさを記録して不具合を分類し、顧客の入出力本文を読まずに修正候補を検証した。局所的な比較、本番データでの比較、教訓の蓄積を分け、技術者が修正をレビューした。公開トラフィックのRustへの移行は2026年9月と図の説明にある。"
+      },
+      {
+        "title": "実務への示唆",
+        "body": "既存サービスをAIで改修する際は、テストだけでなく本番で観測できる検証指標と、人が承認する境界を設けることが重要だ。性能の改善だけでなく、課金や利用上限への影響も確認したい。"
+      },
+      {
+        "title": "不確実性・留保",
+        "body": "数値はAnthropicの自社計測で、CPUは1地域、初回トークンは顧客のClaude Codeリクエストの短期間の比較。一般的なAPI全体や他社で同じ改善が得られるとは限らない。"
+      }
+    ],
+    "social_publish": true,
+    "social_platforms": [
+      "threads",
+      "instagram",
+      "instagram_story",
+      "facebook"
+    ],
+    "publication_key": "f15bc28db25e46f132cf5ffdb539d14a40c460e8ae170a562eab2435ee099a29",
+    "publication_policy_version": "work-signal-autopublish-2026-11-01-v1"
+  },
+  {
     "id": "20261127-tokyo-cpi-november-29pct",
     "title": "東京都区部CPI、11月のコアは2.9%上昇──10月の2.6%から加速、エネルギーを除く指数は鈍化",
     "summary": "総務省統計局は11月27日、東京都区部の2026年11月分消費者物価指数（中旬速報値）を公表した。生鮮食品を除く総合指数は前年同月比2.9%上昇し、10月の2.6%から加速した。生鮮食品とエネルギーを除く指数は同2.5%で、10月の2.6%から鈍化している。物価の基調を判断する際は、二つの指数を分けて見る必要がある。",

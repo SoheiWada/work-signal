@@ -1,5 +1,41 @@
 [
   {
+    "id": "20261113-fed-financial-stability-report-ai-top-risk",
+    "title": "FRB金融安定報告を読む──AIが市場関係者の懸念で最多、データセンター資金調達にも注目",
+    "summary": "FRBの2026年11月金融安定報告によれば、9～10月に調査した23の市場関係者のうち87%がAI関連のリスクを挙げた。春の調査では50%だった。AI投資と金融安定の関係を理解するため、速報ではなく報告書の基礎データとして整理する。",
+    "category": "経済",
+    "score": 82,
+    "published_at": "2026-11-29",
+    "published_at_time": "2026-11-29T12:16:19.100Z",
+    "source_url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20261113.pdf",
+    "status": "published",
+    "format": "brief",
+    "quick_take": "FRBの2026年11月金融安定報告によれば、9～10月に調査した23の市場関係者のうち87%がAI関連のリスクを挙げた。春の調査では50%だった。AI投資と金融安定の関係を理解するため、速報ではなく報告書の基礎データとして整理する。",
+    "sections": [
+      {
+        "title": "調査の87%は市場参加者の回答",
+        "body": "報告書のBox 5.1によると、AIは調査対象者が挙げた懸念の中で最も多かった。これは市場関係者のリスク認識であり、FRBがAIを最大の金融リスクと公式に認定したという意味ではない。"
+      },
+      {
+        "title": "投資拡大と資金調達",
+        "body": "報告書は2026年10月までのデータセンター関連企業の債券発行額が6,800億ドルを超え、2023年の1,300億ドルから増加したと示す。公募債券の残高は1.1兆ドルを超える。発行額と残高は異なる指標で、負債総額と混同しないことが重要だ。"
+      },
+      {
+        "title": "不確実性・留保",
+        "body": "市場関係者23人を対象とする調査であり、金融市場全体の代表値とは限らない。11月13日付報告書のデータを扱う背景記事で、当日の速報ではない。\n\n参考資料\n- https://www.federalreserve.gov/publications/files/financial-stability-report-20261113.pdf"
+      }
+    ],
+    "social_publish": true,
+    "social_platforms": [
+      "threads",
+      "instagram",
+      "instagram_story",
+      "facebook"
+    ],
+    "publication_key": "18c42bb1727f99f2a26a43629a39acb25854600f7ee6f31d7158e8c12e8a836d",
+    "publication_policy_version": "work-signal-autopublish-2026-11-01-v1"
+  },
+  {
     "id": "20261125-fcc-spacex-starmind-orbital-data-center",
     "title": "FCC、SpaceXの軌道計算システムを条件付き承認──最大100万機、初号機の運用期限は2033年",
     "summary": "米連邦通信委員会（FCC）宇宙局は11月25日、SpaceXの軌道データセンターシステムStarmindを条件付きで承認した。認可上限は100万機。運用期限や軌道上の安全に関する条件が付いており、衛星が既に展開されたわけではない。",

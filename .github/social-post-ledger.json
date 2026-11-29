@@ -7416,7 +7416,9 @@
   "20261123-ai-employment-hiring-freeze-work-redesign": {
     "threads": {
       "status": "attempting",
-      "updated_at": "2026-11-29T02:19:30+00:00"
+      "updated_at": "2026-11-29T02:19:37+00:00",
+      "stage": "publish_requested",
+      "container_id": "18134049709828971"
     }
   }
 }

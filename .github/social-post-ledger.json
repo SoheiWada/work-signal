@@ -7328,7 +7328,9 @@
     },
     "facebook": {
       "status": "attempting",
-      "updated_at": "2026-11-29T02:16:49+00:00"
+      "updated_at": "2026-11-29T02:16:51+00:00",
+      "stage": "publish_requested",
+      "container_id": ""
     }
   }
 }

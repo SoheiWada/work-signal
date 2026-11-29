@@ -7936,7 +7936,9 @@
   "20261122-ai-development-pacing-governance": {
     "threads": {
       "status": "attempting",
-      "updated_at": "2026-11-29T12:23:49+00:00"
+      "updated_at": "2026-11-29T12:24:10+00:00",
+      "stage": "container_created",
+      "container_id": "18136632745690068"
     }
   }
 }

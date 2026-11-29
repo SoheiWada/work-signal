@@ -1,5 +1,45 @@
 [
   {
+    "id": "20261125-fcc-spacex-starmind-orbital-data-center",
+    "title": "FCC、SpaceXの軌道計算システムを条件付き承認──最大100万機、初号機の運用期限は2033年",
+    "summary": "米連邦通信委員会（FCC）宇宙局は11月25日、SpaceXの軌道データセンターシステムStarmindを条件付きで承認した。認可上限は100万機。運用期限や軌道上の安全に関する条件が付いており、衛星が既に展開されたわけではない。",
+    "category": "AI",
+    "score": 81,
+    "published_at": "2026-11-29",
+    "published_at_time": "2026-11-29T12:14:14.999Z",
+    "source_url": "https://docs.fcc.gov/public/attachments/DA-26-1273A1.txt",
+    "status": "published",
+    "format": "brief",
+    "quick_take": "米連邦通信委員会（FCC）宇宙局は11月25日、SpaceXの軌道データセンターシステムStarmindを条件付きで承認した。認可上限は100万機。運用期限や軌道上の安全に関する条件が付いており、衛星が既に展開されたわけではない。",
+    "sections": [
+      {
+        "title": "認可と実際の展開は別",
+        "body": "FCCの決定文書DA 26-1273では初号機の配置・運用期限を2033年11月25日、認可上限の10%を2035年、50%を2038年、残りを2040年までとしている。期限を満たさなければ認可が失効する条件がある。"
+      },
+      {
+        "title": "廃棄方法の例外は未決",
+        "body": "大気圏への再突入によらない廃棄に関する免除要求は先送りされた。その方法を採るには変更申請と追加の根拠が必要。半年ごとの衛星運用等の報告も求められる。"
+      },
+      {
+        "title": "事業者が見るべき点",
+        "body": "軌道上の計算資源は地上の電力や冷却設備の制約を補う構想だが、認可は経済性や実用性の検証ではない。実証、通信、保守、廃棄、資金調達の進捗を別々に見る必要がある。"
+      },
+      {
+        "title": "不確実性・留保",
+        "body": "FCCの正本URLは403。別配布元掲載の決定文書DA 26-1273を表紙・本文・条件10で照合した。承認は上限と条件であり、実機展開、費用、性能、事業化を保証しない。\n\n参考資料\n- https://eu-assets.contentstack.com/v3/assets/blt23eb5bbc4124baa6/bltf4cdf2af47159e12/6b071c5f5506bb38bca5b0ec/FCC_report_and_order_on_SpaceX_Starmind_AI_constellation_11-25-2026.pdf"
+      }
+    ],
+    "social_publish": true,
+    "social_platforms": [
+      "threads",
+      "instagram",
+      "instagram_story",
+      "facebook"
+    ],
+    "publication_key": "76b8aa8a332d03749117f80f75c9ccfab3dac337cf245827037cb7df9f222777",
+    "publication_policy_version": "work-signal-autopublish-2026-11-01-v1"
+  },
+  {
     "id": "20261120-ai-scientific-verification-infrastructure",
     "title": "AIと科学の検証をどう読むか──リーマン予想・創薬ベンチマーク・GPUカーネルの形式検証",
     "summary": "11月20〜21日の3発表は、AI関連の科学・計算の成果をどのように検証するかという問いを示している。数学の証明、創薬課題の成績、ソフトウェアの形式検証は証拠の意味が異なる。各発行元の主張と独立した確認の範囲を区別して読む必要がある。",

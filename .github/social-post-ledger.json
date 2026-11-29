@@ -7910,7 +7910,9 @@
   "20261120-ai-scientific-verification-infrastructure": {
     "threads": {
       "status": "attempting",
-      "updated_at": "2026-11-29T11:33:51+00:00"
+      "updated_at": "2026-11-29T11:33:58+00:00",
+      "stage": "publish_requested",
+      "container_id": "17926262229453994"
     }
   }
 }

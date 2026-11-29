@@ -1,5 +1,48 @@
 [
   {
+    "id": "20261123-geoserver-unauthenticated-rce-chain-cve-2026-120705",
+    "title": "GeoServerに未認証RCEチェーン、実証済みの悪用でCISAがKEV登録──修正版への更新と管理者パスワードの変更を",
+    "summary": "GeoServerに、認証なしでリモートコード実行に至る5段の脆弱性チェーンが見つかった。入口の2件について、米CISAは実際に悪用されているとして11月27日にKEVカタログへ追加し、連邦機関に対応期限11月30日を課した。修正版は10月19日に出ていたが、脆弱性の詳細と概念実証コードが公開されたのは11月23日。未更新のままインターネットに露出するGeoServerは、公開された攻撃コードと生きたスキャンに同時にさらされている。",
+    "category": "SECURITY",
+    "score": 81,
+    "published_at": "2026-11-29",
+    "published_at_time": "2026-11-29T06:44:55.823Z",
+    "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+    "status": "published",
+    "format": "brief",
+    "quick_take": "GeoServerに、認証なしでリモートコード実行に至る5段の脆弱性チェーンが見つかった。入口の2件について、米CISAは実際に悪用されているとして11月27日にKEVカタログへ追加し、連邦機関に対応期限11月30日を課した。修正版は10月19日に出ていたが、脆弱性の詳細と概念実証コードが公開されたのは11月23日。未更新のままインターネットに露出するGeoServerは、公開された攻撃コードと生きたスキャンに同時にさらされている。",
+    "sections": [
+      {
+        "title": "5段のチェーン──入口はファイル読み取りと権限バイパス",
+        "body": "GeoServerは2026年11月23日、5件の脆弱性が連なって未認証のリモートコード実行（RCE）に至ることを公表した。公式の深刻度評価（プロジェクトのセキュリティ更新、2026-11-23）は、保存済みクエリの例外処理がデータディレクトリのパスを開示するCVE-2026-129244がMedium、サービス名の解釈の差異によるセキュリティ照合の回避（CVE-2026-129243）と、WFSの保存済みクエリ処理の欠陥による未認証のファイル読み取り・SSRF（CVE-2026-120705）、JDBCサービスのデシリアライゼーションによる管理者権限のコード実行（CVE-2026-129242）がいずれもHigh、予測可能なremember-meキーによる管理者セッションの偽造（CVE-2026-129245）がCriticalで、チェーン全体が公式にCriticalと評価されたわけではない。本稿では攻撃を再現する具体的な手順・設定値・認証情報偽造の詳細は扱わず、影響と対策に絞る。チェーンはRapid7のJonah Burgess氏（CryptoCat）が8月2日に報告し、概念実証コードは11月23日に公開された。Eye Securityも独自に重なるチェーンを発見している。"
+      },
+      {
+        "title": "KEV登録と11月30日の対応期限",
+        "body": "watchTowrは11月25日、世界各地のハニーポットでCVE-2026-120705とCVE-2026-129243に対する悪用とみられるトラフィックを観測したと発表した。観測されたのは、保存済みクエリの作成と呼び出しで脆弱性を確認するプローブが中心で、侵入の成功まで確認されたものではない。実際に悪用されていることの公式な確認は、CISAによるKEV登録が担っている。米CISAは11月27日、この2件をKEVカタログへ追加し、連邦機関に対応期限2026年11月30日を課した。KEVへの登録は、脆弱性が実際に悪用されていることを米政府が公式に認めたことを意味する。修正版はGeoServer 3.0.2／2.28.6／2.27.7、GeoTools 35.2／34.6／33.7で、修正自体は10月19日にリリースされていたが、CVEの付与後に勧告が公開されたのは11月23日だった。2.27.xは公式サポートが終了しているが、今回の修正版は提供されている。Eye Securityの集計では、インターネットから到達可能なGeoServerは3,000台超ある。"
+      },
+      {
+        "title": "読者への具体的な影響",
+        "body": "GeoServerを運用する読者は、まず自組織のGeoServerの版を確認し、修正版（3.0.2／2.28.6／2.27.7）へ直ちに更新すること。更新できない場合は、プロキシの手前で`service`パラメータに`/`を含むリクエストを遮断すること（GeoServerの勧告が示す緩和策）。あわせて、匿名ユーザーへのWFSの提供を制限するか、不要ならWFS自体を無効化すること。次に、データディレクトリの`wfs/query`と`workspaces/*/wfs/query`に、身に覚えのない保存済みクエリがないか確認すること。身に覚えのない保存済みクエリがあれば、侵害の疑いとして扱うこと。露出の疑いがある場合は、管理者パスワードのダイジェストとremember-meキーが読まれたものとして、管理者パスワードを変更すること（勧告もその旨を明記している）。GeoServerを使っていない読者にとっても、修正版が先に出ていても勧告の公開が遅れると、公開された攻撃コードと生きたスキャンが同時に来るという、パッチ適用の猶予の危うさを示す事例として、自社の公開サービスの点検材料になる。"
+      },
+      {
+        "title": "不確実性・留保",
+        "body": "本記事はCISAのKEVカタログ（https://www.cisa.gov/known-exploited-vulnerabilities-catalog ）を本回で直接確認し、CVE-2026-120705とCVE-2026-129243の追加日2026-11-27、対応期限2026-11-30、5件のCVEによる未認証RCEへの連鎖の記載を確認した。GeoServerのプロジェクト勧告（GHSA-39mw-5chv-jh47「Unauthenticated WFS GetFeatureById XML injection」、GHSA-rv5g-g2r9-58rj「Service security rules bypassed with a prefixed service name such as x/WFS」）も本回で直接確認し、未認証でのファイル読み取り・SSRF、x/WFSによる権限バイパス、修正版（3.0.2／2.28.6／2.27.7、GeoTools 35.2／34.6／33.7）、緩和策（`/`を含むserviceパラメータの遮断、保存済みクエリの点検、管理者パスワードの変更）を確認した。深刻度の内訳は、GeoServerの公式セキュリティ更新（2026-11-23、https://geoserver.org/vulnerability/2026/11/23/cve-update.html ）が示す公式評価に本回で直接確認した。KEV掲載の2件（CVE-2026-120705、CVE-2026-129243）はいずれもHigh、構成要素のCVE-2026-129245はCritical、CVE-2026-129244はMedium、CVE-2026-129242はHighである。本稿のseverityはKEV掲載2件の公式評価に基づくHIGH案とし、チェーン全体が公式にCriticalと認定されたものではない。watchTowrのハニーポット観測について、捕捉されたトラフィックは公開された概念実証コードと同じUser-Agent（GeoServer-RCE-PoC）を使っており、悪用の観測の一部は概念実証コードのスキャンである可能性があるため、本稿では実証済みの悪用の根拠をCISAのKEV登録とし、watchTowrの観測は参考として記す。悪用の規模・攻撃者の特定・ランサムウェアとの関連は公表されておらず、本稿では断定していない。severityはKEV掲載2件の公式評価（High）とKEV登録に基づくHIGH案であり、最終判断はEditor／所有者に委ねる。第2段階の重複確認（sitemap再取得＋当日Issue再取得）を原稿完成直前に実施し、新規の重複なし（最新記事は20261125-fed-bowman-modernizing-bank-supervisionのまま、最新OPEN Issueは#584のまま）。\n\n参考資料\n- https://github.com/geoserver/geoserver/security/advisories/GHSA-39mw-5chv-jh47 （GeoServerプロジェクト勧告「Unauthenticated WFS GetFeatureById XML injection」。CVE-2026-120705、未認証でのファイル読み取り・SSRF、修正版3.0.2／2.28.6／2.27.7）\n- https://github.com/geoserver/geoserver/security/advisories/GHSA-rv5g-g2r9-58rj （GeoServerプロジェクト勧告「Service security rules bypassed with a prefixed service name such as x/WFS」。CVE-2026-129243、匿名での保存済みクエリ作成、修正版3.0.2／2.28.6／2.27.7）"
+      }
+    ],
+    "social_publish": true,
+    "social_platforms": [
+      "threads",
+      "instagram",
+      "instagram_story",
+      "facebook"
+    ],
+    "social_security_severity": "HIGH",
+    "social_security_product": "GeoServer 3.0.0〜3.0.1、2.28.0〜2.28.5、2.27.6以前（修正版 3.0.2／2.28.6／2.27.7）",
+    "social_security_action": "修正版への更新、管理者パスワードの変更とremember-meキーの無効化、WFSの匿名利用の制限、保存済みクエリの点検",
+    "publication_key": "141b54ac5f347a339862151ccbbe6a65b960366b6b9d821e05b5536838bedad9",
+    "publication_policy_version": "work-signal-autopublish-2026-11-01-v1"
+  },
+  {
     "id": "20261124-hexpm-cve-2026-129514-rce",
     "title": "Hex.pmに認証不要のRCE、CVSS 10.0──パッケージレジストリで6台のサーバーが侵害、利用者はパスワードと2FAの更新を",
     "summary": "パッケージレジストリHex.pmは11月24日、認証不要のリモートコード実行の脆弱性（CVE-2026-129514、CVSS 4.0 10.0）を悪用され、11月23日に6台のウェブサーバーで攻撃者のコマンドが実行されたと公表した。脆弱性は2016年2月から存在していた。パッケージの改変やデータベースの書き換えの証拠は見つかっていないが、メールアドレスやパスワードハッシュ、2FAシークレットなどが読まれた可能性は否定できない。レジストリの署名鍵は11月24日時点で未交換で、新しい署名システムに対応したHexクライアントも11月29日時点でまだ提供されていない。利用者全員にパスワード変更と2FAのリセットが求められている。",

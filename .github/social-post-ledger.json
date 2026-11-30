@@ -8065,10 +8065,12 @@
   },
   "20261130-claude-code-task-framing-study": {
     "threads": {
-      "status": "attempting",
-      "updated_at": "2026-11-30T09:04:46+00:00",
+      "status": "published",
+      "updated_at": "2026-11-30T09:04:49+00:00",
       "stage": "publish_requested",
-      "container_id": "18099340022670737"
+      "container_id": "18099340022670737",
+      "remote_id": "18099340022670737",
+      "permalink": "https://www.threads.com/@work_signal_japan/post/DgXCnQIkbrA"
     }
   }
 }

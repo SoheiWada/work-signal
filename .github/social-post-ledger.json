@@ -8047,10 +8047,12 @@
       "permalink": "https://www.threads.com/@work_signal_japan/post/DgXB_dEnC9A"
     },
     "instagram_story": {
-      "status": "attempting",
-      "updated_at": "2026-11-30T08:59:36+00:00",
+      "status": "published",
+      "updated_at": "2026-11-30T08:59:40+00:00",
       "stage": "publish_requested",
-      "container_id": "18165275089488337"
+      "container_id": "18165275089488337",
+      "remote_id": "18035754488859997",
+      "permalink": "https://www.instagram.com/stories/work_signal_japan/4041708048540769554"
     }
   }
 }

@@ -1,5 +1,40 @@
 [
   {
+    "id": "20261130-anthropic-edk2-cve-2026-97631-firmware-rce",
+    "title": "Anthropic、サーバーファームウェアの18年前からの欠陥をAIで発見──EDK IIのPXE起動時に影響",
+    "summary": "Anthropicは11月30日、未公開の研究用AIモデルを使ってEDK IIのネットワーク起動処理に潜む脆弱性CVE-2026-97631を発見したと発表した。ネットワーク起動中の機器が影響を受け、TianoCoreの公式評価はCritical、CVSS 4.0で9.5。",
+    "category": "SECURITY",
+    "score": 88,
+    "published_at": "2026-12-01",
+    "published_at_time": "2026-12-01T01:15:10.820Z",
+    "source_url": "https://www.anthropic.com/research/server-firmware-vulnerability",
+    "status": "published",
+    "format": "brief",
+    "quick_take": "Anthropicは11月30日、未公開の研究用AIモデルを使ってEDK IIのネットワーク起動処理に潜む脆弱性CVE-2026-97631を発見したと発表した。ネットワーク起動中の機器が影響を受け、TianoCoreの公式評価はCritical、CVSS 4.0で9.5。",
+    "sections": [
+      {
+        "title": "影響範囲と発見経緯",
+        "body": "EDK IIのNetworkPkgで、OSの読み込み前に任意コード実行に至るおそれがある。Anthropicは実験環境で再現し、Googleも独立に発見したと公表。ローカルディスクのみで起動する機器はこの経路の影響を受けない。"
+      },
+      {
+        "title": "対策と配布の状況",
+        "body": "参照コードの修正は10月15日に取り込まれたとAnthropicは説明する。一方、公式勧告のPatched versions欄は未修正と表示しており、実機の更新が配布済みとは限らない。ネットワーク起動が不要なら無効化を検討し、メーカーの更新情報と運用環境を確認する。"
+      }
+    ],
+    "social_publish": true,
+    "social_platforms": [
+      "threads",
+      "instagram",
+      "instagram_story",
+      "facebook"
+    ],
+    "social_security_severity": "CRITICAL",
+    "social_security_product": "TianoCore EDK II NetworkPkgの影響版（PXE起動中）",
+    "social_security_action": "メーカーの修正ファームウェアを確認・適用し、不要なネットワーク起動を無効化",
+    "publication_key": "58d3b8e23ac50adf3e52766fa954c1d8f8749fa788b588cd2489b04c0134fe50",
+    "publication_policy_version": "work-signal-autopublish-2026-11-01-v1"
+  },
+  {
     "id": "20261130-aws-marketplace-agentic-payments-express-checkout",
     "title": "AWS Marketplace、米国でAWSアカウント不要の購入に対応──AIエージェントによる決済機能も",
     "summary": "AWS Marketplaceは米国の顧客向けに、AWSアカウントを持たずに一部ソフトウェアを購入できる仕組みを提供している。11月19日にはAIエージェントによる従量決済と会話型の購買機能拡張も発表しており、ソフトウェア調達の入口を広げている。",

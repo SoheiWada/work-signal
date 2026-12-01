@@ -1,5 +1,37 @@
 [
   {
+    "id": "20261130-boj-ueda-nagoya-december-hike",
+    "title": "植田総裁、次回会合も含め政策を判断へ──基調物価2%と緩和的な金融環境を指摘",
+    "summary": "日銀の植田和男総裁は11月30日、名古屋での挨拶で、基調的な物価上昇率が2%に達した現状では上振れと下振れ双方のリスクを考慮すると述べた。次回を含む各政策決定会合で経済・物価・金融情勢を分析し、政策を判断する方針を示した。",
+    "category": "経済",
+    "score": 94,
+    "published_at": "2026-12-01",
+    "published_at_time": "2026-12-01T00:25:50.913Z",
+    "source_url": "https://www.boj.or.jp/about/press/koen_2026/data/ko261130a1.pdf",
+    "status": "published",
+    "format": "brief",
+    "quick_take": "日銀の植田和男総裁は11月30日、名古屋での挨拶で、基調的な物価上昇率が2%に達した現状では上振れと下振れ双方のリスクを考慮すると述べた。次回を含む各政策決定会合で経済・物価・金融情勢を分析し、政策を判断する方針を示した。",
+    "sections": [
+      {
+        "title": "政策金利と金融環境",
+        "body": "政策金利は1.25%程度。企業の貸出金利や支払利息は増えているものの、総裁は実質金利や企業の資金調達環境などを踏まえ、金融環境は引き続き緩和的と判断している。"
+      },
+      {
+        "title": "次回会合への留意点",
+        "body": "経済・物価・金融情勢に応じて金利を引き上げ、緩和の度合いを調整する基本方針を維持した。今回の発言は具体的な利上げ時期や幅を確約するものではない。資金調達を予定する企業は次回会合の決定内容を確認したい。"
+      }
+    ],
+    "social_publish": true,
+    "social_platforms": [
+      "threads",
+      "instagram",
+      "instagram_story",
+      "facebook"
+    ],
+    "publication_key": "b3649cb39d44371053448ca4b96032d4ca17745f4a77add24e1d968e0f5e530e",
+    "publication_policy_version": "work-signal-autopublish-2026-11-01-v1"
+  },
+  {
     "id": "20261130-ai-services-shutdown-nov30",
     "title": "OpenAI・Anthropic・Google、11月30日に旧AIサービスの提供終了──開発者は移行先の確認を",
     "summary": "11月30日、OpenAI、Anthropic、Googleの一部AIサービスや旧モデルが提供終了の日程を迎えた。OpenAIのAgent Builder、AnthropicのClaude Sonnet 4.5、Google Antigravityの旧モデルが対象となる。",

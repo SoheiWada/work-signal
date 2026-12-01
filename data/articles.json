@@ -1,5 +1,45 @@
 [
   {
+    "id": "20261201-gemini-25-pro-flash-auto-reroute",
+    "title": "Google、Gemini 2.5 Pro／FlashのAPI呼び出しを12月1日から自動振り替え──3.8 Flash／3.5 Flash-Liteへ",
+    "summary": "Googleは12月1日から、Gemini APIでgemini-2.5-proへのリクエストをgemini-3.8-flashへ、gemini-2.5-flashへのリクエストをgemini-3.5-flash-liteへ自動で振り替える。呼び出し側がモデル名を変えなくても、応答するのは別のモデルになり、課金も新モデルの料金になる。function callingの検証やthinkingの指定方法など、破壊的な変更もあるため、2.5系を使い続けている開発者は対応を確認したい。",
+    "category": "AI",
+    "score": 82,
+    "published_at": "2026-12-01",
+    "published_at_time": "2026-12-01T00:06:02.128Z",
+    "source_url": "https://aistudio.google.com/docs/changelog",
+    "status": "published",
+    "format": "brief",
+    "quick_take": "Googleは12月1日から、Gemini APIでgemini-2.5-proへのリクエストをgemini-3.8-flashへ、gemini-2.5-flashへのリクエストをgemini-3.5-flash-liteへ自動で振り替える。呼び出し側がモデル名を変えなくても、応答するのは別のモデルになり、課金も新モデルの料金になる。function callingの検証やthinkingの指定方法など、破壊的な変更もあるため、2.5系を使い続けている開発者は対応を確認したい。",
+    "sections": [
+      {
+        "title": "振り替えの内容と開始日",
+        "body": "Google AI Studioの変更履歴（2026年11月2日付）によると、gemini-2.5-proは廃止され、Google AI Studioでの選択もできなくなっている。2026年12月1日から、gemini-2.5-proへのAPIリクエストはすべてgemini-3.8-flashへ自動で振り替えられ、Gemini 3.8 Flashの料金で課金される。gemini-2.5-flashも同様に廃止され、同日からgemini-3.5-flash-liteへ自動で振り替えられ、Gemini 3.5 Flash-Liteの料金で課金される。Googleは12月1日より前にモデル名をgemini-3.8-flashとgemini-3.5-flash-liteへ更新し、それぞれの移行ガイドを確認するよう求めている。\n自動振り替えにより、モデル名を変更していなくても応答モデルと料金が変わる。個々のリクエストの成功を保証するものではない。同じ変更履歴の11月5日付の項目では、gemini-omni-1.1-flashも2026年12月3日からgemini-omni-1.2-flashへ自動で振り替えられることが案内されている。"
+      },
+      {
+        "title": "破壊的変更があるため移行の確認が必要",
+        "body": "変更履歴は、破壊的変更としてfunction callingとthought_signatureの検証、thinking_levelによるthinking_budgetの置き換え、サンプリングパラメータと事前に用意したモデルターンの削除を挙げている。2.5系の挙動を前提に組んだ呼び出しは、そのままでは意図通りに動かない可能性がある。thinkingの指定方法が変わるため、推論の深さを調整していた実装は見直しが必要だ。GoogleはGemini 3.8 FlashとGemini 3.5 Flash-Liteの移行ガイドを用意しており、更新前に確認するよう案内している。\n2.5系からの移行は、モデル名の置き換えだけで済むものではない。出力の質や応答速度、料金が変わるため、評価用のプロンプトで新モデルの挙動を確かめてから切り替えるのが安全だ。特にfunction callingを使っている場合は、検証の厳格化でこれまで通っていた呼び出しが弾かれる可能性がある。"
+      },
+      {
+        "title": "読者への具体的な影響",
+        "body": "第1に、Gemini APIで2.5系を使っている開発者と運用者は、12月1日以降の呼び出しが別モデルで処理されることを前提に動く。モデル名を更新しないまま運用を続けると、知らないうちに3.8 Flashや3.5 Flash-Liteの料金と挙動に切り替わる。第2に、thinking_levelへの置き換えやthought_signatureの検証など、破壊的変更に触れる実装は、移行ガイドに沿って呼び出しを修正する。テスト環境で新モデルの応答を確認してから本番に反映したい。第3に、料金体系が変わるため、利用量の多いサービスではコストの試算をやり直す。3.8 Flashと3.5 Flash-Liteの料金は変更履歴が料金ページへの参照を示している。"
+      },
+      {
+        "title": "不確実性・留保",
+        "body": "本稿はGoogle AI Studioの変更履歴（https://aistudio.google.com/docs/changelog ）を本回で直接確認し、2026年11月2日付の項目にgemini-2.5-proからgemini-3.8-flashへ、gemini-2.5-flashからgemini-3.5-flash-liteへの自動振り替えが2026年12月1日から始まること、新モデルの料金で課金されること、破壊的変更の内容、12月1日より前のモデル名更新の案内を確認した。11月5日付の項目のgemini-omni-1.1-flashからgemini-omni-1.2-flashへの振り替え（2026年12月3日開始）も同じ変更履歴で確認した。新モデルの具体的な料金単価は変更履歴の本文には記載がなく、料金ページへの参照のみのため、本稿では金額を記していない。移行後の応答品質や速度の変化はGoogleの発表には記載がなく、利用者側での検証が必要だ。第2段階の重複確認（sitemap再取得＋GitHubのIssue検索）を原稿完成直前に実施し、新規の重複なし（サイト記事は509件のまま、最新OPEN Issueは#636のまま、Gemini 2.5振り替えの登録Issueは0件）。"
+      }
+    ],
+    "social_publish": true,
+    "social_platforms": [
+      "threads",
+      "instagram",
+      "instagram_story",
+      "facebook"
+    ],
+    "publication_key": "8b648eabd2d9b214e3b309dcbe86faeb41a01e1d48ca7d336ba46f7153af90bb",
+    "publication_policy_version": "work-signal-autopublish-2026-11-01-v1"
+  },
+  {
     "id": "20261129-microchip-pmc-solutions-spinoff",
     "title": "Microchip、データセンター事業を分社化へ──PMC SolutionsのIPOを計画",
     "summary": "米Microchip Technologyは11月29日、データセンター向け事業をPMC Solutions Inc.として分離する計画を発表した。2027年4月1日の独立運営開始を見込み、今後12〜18か月以内のIPOを目指す。IPO後も80%以上の持ち分を保持する方針で、いずれも今後の計画だ。",

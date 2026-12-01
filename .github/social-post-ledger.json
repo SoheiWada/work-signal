@@ -8426,5 +8426,11 @@
       "remote_id": "1522891270900103_122113934709543397",
       "permalink": "https://www.facebook.com/122108994201543397/posts/122113934709543397"
     }
+  },
+  "20261124-erlang-otp-tls-cve-2026-124286": {
+    "threads": {
+      "status": "attempting",
+      "updated_at": "2026-12-01T01:20:40+00:00"
+    }
   }
 }

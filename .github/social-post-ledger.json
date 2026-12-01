@@ -8534,7 +8534,9 @@
   "20261130-apple-siri-ai-news-publishers": {
     "threads": {
       "status": "attempting",
-      "updated_at": "2026-12-01T01:24:13+00:00"
+      "updated_at": "2026-12-01T01:24:22+00:00",
+      "stage": "publish_requested",
+      "container_id": "18118769321170737"
     }
   }
 }

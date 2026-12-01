@@ -8508,7 +8508,9 @@
   "20261130-aws-marketplace-agentic-payments-express-checkout": {
     "threads": {
       "status": "attempting",
-      "updated_at": "2026-12-01T01:23:25+00:00"
+      "updated_at": "2026-12-01T01:23:33+00:00",
+      "stage": "publish_requested",
+      "container_id": "18038980391674719"
     }
   }
 }

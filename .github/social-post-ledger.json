@@ -8247,10 +8247,12 @@
   },
   "20261130-rba-operational-risk-financial-stability-ai": {
     "threads": {
-      "status": "attempting",
-      "updated_at": "2026-12-01T00:24:18+00:00",
+      "status": "published",
+      "updated_at": "2026-12-01T00:24:20+00:00",
       "stage": "publish_requested",
-      "container_id": "18122249345051544"
+      "container_id": "18122249345051544",
+      "remote_id": "18122249345051544",
+      "permalink": "https://www.threads.com/@work_signal_japan/post/DgYr2L1If0r"
     }
   }
 }

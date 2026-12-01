@@ -1,5 +1,37 @@
 [
   {
+    "id": "20261130-ai-services-shutdown-nov30",
+    "title": "OpenAI・Anthropic・Google、11月30日に旧AIサービスの提供終了──開発者は移行先の確認を",
+    "summary": "11月30日、OpenAI、Anthropic、Googleの一部AIサービスや旧モデルが提供終了の日程を迎えた。OpenAIのAgent Builder、AnthropicのClaude Sonnet 4.5、Google Antigravityの旧モデルが対象となる。",
+    "category": "AI",
+    "score": 82,
+    "published_at": "2026-12-01",
+    "published_at_time": "2026-12-01T00:18:54.993Z",
+    "source_url": "https://platform.openai.com/docs/deprecations",
+    "status": "published",
+    "format": "brief",
+    "quick_take": "11月30日、OpenAI、Anthropic、Googleの一部AIサービスや旧モデルが提供終了の日程を迎えた。OpenAIのAgent Builder、AnthropicのClaude Sonnet 4.5、Google Antigravityの旧モデルが対象となる。",
+    "sections": [
+      {
+        "title": "OpenAIとAnthropic",
+        "body": "OpenAIの廃止一覧ではAgent Builder、Evals APIなどの終了日を11月30日とし、Agents SDKやChatGPT Workspace Agents、Promptfoo等を移行先として案内する。Anthropicは同日Claude APIのSonnet 4.5を終了し、Sonnet 5.5を推奨する。Amazon Bedrockは別日程である。"
+      },
+      {
+        "title": "Google Antigravity",
+        "body": "Googleの公式資料ではGemini 4 Argon、Gemini 3.8 Flash、GPT-OSS-120b、Claude 4.6系が11月30日に削除予定。利用中のプランに応じて代替モデルを確認したい。各サービスの実稼働を一律に保証するものではない。"
+      }
+    ],
+    "social_publish": true,
+    "social_platforms": [
+      "threads",
+      "instagram",
+      "instagram_story",
+      "facebook"
+    ],
+    "publication_key": "5be19b6c626d219dda32d4d9941e3007c54e731df4168ccbab192014523458ab",
+    "publication_policy_version": "work-signal-autopublish-2026-11-01-v1"
+  },
+  {
     "id": "20261130-rba-operational-risk-financial-stability-ai",
     "title": "豪中銀、運用リスクを金融安定の課題に──決済障害や外部サービスへの依存を点検",
     "summary": "豪州準備銀行（RBA）の金融安定担当副部長Clare Noone氏は11月30日の講演で、金融機関の業務障害が金融システム全体の不安定化につながる経路を説明した。資本や流動性を備えるだけでなく、障害時にも利用できることが重要だと指摘した。",

@@ -8333,10 +8333,12 @@
       "permalink": "https://www.threads.com/@work_signal_japan/post/DgYsfjamKKY"
     },
     "instagram_story": {
-      "status": "attempting",
-      "updated_at": "2026-12-01T00:30:21+00:00",
+      "status": "published",
+      "updated_at": "2026-12-01T00:30:26+00:00",
       "stage": "publish_requested",
-      "container_id": "18165400264488337"
+      "container_id": "18165400264488337",
+      "remote_id": "18129611606474979",
+      "permalink": "https://www.instagram.com/stories/work_signal_japan/4042176496823497274"
     }
   }
 }

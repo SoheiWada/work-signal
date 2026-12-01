@@ -1,5 +1,37 @@
 [
   {
+    "id": "20261130-aws-marketplace-agentic-payments-express-checkout",
+    "title": "AWS Marketplace、米国でAWSアカウント不要の購入に対応──AIエージェントによる決済機能も",
+    "summary": "AWS Marketplaceは米国の顧客向けに、AWSアカウントを持たずに一部ソフトウェアを購入できる仕組みを提供している。11月19日にはAIエージェントによる従量決済と会話型の購買機能拡張も発表しており、ソフトウェア調達の入口を広げている。",
+    "category": "AI",
+    "score": 86,
+    "published_at": "2026-12-01",
+    "published_at_time": "2026-12-01T01:11:37.984Z",
+    "source_url": "https://aws.amazon.com/marketplace/features",
+    "status": "published",
+    "format": "brief",
+    "quick_take": "AWS Marketplaceは米国の顧客向けに、AWSアカウントを持たずに一部ソフトウェアを購入できる仕組みを提供している。11月19日にはAIエージェントによる従量決済と会話型の購買機能拡張も発表しており、ソフトウェア調達の入口を広げている。",
+    "sections": [
+      {
+        "title": "AIエージェントの決済",
+        "body": "11月19日の公式発表では、x402を利用して一部製品をリクエスト単位で購入でき、既存のAWS請求に合算すると説明。利用者は支出上限や承認対象の販売者を設定できる。"
+      },
+      {
+        "title": "アカウント不要の購入",
+        "body": "米国の顧客はメールまたはソーシャルログインとクレジットカードで対象ソフトを購入できる。会話型Agent modeの購入完了には人の確認が必要であり、エージェントの従量決済とは区別される。企業では利用できる製品、支払上限、購買承認を確認したい。"
+      }
+    ],
+    "social_publish": true,
+    "social_platforms": [
+      "threads",
+      "instagram",
+      "instagram_story",
+      "facebook"
+    ],
+    "publication_key": "704019255e16966503f86838a4c73c07ce2e50612e6bf1bcaa49406e37244f52",
+    "publication_policy_version": "work-signal-autopublish-2026-11-01-v1"
+  },
+  {
     "id": "20261130-rejetto-hfs-kev-cve-2026-61500",
     "title": "Rejetto HFSの重大な脆弱性、悪用確認情報が更新──3.2.1以上への更新を",
     "summary": "ファイル共有サーバーRejetto HFSに管理者権限の不正取得や遠隔コード実行につながる脆弱性CVE-2026-61500がある。CNAのVulnCheckはCritical、CVSS 4.0で9.3と評価。11月30日付のCISA KEV収録情報が公開ミラーで確認された。",

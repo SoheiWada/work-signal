@@ -1,5 +1,40 @@
 [
   {
+    "id": "20261125-linux-nfs2root-cve-2026-99362",
+    "title": "Linux NFSサーバーの重大な脆弱性CVE-2026-99362──修正カーネルへの更新と再起動を",
+    "summary": "LinuxカーネルのNFSサーバーに認証前のメモリ破損を引き起こす脆弱性が見つかった。OpenSecは11月25日、研究環境での権限取得を報告した。Ubuntuの公式ページはCritical、CVSS v3.1で9.8と評価している。",
+    "category": "SECURITY",
+    "score": 82,
+    "published_at": "2026-12-01",
+    "published_at_time": "2026-12-01T00:48:55.643Z",
+    "source_url": "https://ubuntu.com/security/CVE-2026-99362",
+    "status": "published",
+    "format": "brief",
+    "quick_take": "LinuxカーネルのNFSサーバーに認証前のメモリ破損を引き起こす脆弱性が見つかった。OpenSecは11月25日、研究環境での権限取得を報告した。Ubuntuの公式ページはCritical、CVSS v3.1で9.8と評価している。",
+    "sections": [
+      {
+        "title": "影響範囲",
+        "body": "対象はNFSv4.1または4.2を利用するLinuxカーネル内蔵NFSサーバーで、信頼できないネットワークから接続可能な場合は特に注意が必要。Red Hatは自社製品についてCVSS v3.1で9.4としており、製品の評価は異なる。"
+      },
+      {
+        "title": "管理者の対応",
+        "body": "利用中のディストリビューションのCVE対応状況を確認し、修正カーネルを適用して再起動する。更新までの間はNFSサービスへのネットワークアクセスを制限する。修正の提供状況は製品・カーネル系列ごとに異なる。"
+      }
+    ],
+    "social_publish": true,
+    "social_platforms": [
+      "threads",
+      "instagram",
+      "instagram_story",
+      "facebook"
+    ],
+    "social_security_severity": "CRITICAL",
+    "social_security_product": "Linuxカーネル内蔵NFSサーバーの影響版（NFSv4.1/4.2）",
+    "social_security_action": "各ディストリビューションの修正カーネルへ更新し再起動。NFSへのアクセス制限",
+    "publication_key": "0ff223549e22110879394d9a10de4a2c578b29eb54974183d179e54ea94b0ade",
+    "publication_policy_version": "work-signal-autopublish-2026-11-01-v1"
+  },
+  {
     "id": "20261130-boj-ueda-nagoya-december-hike",
     "title": "植田総裁、次回会合も含め政策を判断へ──基調物価2%と緩和的な金融環境を指摘",
     "summary": "日銀の植田和男総裁は11月30日、名古屋での挨拶で、基調的な物価上昇率が2%に達した現状では上振れと下振れ双方のリスクを考慮すると述べた。次回を含む各政策決定会合で経済・物価・金融情勢を分析し、政策を判断する方針を示した。",

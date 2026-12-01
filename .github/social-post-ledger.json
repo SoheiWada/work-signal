@@ -8559,10 +8559,12 @@
   },
   "20261130-nvidia-export-controls-fleet-intelligence": {
     "threads": {
-      "status": "attempting",
-      "updated_at": "2026-12-01T01:25:05+00:00",
+      "status": "published",
+      "updated_at": "2026-12-01T01:25:07+00:00",
       "stage": "publish_requested",
-      "container_id": "17918209389554614"
+      "container_id": "17918209389554614",
+      "remote_id": "17918209389554614",
+      "permalink": "https://www.threads.com/@work_signal_japan/post/DgYyzPZIGer"
     }
   }
 }

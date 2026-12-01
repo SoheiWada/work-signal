@@ -8281,10 +8281,12 @@
       "permalink": "https://www.threads.com/@work_signal_japan/post/DgYr6s5oeCX"
     },
     "instagram_story": {
-      "status": "attempting",
-      "updated_at": "2026-12-01T00:25:09+00:00",
+      "status": "published",
+      "updated_at": "2026-12-01T00:25:12+00:00",
       "stage": "publish_requested",
-      "container_id": "18165399580488337"
+      "container_id": "18165399580488337",
+      "remote_id": "18138197512598683",
+      "permalink": "https://www.instagram.com/stories/work_signal_japan/4042173894535263455"
     }
   }
 }

@@ -1,5 +1,37 @@
 [
   {
+    "id": "20261130-mof-fx-intervention-oct29-nov26-zero",
+    "title": "財務省、10月29日～11月26日の為替介入実績は0円──2カ月連続で介入なし",
+    "summary": "財務省は11月30日、10月29日から11月26日までの外国為替平衡操作の実施額が0円だったと公表した。前回の9月29日から10月28日までの期間も0円であり、2回連続で月次の介入実績がゼロとなった。",
+    "category": "経済",
+    "score": 84,
+    "published_at": "2026-12-01",
+    "published_at_time": "2026-12-01T00:14:47.520Z",
+    "source_url": "https://www.mof.go.jp/policy/international_policy/reference/feio/data/monthly/20261130.html",
+    "status": "published",
+    "format": "brief",
+    "quick_take": "財務省は11月30日、10月29日から11月26日までの外国為替平衡操作の実施額が0円だったと公表した。前回の9月29日から10月28日までの期間も0円であり、2回連続で月次の介入実績がゼロとなった。",
+    "sections": [
+      {
+        "title": "公表対象期間と金額",
+        "body": "財務省の月次発表で、10月29日から11月26日までの操作額は0円と示された。前回10月30日公表分も0円だった。今回の数字は対象期間内の実績を示す。"
+      },
+      {
+        "title": "企業が確認したいこと",
+        "body": "月次実績は過去の操作額であり、今後の介入の有無や為替相場の方向を示す予測ではない。輸入企業や海外取引のある企業は、為替リスク管理の判断材料の一つとして、発表対象期間と公表日の違いに注意したい。"
+      }
+    ],
+    "social_publish": true,
+    "social_platforms": [
+      "threads",
+      "instagram",
+      "instagram_story",
+      "facebook"
+    ],
+    "publication_key": "31fa8eec60d2fabcd9d618d827de4e85c1cb994a796d0d543b24f697cb74fb89",
+    "publication_policy_version": "work-signal-autopublish-2026-11-01-v1"
+  },
+  {
     "id": "20261130-aws-quick-docs-sheets-slides",
     "title": "AWS、AIネイティブの文書・表計算・スライド「Quick Docs／Sheets／Slides」を発表──エージェントが同じファイルで編集、12月からプレビュー",
     "summary": "AWSは11月30日、AIワークスペースAWS Quickに文書、表計算、プレゼンテーションの新機能を追加すると発表した。人とAIエージェントが同じファイルで作業でき、変更箇所を追跡する仕組みも備える。Quick Docsは12月、Quick SheetsとQuick Slidesは2027年1月から顧客向けプレビューの予定だ。",

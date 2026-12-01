@@ -1,5 +1,41 @@
 [
   {
+    "id": "20261130-aws-quick-docs-sheets-slides",
+    "title": "AWS、AIネイティブの文書・表計算・スライド「Quick Docs／Sheets／Slides」を発表──エージェントが同じファイルで編集、12月からプレビュー",
+    "summary": "AWSは11月30日、AIワークスペースAWS Quickに文書、表計算、プレゼンテーションの新機能を追加すると発表した。人とAIエージェントが同じファイルで作業でき、変更箇所を追跡する仕組みも備える。Quick Docsは12月、Quick SheetsとQuick Slidesは2027年1月から顧客向けプレビューの予定だ。",
+    "category": "AI",
+    "score": 92,
+    "published_at": "2026-12-01",
+    "published_at_time": "2026-12-01T00:14:30.136Z",
+    "source_url": "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work",
+    "status": "published",
+    "format": "brief",
+    "quick_take": "AWSは11月30日、AIワークスペースAWS Quickに文書、表計算、プレゼンテーションの新機能を追加すると発表した。人とAIエージェントが同じファイルで作業でき、変更箇所を追跡する仕組みも備える。Quick Docsは12月、Quick SheetsとQuick Slidesは2027年1月から顧客向けプレビューの予定だ。",
+    "sections": [
+      {
+        "title": "人とAIが同じ成果物を編集",
+        "body": "エージェントは文書や表の更新、コメントへの対応、変更履歴を残した編集を行える。作業位置はQuick独自のカーソルで表示される。従来のアプリにAIを別途呼び出すのではなく、ファイル内で協働する設計が特徴だ。"
+      },
+      {
+        "title": "データ連携と提供時期",
+        "body": "Quickが接続するデータベースや業務アプリ、Amazon S3、Amazon Auroraなどのデータを成果物と連携できる。Quick Docsは12月、表計算とスライドは2027年1月にプレビュー開始予定。"
+      },
+      {
+        "title": "企業の導入判断",
+        "body": "共同編集とデータ連携が進む一方、導入前にはアクセス権限、変更履歴、データの更新条件を確認したい。現時点の発表はプレビュー予定であり、全利用者への正式提供を意味しない。"
+      }
+    ],
+    "social_publish": true,
+    "social_platforms": [
+      "threads",
+      "instagram",
+      "instagram_story",
+      "facebook"
+    ],
+    "publication_key": "bf3ef0f246174eb218fcbec049384ea5fdf2dbc7c1edb74bc1a03f3b2d2a6a2c",
+    "publication_policy_version": "work-signal-autopublish-2026-11-01-v1"
+  },
+  {
     "id": "20261130-openai-superintelligence-limits-people-control",
     "title": "OpenAI、超知能の能力に「共通の上限」を提案──Altman・Brockman両氏が2原則、9月の最上位モデル一時停止も明かす",
     "summary": "OpenAIは11月30日、超知能の能力について業界共通の基準を設けるよう提案した。人間との能力差に上限を設け、能力が次の段階に達する前に安全対策を示すという二つの原則だ。同社は9月に、安全性とセキュリティの作業のため最も高性能なモデルの訓練と評価を一時停止していたことも明らかにした。",

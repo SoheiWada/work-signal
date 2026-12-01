@@ -1,5 +1,37 @@
 [
   {
+    "id": "20261130-rba-operational-risk-financial-stability-ai",
+    "title": "豪中銀、運用リスクを金融安定の課題に──決済障害や外部サービスへの依存を点検",
+    "summary": "豪州準備銀行（RBA）の金融安定担当副部長Clare Noone氏は11月30日の講演で、金融機関の業務障害が金融システム全体の不安定化につながる経路を説明した。資本や流動性を備えるだけでなく、障害時にも利用できることが重要だと指摘した。",
+    "category": "経済",
+    "score": 85,
+    "published_at": "2026-12-01",
+    "published_at_time": "2026-12-01T00:18:30.000Z",
+    "source_url": "https://www.rba.gov.au/speeches/2026/sp-so-2026-11-30.html",
+    "status": "published",
+    "format": "brief",
+    "quick_take": "豪州準備銀行（RBA）の金融安定担当副部長Clare Noone氏は11月30日の講演で、金融機関の業務障害が金融システム全体の不安定化につながる経路を説明した。資本や流動性を備えるだけでなく、障害時にも利用できることが重要だと指摘した。",
+    "sections": [
+      {
+        "title": "障害が金融システムに波及する経路",
+        "body": "講演は決済の停止による流動性逼迫、信用の低下、資本・流動性バッファーへのアクセスの阻害という3つの経路を挙げた。金融機関が同じサービスに依存する場合には、障害の影響が複数の組織に及び得る。"
+      },
+      {
+        "title": "業務継続の観点",
+        "body": "ストレステストでは外部サービス停止によって流動性資産を換金できない場合も検討されている。金融機関は資産の保有量だけでなく、サービスの依存関係や代替手段を確認することが重要になる。"
+      }
+    ],
+    "social_publish": true,
+    "social_platforms": [
+      "threads",
+      "instagram",
+      "instagram_story",
+      "facebook"
+    ],
+    "publication_key": "eb0d106d1ca460421f019c91897d1027393bfafd69543c82d246baa8c587decc",
+    "publication_policy_version": "work-signal-autopublish-2026-11-01-v1"
+  },
+  {
     "id": "20261130-mof-fx-intervention-oct29-nov26-zero",
     "title": "財務省、10月29日～11月26日の為替介入実績は0円──2カ月連続で介入なし",
     "summary": "財務省は11月30日、10月29日から11月26日までの外国為替平衡操作の実施額が0円だったと公表した。前回の9月29日から10月28日までの期間も0円であり、2回連続で月次の介入実績がゼロとなった。",

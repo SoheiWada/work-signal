@@ -1,5 +1,37 @@
 [
   {
+    "id": "20261130-sakana-ai-defense-subsidiary",
+    "title": "サカナAI、防衛・インテリジェンス特化の子会社「Sakana Defense」を設立",
+    "summary": "Sakana AIは11月30日、防衛・インテリジェンス領域に特化した子会社Sakana Defense株式会社を11月27日付で設立したと発表した。代表取締役社長は共同創業者の伊藤錬氏、取締役COOは防衛事業本部長の佐藤元紀氏が務める。",
+    "category": "AI",
+    "score": 86,
+    "published_at": "2026-12-01",
+    "published_at_time": "2026-12-01T01:02:45.954Z",
+    "source_url": "https://sakana.ai/sakana-defense/",
+    "status": "published",
+    "format": "brief",
+    "quick_take": "Sakana AIは11月30日、防衛・インテリジェンス領域に特化した子会社Sakana Defense株式会社を11月27日付で設立したと発表した。代表取締役社長は共同創業者の伊藤錬氏、取締役COOは防衛事業本部長の佐藤元紀氏が務める。",
+    "sections": [
+      {
+        "title": "新会社を設立する目的",
+        "body": "同社は、国内の環境や言語、運用条件に根差したAI技術を安全保障分野に生かす意義を説明した。新会社はSakana AIの研究成果を防衛・インテリジェンス領域の課題へ応用することを目指す。"
+      },
+      {
+        "title": "事業上の意味",
+        "body": "国内AI企業が専門子会社を設けることで、研究と特定領域の実装を組織として明確に分ける動きとなる。具体的な新規契約の成立や実用化の時期を示す発表ではない。企業のAI導入においては、技術の性能だけでなく運用環境や情報管理も重要になる。"
+      }
+    ],
+    "social_publish": true,
+    "social_platforms": [
+      "threads",
+      "instagram",
+      "instagram_story",
+      "facebook"
+    ],
+    "publication_key": "c8c33bfbc90e969f271764536f2fbbcb91dab27e19aa07d01e229fa5c0e72271",
+    "publication_policy_version": "work-signal-autopublish-2026-11-01-v1"
+  },
+  {
     "id": "20261124-erlang-otp-tls-cve-2026-124286",
     "title": "Erlang/OTPのTLSクライアントに重大な認証不備──修正版への更新とTLS 1.3制限を",
     "summary": "Erlang/OTPプロジェクトは11月24日、TLS 1.2のクライアントでサーバー認証を適切に実施できない脆弱性を公表した。通信経路上の攻撃者がサーバーになりすまし、通信内容にアクセスできるおそれがある。公式評価はCritical、CVSS 4.0で9.1。",

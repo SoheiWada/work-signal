@@ -8482,7 +8482,9 @@
   "20261130-sakana-ai-defense-subsidiary": {
     "threads": {
       "status": "attempting",
-      "updated_at": "2026-12-01T01:22:10+00:00"
+      "updated_at": "2026-12-01T01:22:19+00:00",
+      "stage": "publish_requested",
+      "container_id": "17923746729245143"
     }
   }
 }

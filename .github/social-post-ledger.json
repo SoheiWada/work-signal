@@ -8196,7 +8196,9 @@
   "20261201-gemini-25-pro-flash-auto-reroute": {
     "threads": {
       "status": "attempting",
-      "updated_at": "2026-12-01T00:11:57+00:00"
+      "updated_at": "2026-12-01T00:12:04+00:00",
+      "stage": "publish_requested",
+      "container_id": "17981090991149197"
     }
   }
 }

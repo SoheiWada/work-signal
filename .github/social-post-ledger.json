@@ -8342,9 +8342,9 @@
     },
     "facebook": {
       "status": "attempting",
-      "updated_at": "2026-12-01T00:30:32+00:00",
-      "stage": "publish_requested",
-      "container_id": ""
+      "updated_at": "2026-12-01T00:30:37+00:00",
+      "stage": "publish_response_received",
+      "container_id": "1522891270900103_122113927635543397"
     }
   }
 }

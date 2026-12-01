@@ -8351,10 +8351,12 @@
   },
   "20261125-linux-nfs2root-cve-2026-99362": {
     "threads": {
-      "status": "attempting",
-      "updated_at": "2026-12-01T00:53:23+00:00",
+      "status": "published",
+      "updated_at": "2026-12-01T00:53:28+00:00",
       "stage": "publish_requested",
-      "container_id": "18136779112690068"
+      "container_id": "18136779112690068",
+      "remote_id": "17970548412237192",
+      "permalink": "https://www.threads.com/@work_signal_japan/post/DgYvLYSiQmL"
     }
   }
 }

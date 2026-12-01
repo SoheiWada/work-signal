@@ -8374,5 +8374,11 @@
       "remote_id": "1522891270900103_122113930395543397",
       "permalink": "https://www.facebook.com/122108994201543397/posts/122113930395543397"
     }
+  },
+  "20261130-anthropic-edk2-cve-2026-97631-firmware-rce": {
+    "threads": {
+      "status": "attempting",
+      "updated_at": "2026-12-01T01:19:01+00:00"
+    }
   }
 }

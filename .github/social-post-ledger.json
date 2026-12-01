@@ -8186,7 +8186,9 @@
     },
     "facebook": {
       "status": "attempting",
-      "updated_at": "2026-12-01T00:11:47+00:00"
+      "updated_at": "2026-12-01T00:11:49+00:00",
+      "stage": "publish_requested",
+      "container_id": ""
     }
   }
 }

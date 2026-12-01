@@ -1,5 +1,37 @@
 [
   {
+    "id": "20261130-apple-siri-ai-news-publishers",
+    "title": "Apple、Siri AIに報道機関の記事を統合──回答に参照元リンク",
+    "summary": "Appleは11月30日、Siri AIの回答にニュース記事を取り込むため、報道機関との商業提携を発表した。AP、BBC、CNNなどの報道機関による過去および最新の報道を活用し、回答から出典にアクセスできるようにする。",
+    "category": "AI",
+    "score": 82,
+    "published_at": "2026-12-01",
+    "published_at_time": "2026-12-01T01:05:47.744Z",
+    "source_url": "https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/",
+    "status": "published",
+    "format": "brief",
+    "quick_take": "Appleは11月30日、Siri AIの回答にニュース記事を取り込むため、報道機関との商業提携を発表した。AP、BBC、CNNなどの報道機関による過去および最新の報道を活用し、回答から出典にアクセスできるようにする。",
+    "sections": [
+      {
+        "title": "提携の内容",
+        "body": "対象となる報道機関にはAP、BBC、CNN、The Guardianなどが含まれる。利用者は回答のリンクから発行元へ移動できる。"
+      },
+      {
+        "title": "提供条件",
+        "body": "Siri AIはベータ版で、対応言語とApple Intelligence対応端末が必要。日本語にも対応し、iOS 27.2等が必要。EUではiOS、iPadOS、watchOS向けが未提供とされる。企業が情報収集に利用する際は、回答だけでなく出典の原文を確認したい。"
+      }
+    ],
+    "social_publish": true,
+    "social_platforms": [
+      "threads",
+      "instagram",
+      "instagram_story",
+      "facebook"
+    ],
+    "publication_key": "ea3ea15cb07fcc02a3bfc53485427d151de659e92a83e0ebda0929089e718db9",
+    "publication_policy_version": "work-signal-autopublish-2026-11-01-v1"
+  },
+  {
     "id": "20261130-nvidia-export-controls-fleet-intelligence",
     "title": "NVIDIA、輸出管理コンプライアンスを拡大──米国外ネオクラウドにGPU位置確認を義務化",
     "summary": "NVIDIAは11月30日、国家安全保障・輸出管理の統制を強化すると発表した。米国外のネオクラウド事業者にGPUの識別と所在地を検証するFleet Intelligenceの使用を求め、コンプライアンス責任者の新設も発表した。",

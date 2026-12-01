@@ -8326,7 +8326,9 @@
   "20261130-boj-ueda-nagoya-december-hike": {
     "threads": {
       "status": "attempting",
-      "updated_at": "2026-12-01T00:29:50+00:00"
+      "updated_at": "2026-12-01T00:29:59+00:00",
+      "stage": "publish_requested",
+      "container_id": "17965149614998719"
     }
   }
 }

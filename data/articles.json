@@ -1,5 +1,37 @@
 [
   {
+    "id": "20261130-nvidia-export-controls-fleet-intelligence",
+    "title": "NVIDIA、輸出管理コンプライアンスを拡大──米国外ネオクラウドにGPU位置確認を義務化",
+    "summary": "NVIDIAは11月30日、国家安全保障・輸出管理の統制を強化すると発表した。米国外のネオクラウド事業者にGPUの識別と所在地を検証するFleet Intelligenceの使用を求め、コンプライアンス責任者の新設も発表した。",
+    "category": "経済",
+    "score": 88,
+    "published_at": "2026-12-01",
+    "published_at_time": "2026-12-01T01:05:30.726Z",
+    "source_url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Expanded-National-Security-and-Export-Controls-Compliance-Programs/default.aspx",
+    "status": "published",
+    "format": "brief",
+    "quick_take": "NVIDIAは11月30日、国家安全保障・輸出管理の統制を強化すると発表した。米国外のネオクラウド事業者にGPUの識別と所在地を検証するFleet Intelligenceの使用を求め、コンプライアンス責任者の新設も発表した。",
+    "sections": [
+      {
+        "title": "GPUの管理",
+        "body": "同社によるとFleet IntelligenceはBISの監査に向け製品の識別と所在地を確認する仕組みで、既に10万台を超えるデータセンターGPUを対象としている。米商務省のリモートアクセス規則への対応も世界で進める。"
+      },
+      {
+        "title": "管理体制",
+        "body": "新設する最高コンプライアンス責任者はCEOと取締役会に報告し、輸出・貿易関連の統制を担当する。候補者は選定中だ。GPUの調達やクラウド契約を担当する企業は、適用される規則と取引先の要件を確認したい。"
+      }
+    ],
+    "social_publish": true,
+    "social_platforms": [
+      "threads",
+      "instagram",
+      "instagram_story",
+      "facebook"
+    ],
+    "publication_key": "1a51c5e7afdfcc8525696259f5e01b1707dc7332303facba035de9249361a0bb",
+    "publication_policy_version": "work-signal-autopublish-2026-11-01-v1"
+  },
+  {
     "id": "20261130-anthropic-amodei-pace-frontier-part2-pretraining-delay",
     "title": "Anthropic、次期モデルの事前学習を少なくとも6週間延期──AI開発を律する5原則を提案",
     "summary": "Anthropicのダリオ・アモデイCEOは11月のエッセイで、次期モデルの事前学習を11月から翌年1月に延期したと明らかにした。モデルの重みを守るセキュリティとアライメントの水準を高めるため、少なくとも6週間遅らせる。",

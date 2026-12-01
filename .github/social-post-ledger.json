@@ -8438,8 +8438,8 @@
     },
     "instagram_story": {
       "status": "attempting",
-      "updated_at": "2026-12-01T01:21:00+00:00",
-      "stage": "container_created",
+      "updated_at": "2026-12-01T01:21:07+00:00",
+      "stage": "publish_requested",
       "container_id": "18165407098488337"
     }
   }

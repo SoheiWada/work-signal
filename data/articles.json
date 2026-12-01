@@ -1,5 +1,37 @@
 [
   {
+    "id": "20261130-anthropic-amodei-pace-frontier-part2-pretraining-delay",
+    "title": "Anthropic、次期モデルの事前学習を少なくとも6週間延期──AI開発を律する5原則を提案",
+    "summary": "Anthropicのダリオ・アモデイCEOは11月のエッセイで、次期モデルの事前学習を11月から翌年1月に延期したと明らかにした。モデルの重みを守るセキュリティとアライメントの水準を高めるため、少なくとも6週間遅らせる。",
+    "category": "AI",
+    "score": 95,
+    "published_at": "2026-12-01",
+    "published_at_time": "2026-12-01T01:03:05.942Z",
+    "source_url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+    "status": "published",
+    "format": "brief",
+    "quick_take": "Anthropicのダリオ・アモデイCEOは11月のエッセイで、次期モデルの事前学習を11月から翌年1月に延期したと明らかにした。モデルの重みを守るセキュリティとアライメントの水準を高めるため、少なくとも6週間遅らせる。",
+    "sections": [
+      {
+        "title": "5つの立法原則",
+        "body": "リスク評価、試験・監査、外部評価者の内部アクセス、再帰的な能力向上の速度制限、開発ペースの調整を提案。法制化が決まったわけではない。"
+      },
+      {
+        "title": "自主的な試験",
+        "body": "同社は最先端能力を更新したモデルの訓練後14日間、そのモデルを次世代の能力向上研究に使用しない試験を始める。安全研究は例外となる。延期は事故対応ではなく予防的判断であり、進捗次第で延長する可能性も示した。"
+      }
+    ],
+    "social_publish": true,
+    "social_platforms": [
+      "threads",
+      "instagram",
+      "instagram_story",
+      "facebook"
+    ],
+    "publication_key": "30e7e5a310993d85945f8dbc59fec857b5859ace21e037d42c04d2ccdbc6c577",
+    "publication_policy_version": "work-signal-autopublish-2026-11-01-v1"
+  },
+  {
     "id": "20261130-sakana-ai-defense-subsidiary",
     "title": "サカナAI、防衛・インテリジェンス特化の子会社「Sakana Defense」を設立",
     "summary": "Sakana AIは11月30日、防衛・インテリジェンス領域に特化した子会社Sakana Defense株式会社を11月27日付で設立したと発表した。代表取締役社長は共同創業者の伊藤錬氏、取締役COOは防衛事業本部長の佐藤元紀氏が務める。",

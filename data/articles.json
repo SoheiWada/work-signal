@@ -1,5 +1,41 @@
 [
   {
+    "id": "20261130-openai-superintelligence-limits-people-control",
+    "title": "OpenAI、超知能の能力に「共通の上限」を提案──Altman・Brockman両氏が2原則、9月の最上位モデル一時停止も明かす",
+    "summary": "OpenAIは11月30日、超知能の能力について業界共通の基準を設けるよう提案した。人間との能力差に上限を設け、能力が次の段階に達する前に安全対策を示すという二つの原則だ。同社は9月に、安全性とセキュリティの作業のため最も高性能なモデルの訓練と評価を一時停止していたことも明らかにした。",
+    "category": "AI",
+    "score": 87,
+    "published_at": "2026-12-01",
+    "published_at_time": "2026-12-01T00:06:32.287Z",
+    "source_url": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+    "status": "published",
+    "format": "brief",
+    "quick_take": "OpenAIは11月30日、超知能の能力について業界共通の基準を設けるよう提案した。人間との能力差に上限を設け、能力が次の段階に達する前に安全対策を示すという二つの原則だ。同社は9月に、安全性とセキュリティの作業のため最も高性能なモデルの訓練と評価を一時停止していたことも明らかにした。",
+    "sections": [
+      {
+        "title": "競争と安全対策を両立する二つの原則",
+        "body": "Sam Altman氏、Greg Brockman氏とOpenAIによる提案は、モデルと人間の能力差を制限しつつ、安全技術の進歩などに応じてその上限を見直す考え方を示した。また、能力が新たな段階に進む前に、十分な保護策を実証するよう求めている。慎重な企業だけが競争上不利になる状況を避ける狙いがある。"
+      },
+      {
+        "title": "能力を測る指標と監視可能性",
+        "body": "同社は、モデルの予測性能を表すパープレキシティと他の評価を組み合わせる方法を有力視している。最初の能力段階では、モデルの動作を監視できるかどうかを重視する方針だ。具体的な数値基準や執行の仕組みは示していない。"
+      },
+      {
+        "title": "読者への影響",
+        "body": "企業がAIを調達・運用する際には、性能だけでなく監視手段、安全性の評価結果、モデル更新の方針も確認する必要がある。今回の発表は共通基準の提案であり、すでに業界で合意されたルールではない。9月の一時停止についても、対象モデルの個別名称や停止期間は公表されていない。"
+      }
+    ],
+    "social_publish": true,
+    "social_platforms": [
+      "threads",
+      "instagram",
+      "instagram_story",
+      "facebook"
+    ],
+    "publication_key": "19bdac29243710394babca8cfc30ddc4614f3ca6a020457f32e4be0c19734295",
+    "publication_policy_version": "work-signal-autopublish-2026-11-01-v1"
+  },
+  {
     "id": "20261201-gemini-25-pro-flash-auto-reroute",
     "title": "Google、Gemini 2.5 Pro／FlashのAPI呼び出しを12月1日から自動振り替え──3.8 Flash／3.5 Flash-Liteへ",
     "summary": "Googleは12月1日から、Gemini APIでgemini-2.5-proへのリクエストをgemini-3.8-flashへ、gemini-2.5-flashへのリクエストをgemini-3.5-flash-liteへ自動で振り替える。呼び出し側がモデル名を変えなくても、応答するのは別のモデルになり、課金も新モデルの料金になる。function callingの検証やthinkingの指定方法など、破壊的な変更もあるため、2.5系を使い続けている開発者は対応を確認したい。",

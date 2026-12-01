@@ -8195,10 +8195,12 @@
   },
   "20261201-gemini-25-pro-flash-auto-reroute": {
     "threads": {
-      "status": "attempting",
-      "updated_at": "2026-12-01T00:12:04+00:00",
+      "status": "published",
+      "updated_at": "2026-12-01T00:12:07+00:00",
       "stage": "publish_requested",
-      "container_id": "17981090991149197"
+      "container_id": "17981090991149197",
+      "remote_id": "17981090991149197",
+      "permalink": "https://www.threads.com/@work_signal_japan/post/DgYqcnKoN-J"
     }
   }
 }

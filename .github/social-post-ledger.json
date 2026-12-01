@@ -8550,7 +8550,9 @@
     },
     "facebook": {
       "status": "attempting",
-      "updated_at": "2026-12-01T01:24:47+00:00"
+      "updated_at": "2026-12-01T01:24:49+00:00",
+      "stage": "publish_requested",
+      "container_id": ""
     }
   }
 }

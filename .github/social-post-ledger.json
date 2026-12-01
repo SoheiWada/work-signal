@@ -8429,10 +8429,12 @@
   },
   "20261124-erlang-otp-tls-cve-2026-124286": {
     "threads": {
-      "status": "attempting",
-      "updated_at": "2026-12-01T01:20:50+00:00",
+      "status": "published",
+      "updated_at": "2026-12-01T01:20:52+00:00",
       "stage": "publish_requested",
-      "container_id": "18112325585256731"
+      "container_id": "18112325585256731",
+      "remote_id": "18112325585256731",
+      "permalink": "https://www.threads.com/@work_signal_japan/post/DgYyT5uloWs"
     }
   }
 }

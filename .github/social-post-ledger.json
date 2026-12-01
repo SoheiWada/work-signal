@@ -8222,8 +8222,8 @@
   "20261130-ai-services-shutdown-nov30": {
     "threads": {
       "status": "attempting",
-      "updated_at": "2026-12-01T00:23:34+00:00",
-      "stage": "container_created",
+      "updated_at": "2026-12-01T00:23:35+00:00",
+      "stage": "publish_requested",
       "container_id": "18136776649690068"
     }
   }

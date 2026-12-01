@@ -1,5 +1,40 @@
 [
   {
+    "id": "20261130-rejetto-hfs-kev-cve-2026-61500",
+    "title": "Rejetto HFSの重大な脆弱性、悪用確認情報が更新──3.2.1以上への更新を",
+    "summary": "ファイル共有サーバーRejetto HFSに管理者権限の不正取得や遠隔コード実行につながる脆弱性CVE-2026-61500がある。CNAのVulnCheckはCritical、CVSS 4.0で9.3と評価。11月30日付のCISA KEV収録情報が公開ミラーで確認された。",
+    "category": "SECURITY",
+    "score": 92,
+    "published_at": "2026-12-01",
+    "published_at_time": "2026-12-01T01:09:22.955Z",
+    "source_url": "https://www.vulncheck.com/advisories/rejetto-hfs-session-forgery-via-predictable-signing-key",
+    "status": "published",
+    "format": "brief",
+    "quick_take": "ファイル共有サーバーRejetto HFSに管理者権限の不正取得や遠隔コード実行につながる脆弱性CVE-2026-61500がある。CNAのVulnCheckはCritical、CVSS 4.0で9.3と評価。11月30日付のCISA KEV収録情報が公開ミラーで確認された。",
+    "sections": [
+      {
+        "title": "影響範囲",
+        "body": "VulnCheckの勧告はHFS 3.0.0以上3.2.1未満を対象とする。セッション認証に関する問題であり、公開サーバーの管理者権限が危険にさらされる。KEV収録情報はGCVEの公開ミラーで確認し、対応期限は12月3日と記載されている。CISA本体は取得制限のためミラー経由の確認である。"
+      },
+      {
+        "title": "対策",
+        "body": "ベンダーの3.2.1以降へ更新する。未更新のシステムの外部公開は制限し、管理者アクセスやログを点検する。被害件数や攻撃者の属性は本稿では断定しない。"
+      }
+    ],
+    "social_publish": true,
+    "social_platforms": [
+      "threads",
+      "instagram",
+      "instagram_story",
+      "facebook"
+    ],
+    "social_security_severity": "CRITICAL",
+    "social_security_product": "Rejetto HFS 3.0.0以上3.2.1未満",
+    "social_security_action": "3.2.1以上へ更新し、外部公開と管理者アクセスを点検",
+    "publication_key": "767e67ff6aa95580b01fdb82c015cdf9165333480091454c5de28168caf390af",
+    "publication_policy_version": "work-signal-autopublish-2026-11-01-v1"
+  },
+  {
     "id": "20261130-apple-siri-ai-news-publishers",
     "title": "Apple、Siri AIに報道機関の記事を統合──回答に参照元リンク",
     "summary": "Appleは11月30日、Siri AIの回答にニュース記事を取り込むため、報道機関との商業提携を発表した。AP、BBC、CNNなどの報道機関による過去および最新の報道を活用し、回答から出典にアクセスできるようにする。",

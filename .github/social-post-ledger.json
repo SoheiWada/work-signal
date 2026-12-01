@@ -8255,10 +8255,12 @@
       "permalink": "https://www.threads.com/@work_signal_japan/post/DgYr2L1If0r"
     },
     "instagram_story": {
-      "status": "attempting",
-      "updated_at": "2026-12-01T00:24:32+00:00",
+      "status": "published",
+      "updated_at": "2026-12-01T00:24:37+00:00",
       "stage": "publish_requested",
-      "container_id": "18165399505488337"
+      "container_id": "18165399505488337",
+      "remote_id": "17920136193499065",
+      "permalink": "https://www.instagram.com/stories/work_signal_japan/4042173588342671212"
     }
   }
 }

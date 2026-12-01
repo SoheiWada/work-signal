@@ -1,5 +1,40 @@
 [
   {
+    "id": "20261124-erlang-otp-tls-cve-2026-124286",
+    "title": "Erlang/OTPのTLSクライアントに重大な認証不備──修正版への更新とTLS 1.3制限を",
+    "summary": "Erlang/OTPプロジェクトは11月24日、TLS 1.2のクライアントでサーバー認証を適切に実施できない脆弱性を公表した。通信経路上の攻撃者がサーバーになりすまし、通信内容にアクセスできるおそれがある。公式評価はCritical、CVSS 4.0で9.1。",
+    "category": "SECURITY",
+    "score": 83,
+    "published_at": "2026-12-01",
+    "published_at_time": "2026-12-01T01:00:40.749Z",
+    "source_url": "https://github.com/erlang/otp/security/advisories/GHSA-7mff-v332-665j",
+    "status": "published",
+    "format": "brief",
+    "quick_take": "Erlang/OTPプロジェクトは11月24日、TLS 1.2のクライアントでサーバー認証を適切に実施できない脆弱性を公表した。通信経路上の攻撃者がサーバーになりすまし、通信内容にアクセスできるおそれがある。公式評価はCritical、CVSS 4.0で9.1。",
+    "sections": [
+      {
+        "title": "対象と影響",
+        "body": "OTP 17.0以降の影響版が対象。TLS 1.2の特定の鍵交換方式を利用するクライアントが影響を受ける。TLS 1.3の通信やTLSサーバーは対象外と公式勧告は説明している。"
+      },
+      {
+        "title": "推奨対応",
+        "body": "OTP 27.3.4.14、28.5.0.9、29.0.3または利用系列の修正版を適用する。更新が難しい場合はTLS 1.3のみに制限する。サービスの互換性を検証し、利用中の依存ライブラリも確認したい。"
+      }
+    ],
+    "social_publish": true,
+    "social_platforms": [
+      "threads",
+      "instagram",
+      "instagram_story",
+      "facebook"
+    ],
+    "social_security_severity": "CRITICAL",
+    "social_security_product": "Erlang/OTP 17.0以降の影響版（修正版 27.3.4.14、28.5.0.9、29.0.3）",
+    "social_security_action": "修正版へ更新、またはTLS 1.3のみに制限",
+    "publication_key": "b18a4b993379ce40de15429deb716649f9c0b0209b7e41fab3fc7a87fc58338c",
+    "publication_policy_version": "work-signal-autopublish-2026-11-01-v1"
+  },
+  {
     "id": "20261125-linux-nfs2root-cve-2026-99362",
     "title": "Linux NFSサーバーの重大な脆弱性CVE-2026-99362──修正カーネルへの更新と再起動を",
     "summary": "LinuxカーネルのNFSサーバーに認証前のメモリ破損を引き起こす脆弱性が見つかった。OpenSecは11月25日、研究環境での権限取得を報告した。Ubuntuの公式ページはCritical、CVSS v3.1で9.8と評価している。",

@@ -8300,7 +8300,9 @@
   "20261130-aws-quick-docs-sheets-slides": {
     "threads": {
       "status": "attempting",
-      "updated_at": "2026-12-01T00:25:24+00:00"
+      "updated_at": "2026-12-01T00:25:32+00:00",
+      "stage": "publish_requested",
+      "container_id": "18121555493068284"
     }
   }
 }

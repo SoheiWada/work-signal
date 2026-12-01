@@ -8299,10 +8299,12 @@
   },
   "20261130-aws-quick-docs-sheets-slides": {
     "threads": {
-      "status": "attempting",
-      "updated_at": "2026-12-01T00:25:32+00:00",
+      "status": "published",
+      "updated_at": "2026-12-01T00:25:33+00:00",
       "stage": "publish_requested",
-      "container_id": "18121555493068284"
+      "container_id": "18121555493068284",
+      "remote_id": "18121555493068284",
+      "permalink": "https://www.threads.com/@work_signal_japan/post/DgYr-_7Idoa"
     }
   }
 }

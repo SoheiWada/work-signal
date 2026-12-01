@@ -8403,10 +8403,12 @@
   },
   "20261130-rejetto-hfs-kev-cve-2026-61500": {
     "threads": {
-      "status": "attempting",
-      "updated_at": "2026-12-01T01:20:04+00:00",
+      "status": "published",
+      "updated_at": "2026-12-01T01:20:06+00:00",
       "stage": "publish_requested",
-      "container_id": "18122723510013875"
+      "container_id": "18122723510013875",
+      "remote_id": "18122723510013875",
+      "permalink": "https://www.threads.com/@work_signal_japan/post/DgYyOXGltY-"
     }
   }
 }

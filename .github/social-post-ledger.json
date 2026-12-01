@@ -8456,7 +8456,9 @@
   "20261130-anthropic-amodei-pace-frontier-part2-pretraining-delay": {
     "threads": {
       "status": "attempting",
-      "updated_at": "2026-12-01T01:21:26+00:00"
+      "updated_at": "2026-12-01T01:21:34+00:00",
+      "stage": "publish_requested",
+      "container_id": "18006745026041291"
     }
   }
 }

@@ -8437,10 +8437,12 @@
       "permalink": "https://www.threads.com/@work_signal_japan/post/DgYyT5uloWs"
     },
     "instagram_story": {
-      "status": "attempting",
-      "updated_at": "2026-12-01T01:21:07+00:00",
+      "status": "published",
+      "updated_at": "2026-12-01T01:21:12+00:00",
       "stage": "publish_requested",
-      "container_id": "18165407098488337"
+      "container_id": "18165407098488337",
+      "remote_id": "18079064042753599",
+      "permalink": "https://www.instagram.com/stories/work_signal_japan/4042202053539662372"
     }
   }
 }

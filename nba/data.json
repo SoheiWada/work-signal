@@ -2,13 +2,13 @@
   "version": 1,
   "provider": "balldontlie",
   "season": 2026,
-  "throughDate": "2026-12-04",
-  "fetchedAt": "2026-12-05T03:40:58.829Z",
-  "lastAttemptAt": "2026-12-05T03:40:58.829Z",
+  "throughDate": "2026-12-05",
+  "fetchedAt": "2026-12-05T18:49:04.128Z",
+  "lastAttemptAt": "2026-12-05T18:49:04.128Z",
   "refreshState": "ok",
   "paginationComplete": true,
   "standingsAvailable": true,
-  "countedGames": 326,
+  "countedGames": 327,
   "standingsReason": null,
   "teams": [
     {
@@ -58,7 +58,7 @@
       "name": "Dallas Mavericks",
       "conference": "West",
       "wins": 12,
-      "losses": 9
+      "losses": 10
     },
     {
       "code": "DEN",
@@ -197,7 +197,7 @@
       "code": "SAS",
       "name": "San Antonio Spurs",
       "conference": "West",
-      "wins": 18,
+      "wins": 19,
       "losses": 5
     },
     {
@@ -224,6 +224,16 @@
   ],
   "sets": [
     [
+      {
+        "id": "24974480",
+        "date": "2026-12-04",
+        "home": "DAL",
+        "away": "SAS",
+        "homeScore": 122,
+        "awayScore": 129,
+        "competition": "regular",
+        "countsForStandings": true
+      },
       {
         "id": "24974479",
         "date": "2026-12-04",

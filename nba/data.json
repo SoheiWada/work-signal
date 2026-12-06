@@ -2,13 +2,13 @@
   "version": 1,
   "provider": "balldontlie",
   "season": 2026,
-  "throughDate": "2026-12-05",
-  "fetchedAt": "2026-12-06T03:19:01.857Z",
-  "lastAttemptAt": "2026-12-06T03:19:01.857Z",
+  "throughDate": "2026-12-06",
+  "fetchedAt": "2026-12-06T18:46:20.138Z",
+  "lastAttemptAt": "2026-12-06T18:46:20.138Z",
   "refreshState": "ok",
   "paginationComplete": true,
   "standingsAvailable": true,
-  "countedGames": 328,
+  "countedGames": 329,
   "standingsReason": null,
   "teams": [
     {
@@ -113,7 +113,7 @@
       "code": "MEM",
       "name": "Memphis Grizzlies",
       "conference": "West",
-      "wins": 15,
+      "wins": 16,
       "losses": 8
     },
     {
@@ -184,7 +184,7 @@
       "name": "Portland Trail Blazers",
       "conference": "West",
       "wins": 15,
-      "losses": 7
+      "losses": 8
     },
     {
       "code": "SAC",
@@ -224,6 +224,16 @@
   ],
   "sets": [
     [
+      {
+        "id": "24974482",
+        "date": "2026-12-05",
+        "home": "POR",
+        "away": "MEM",
+        "homeScore": 88,
+        "awayScore": 102,
+        "competition": "regular",
+        "countsForStandings": true
+      },
       {
         "id": "24974481",
         "date": "2026-12-05",

@@ -3,12 +3,12 @@
   "provider": "balldontlie",
   "season": 2026,
   "throughDate": "2026-12-05",
-  "fetchedAt": "2026-12-05T18:49:04.128Z",
-  "lastAttemptAt": "2026-12-05T18:49:04.128Z",
+  "fetchedAt": "2026-12-06T03:19:01.857Z",
+  "lastAttemptAt": "2026-12-06T03:19:01.857Z",
   "refreshState": "ok",
   "paginationComplete": true,
   "standingsAvailable": true,
-  "countedGames": 327,
+  "countedGames": 328,
   "standingsReason": null,
   "teams": [
     {
@@ -22,7 +22,7 @@
       "code": "BOS",
       "name": "Boston Celtics",
       "conference": "East",
-      "wins": 14,
+      "wins": 15,
       "losses": 8
     },
     {
@@ -72,7 +72,7 @@
       "name": "Detroit Pistons",
       "conference": "East",
       "wins": 14,
-      "losses": 7
+      "losses": 8
     },
     {
       "code": "GSW",
@@ -223,6 +223,18 @@
     }
   ],
   "sets": [
+    [
+      {
+        "id": "24974481",
+        "date": "2026-12-05",
+        "home": "DET",
+        "away": "BOS",
+        "homeScore": 103,
+        "awayScore": 117,
+        "competition": "regular",
+        "countsForStandings": true
+      }
+    ],
     [
       {
         "id": "24974480",
@@ -641,58 +653,6 @@
         "away": "LAL",
         "homeScore": 95,
         "awayScore": 103,
-        "competition": "regular",
-        "countsForStandings": true
-      }
-    ],
-    [
-      {
-        "id": "21718208",
-        "date": "2026-11-28",
-        "home": "HOU",
-        "away": "PHI",
-        "homeScore": 131,
-        "awayScore": 93,
-        "competition": "regular",
-        "countsForStandings": true
-      },
-      {
-        "id": "21718207",
-        "date": "2026-11-28",
-        "home": "MIL",
-        "away": "OKC",
-        "homeScore": 119,
-        "awayScore": 111,
-        "competition": "regular",
-        "countsForStandings": true
-      },
-      {
-        "id": "21718206",
-        "date": "2026-11-28",
-        "home": "CHI",
-        "away": "IND",
-        "homeScore": 108,
-        "awayScore": 107,
-        "competition": "regular",
-        "countsForStandings": true
-      },
-      {
-        "id": "21718205",
-        "date": "2026-11-28",
-        "home": "CHA",
-        "away": "BKN",
-        "homeScore": 116,
-        "awayScore": 118,
-        "competition": "regular",
-        "countsForStandings": true
-      },
-      {
-        "id": "21718204",
-        "date": "2026-11-28",
-        "home": "WAS",
-        "away": "ORL",
-        "homeScore": 91,
-        "awayScore": 116,
         "competition": "regular",
         "countsForStandings": true
       }

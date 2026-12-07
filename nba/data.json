@@ -2,13 +2,13 @@
   "version": 1,
   "provider": "balldontlie",
   "season": 2026,
-  "throughDate": "2026-12-06",
-  "fetchedAt": "2026-12-07T03:36:21.126Z",
-  "lastAttemptAt": "2026-12-07T03:36:21.126Z",
+  "throughDate": "2026-12-07",
+  "fetchedAt": "2026-12-07T23:52:24.692Z",
+  "lastAttemptAt": "2026-12-07T23:52:24.692Z",
   "refreshState": "ok",
   "paginationComplete": true,
   "standingsAvailable": true,
-  "countedGames": 335,
+  "countedGames": 336,
   "standingsReason": null,
   "teams": [
     {
@@ -64,7 +64,7 @@
       "code": "DEN",
       "name": "Denver Nuggets",
       "conference": "West",
-      "wins": 11,
+      "wins": 12,
       "losses": 9
     },
     {
@@ -191,7 +191,7 @@
       "name": "Sacramento Kings",
       "conference": "West",
       "wins": 2,
-      "losses": 19
+      "losses": 20
     },
     {
       "code": "SAS",
@@ -224,6 +224,16 @@
   ],
   "sets": [
     [
+      {
+        "id": "24975412",
+        "date": "2026-12-06",
+        "home": "DEN",
+        "away": "SAC",
+        "homeScore": 115,
+        "awayScore": 102,
+        "competition": "regular",
+        "countsForStandings": true
+      },
       {
         "id": "24975411",
         "date": "2026-12-06",

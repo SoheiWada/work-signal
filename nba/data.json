@@ -2,13 +2,13 @@
   "version": 1,
   "provider": "balldontlie",
   "season": 2026,
-  "throughDate": "2026-12-07",
-  "fetchedAt": "2026-12-07T23:52:24.692Z",
-  "lastAttemptAt": "2026-12-07T23:52:24.692Z",
+  "throughDate": "2026-12-08",
+  "fetchedAt": "2026-12-08T21:58:11.970Z",
+  "lastAttemptAt": "2026-12-08T21:58:11.970Z",
   "refreshState": "ok",
   "paginationComplete": true,
   "standingsAvailable": true,
-  "countedGames": 336,
+  "countedGames": 340,
   "standingsReason": null,
   "teams": [
     {
@@ -29,7 +29,7 @@
       "code": "BKN",
       "name": "Brooklyn Nets",
       "conference": "East",
-      "wins": 6,
+      "wins": 7,
       "losses": 15
     },
     {
@@ -37,14 +37,14 @@
       "name": "Charlotte Hornets",
       "conference": "East",
       "wins": 5,
-      "losses": 15
+      "losses": 16
     },
     {
       "code": "CHI",
       "name": "Chicago Bulls",
       "conference": "East",
       "wins": 8,
-      "losses": 13
+      "losses": 14
     },
     {
       "code": "CLE",
@@ -78,7 +78,7 @@
       "code": "GSW",
       "name": "Golden State Warriors",
       "conference": "West",
-      "wins": 11,
+      "wins": 12,
       "losses": 10
     },
     {
@@ -92,7 +92,7 @@
       "code": "IND",
       "name": "Indiana Pacers",
       "conference": "East",
-      "wins": 8,
+      "wins": 9,
       "losses": 14
     },
     {
@@ -121,7 +121,7 @@
       "name": "Miami Heat",
       "conference": "East",
       "wins": 14,
-      "losses": 7
+      "losses": 8
     },
     {
       "code": "MIL",
@@ -142,7 +142,7 @@
       "name": "New Orleans Pelicans",
       "conference": "West",
       "wins": 7,
-      "losses": 16
+      "losses": 17
     },
     {
       "code": "NYK",
@@ -204,7 +204,7 @@
       "code": "TOR",
       "name": "Toronto Raptors",
       "conference": "East",
-      "wins": 8,
+      "wins": 9,
       "losses": 13
     },
     {
@@ -223,6 +223,48 @@
     }
   ],
   "sets": [
+    [
+      {
+        "id": "24975416",
+        "date": "2026-12-07",
+        "home": "NOP",
+        "away": "GSW",
+        "homeScore": 119,
+        "awayScore": 120,
+        "competition": "regular",
+        "countsForStandings": true
+      },
+      {
+        "id": "24975415",
+        "date": "2026-12-07",
+        "home": "CHI",
+        "away": "BKN",
+        "homeScore": 91,
+        "awayScore": 118,
+        "competition": "regular",
+        "countsForStandings": true
+      },
+      {
+        "id": "24975414",
+        "date": "2026-12-07",
+        "home": "TOR",
+        "away": "CHA",
+        "homeScore": 117,
+        "awayScore": 111,
+        "competition": "regular",
+        "countsForStandings": true
+      },
+      {
+        "id": "24975413",
+        "date": "2026-12-07",
+        "home": "IND",
+        "away": "MIA",
+        "homeScore": 138,
+        "awayScore": 110,
+        "competition": "regular",
+        "countsForStandings": true
+      }
+    ],
     [
       {
         "id": "24975412",
@@ -561,78 +603,6 @@
         "away": "IND",
         "homeScore": 107,
         "awayScore": 124,
-        "competition": "regular",
-        "countsForStandings": true
-      }
-    ],
-    [
-      {
-        "id": "21718225",
-        "date": "2026-11-30",
-        "home": "SAC",
-        "away": "NOP",
-        "homeScore": 105,
-        "awayScore": 113,
-        "competition": "regular",
-        "countsForStandings": true
-      },
-      {
-        "id": "21718224",
-        "date": "2026-11-30",
-        "home": "MIL",
-        "away": "SAS",
-        "homeScore": 132,
-        "awayScore": 125,
-        "competition": "regular",
-        "countsForStandings": true
-      },
-      {
-        "id": "21718223",
-        "date": "2026-11-30",
-        "home": "DAL",
-        "away": "BOS",
-        "homeScore": 101,
-        "awayScore": 125,
-        "competition": "regular",
-        "countsForStandings": true
-      },
-      {
-        "id": "21718222",
-        "date": "2026-11-30",
-        "home": "HOU",
-        "away": "LAL",
-        "homeScore": 110,
-        "awayScore": 105,
-        "competition": "regular",
-        "countsForStandings": true
-      },
-      {
-        "id": "21718221",
-        "date": "2026-11-30",
-        "home": "BKN",
-        "away": "OKC",
-        "homeScore": 101,
-        "awayScore": 109,
-        "competition": "regular",
-        "countsForStandings": true
-      },
-      {
-        "id": "21718220",
-        "date": "2026-11-30",
-        "home": "DET",
-        "away": "DEN",
-        "homeScore": 112,
-        "awayScore": 99,
-        "competition": "regular",
-        "countsForStandings": true
-      },
-      {
-        "id": "21718219",
-        "date": "2026-11-30",
-        "home": "CHA",
-        "away": "WAS",
-        "homeScore": 115,
-        "awayScore": 103,
         "competition": "regular",
         "countsForStandings": true
       }

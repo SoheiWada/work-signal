@@ -2,13 +2,13 @@
   "version": 1,
   "provider": "balldontlie",
   "season": 2026,
-  "throughDate": "2026-12-10",
-  "fetchedAt": "2026-12-11T03:37:36.874Z",
-  "lastAttemptAt": "2026-12-11T03:37:36.874Z",
+  "throughDate": "2026-12-11",
+  "fetchedAt": "2026-12-12T03:29:01.192Z",
+  "lastAttemptAt": "2026-12-12T03:29:01.192Z",
   "refreshState": "ok",
   "paginationComplete": true,
   "standingsAvailable": true,
-  "countedGames": 349,
+  "countedGames": 355,
   "standingsReason": null,
   "teams": [
     {
@@ -57,7 +57,7 @@
       "code": "DAL",
       "name": "Dallas Mavericks",
       "conference": "West",
-      "wins": 12,
+      "wins": 13,
       "losses": 10
     },
     {
@@ -65,7 +65,7 @@
       "name": "Denver Nuggets",
       "conference": "West",
       "wins": 12,
-      "losses": 9
+      "losses": 10
     },
     {
       "code": "DET",
@@ -78,14 +78,14 @@
       "code": "GSW",
       "name": "Golden State Warriors",
       "conference": "West",
-      "wins": 12,
+      "wins": 13,
       "losses": 10
     },
     {
       "code": "HOU",
       "name": "Houston Rockets",
       "conference": "West",
-      "wins": 18,
+      "wins": 19,
       "losses": 5
     },
     {
@@ -100,14 +100,14 @@
       "name": "LA Clippers",
       "conference": "West",
       "wins": 5,
-      "losses": 17
+      "losses": 18
     },
     {
       "code": "LAL",
       "name": "Los Angeles Lakers",
       "conference": "West",
       "wins": 18,
-      "losses": 5
+      "losses": 6
     },
     {
       "code": "MEM",
@@ -135,7 +135,7 @@
       "name": "Minnesota Timberwolves",
       "conference": "West",
       "wins": 18,
-      "losses": 6
+      "losses": 7
     },
     {
       "code": "NOP",
@@ -155,7 +155,7 @@
       "code": "OKC",
       "name": "Oklahoma City Thunder",
       "conference": "West",
-      "wins": 11,
+      "wins": 12,
       "losses": 12
     },
     {
@@ -177,20 +177,20 @@
       "name": "Phoenix Suns",
       "conference": "West",
       "wins": 10,
-      "losses": 12
+      "losses": 13
     },
     {
       "code": "POR",
       "name": "Portland Trail Blazers",
       "conference": "West",
       "wins": 15,
-      "losses": 8
+      "losses": 9
     },
     {
       "code": "SAC",
       "name": "Sacramento Kings",
       "conference": "West",
-      "wins": 2,
+      "wins": 3,
       "losses": 20
     },
     {
@@ -211,7 +211,7 @@
       "code": "UTA",
       "name": "Utah Jazz",
       "conference": "West",
-      "wins": 6,
+      "wins": 7,
       "losses": 18
     },
     {
@@ -225,12 +225,72 @@
   "sets": [
     [
       {
+        "id": "25175318",
+        "date": "2026-12-10",
+        "home": "DAL",
+        "away": "POR",
+        "homeScore": 129,
+        "awayScore": 95,
+        "competition": "regular",
+        "countsForStandings": true
+      },
+      {
         "id": "25173195",
         "date": "2026-12-10",
         "home": "PHI",
         "away": "DET",
         "homeScore": 93,
         "awayScore": 110,
+        "competition": "regular",
+        "countsForStandings": true
+      },
+      {
+        "id": "24975427",
+        "date": "2026-12-10",
+        "home": "LAC",
+        "away": "HOU",
+        "homeScore": 113,
+        "awayScore": 127,
+        "competition": "regular",
+        "countsForStandings": true
+      },
+      {
+        "id": "24975426",
+        "date": "2026-12-10",
+        "home": "SAC",
+        "away": "MIN",
+        "homeScore": 109,
+        "awayScore": 106,
+        "competition": "regular",
+        "countsForStandings": true
+      },
+      {
+        "id": "24975425",
+        "date": "2026-12-10",
+        "home": "LAL",
+        "away": "UTA",
+        "homeScore": 119,
+        "awayScore": 120,
+        "competition": "regular",
+        "countsForStandings": true
+      },
+      {
+        "id": "24975424",
+        "date": "2026-12-10",
+        "home": "GSW",
+        "away": "DEN",
+        "homeScore": 142,
+        "awayScore": 117,
+        "competition": "regular",
+        "countsForStandings": true
+      },
+      {
+        "id": "24975423",
+        "date": "2026-12-10",
+        "home": "PHX",
+        "away": "OKC",
+        "homeScore": 104,
+        "awayScore": 123,
         "competition": "regular",
         "countsForStandings": true
       },

@@ -3,12 +3,12 @@
   "provider": "balldontlie",
   "season": 2026,
   "throughDate": "2026-12-15",
-  "fetchedAt": "2026-12-15T07:45:34.286Z",
-  "lastAttemptAt": "2026-12-15T07:45:34.286Z",
+  "fetchedAt": "2026-12-16T04:46:53.943Z",
+  "lastAttemptAt": "2026-12-16T04:46:53.943Z",
   "refreshState": "ok",
   "paginationComplete": true,
   "standingsAvailable": true,
-  "countedGames": 380,
+  "countedGames": 381,
   "standingsReason": null,
   "teams": [
     {
@@ -51,7 +51,7 @@
       "name": "Cleveland Cavaliers",
       "conference": "East",
       "wins": 10,
-      "losses": 15
+      "losses": 16
     },
     {
       "code": "DAL",
@@ -197,7 +197,7 @@
       "code": "SAS",
       "name": "San Antonio Spurs",
       "conference": "West",
-      "wins": 21,
+      "wins": 22,
       "losses": 5
     },
     {
@@ -223,6 +223,18 @@
     }
   ],
   "sets": [
+    [
+      {
+        "id": "21718275",
+        "date": "2026-12-15",
+        "home": "CLE",
+        "away": "SAS",
+        "homeScore": 113,
+        "awayScore": 117,
+        "competition": "regular",
+        "countsForStandings": true
+      }
+    ],
     [
       {
         "id": "21718274",
@@ -641,48 +653,6 @@
         "away": "BOS",
         "homeScore": 97,
         "awayScore": 111,
-        "competition": "regular",
-        "countsForStandings": true
-      }
-    ],
-    [
-      {
-        "id": "24975416",
-        "date": "2026-12-07",
-        "home": "NOP",
-        "away": "GSW",
-        "homeScore": 119,
-        "awayScore": 120,
-        "competition": "regular",
-        "countsForStandings": true
-      },
-      {
-        "id": "24975415",
-        "date": "2026-12-07",
-        "home": "CHI",
-        "away": "BKN",
-        "homeScore": 91,
-        "awayScore": 118,
-        "competition": "regular",
-        "countsForStandings": true
-      },
-      {
-        "id": "24975414",
-        "date": "2026-12-07",
-        "home": "TOR",
-        "away": "CHA",
-        "homeScore": 117,
-        "awayScore": 111,
-        "competition": "regular",
-        "countsForStandings": true
-      },
-      {
-        "id": "24975413",
-        "date": "2026-12-07",
-        "home": "IND",
-        "away": "MIA",
-        "homeScore": 138,
-        "awayScore": 110,
         "competition": "regular",
         "countsForStandings": true
       }

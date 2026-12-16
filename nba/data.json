@@ -2,13 +2,13 @@
   "version": 1,
   "provider": "balldontlie",
   "season": 2026,
-  "throughDate": "2026-12-15",
-  "fetchedAt": "2026-12-16T04:46:53.943Z",
-  "lastAttemptAt": "2026-12-16T04:46:53.943Z",
+  "throughDate": "2026-12-16",
+  "fetchedAt": "2026-12-16T19:57:15.235Z",
+  "lastAttemptAt": "2026-12-16T19:57:15.235Z",
   "refreshState": "ok",
   "paginationComplete": true,
   "standingsAvailable": true,
-  "countedGames": 381,
+  "countedGames": 382,
   "standingsReason": null,
   "teams": [
     {
@@ -64,7 +64,7 @@
       "code": "DEN",
       "name": "Denver Nuggets",
       "conference": "West",
-      "wins": 13,
+      "wins": 14,
       "losses": 10
     },
     {
@@ -184,7 +184,7 @@
       "name": "Portland Trail Blazers",
       "conference": "West",
       "wins": 15,
-      "losses": 10
+      "losses": 11
     },
     {
       "code": "SAC",
@@ -224,6 +224,16 @@
   ],
   "sets": [
     [
+      {
+        "id": "21718276",
+        "date": "2026-12-15",
+        "home": "POR",
+        "away": "DEN",
+        "homeScore": 111,
+        "awayScore": 120,
+        "competition": "regular",
+        "countsForStandings": true
+      },
       {
         "id": "21718275",
         "date": "2026-12-15",

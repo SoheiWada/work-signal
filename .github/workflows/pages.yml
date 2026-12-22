@@ -7,9 +7,7 @@ on:
     paths-ignore:
       - '.github/social-post-ledger.json'
   workflow_dispatch:
-  schedule:
-    # Expire news entries even on days with no new articles.
-    - cron: '41 * * * *'
+  # NBA updates dispatch this workflow after a changed snapshot; no hourly rebuild.
 
 permissions:
   contents: read

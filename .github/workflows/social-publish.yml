@@ -28,8 +28,6 @@ on:
     workflows: ["Build and deploy WORK SIGNAL"]
     types: [completed]
     branches: [main]
-  schedule:
-    - cron: '6,36 * * * *'
 
 env:
   SOCIAL_LOAD_OPERATOR_PAUSE: 'true'
@@ -47,7 +45,7 @@ concurrency:
 jobs:
   publish:
     if: >-
-      vars.SOCIAL_PUBLISH_ENABLED == 'true' && github.ref == 'refs/heads/main' &&
+      false && vars.SOCIAL_PUBLISH_ENABLED == 'true' && github.ref == 'refs/heads/main' &&
       (github.event_name != 'workflow_run' ||
        (github.event.workflow_run.conclusion == 'success' &&
         github.event.workflow_run.head_branch == 'main' &&

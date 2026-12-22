@@ -1,0 +1,118 @@
+name: Deploy NBA snapshot only
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/nba-pages.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      snapshot_sha: ${{ steps.replace.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Validate NBA result calculations and public snapshot
+        run: |
+          node --test tests/nba/*.test.mjs
+          node --input-type=module - <<'JS'
+          import {readFile} from 'node:fs/promises';
+          import {parseNbaSnapshot} from './nba/feed.mjs';
+          parseNbaSnapshot(JSON.parse(await readFile('nba/data.json','utf8')));
+          JS
+      - name: Select latest successful main deployment baseline
+        id: baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          # Both workflows must share the Pages concurrency group.
+          for workflow in pages.yml nba-pages.yml; do
+            gh api "repos/$REPO/actions/workflows/$workflow/runs?branch=main&status=success&per_page=10" > "$RUNNER_TEMP/$workflow.json"
+          done
+          run_id=$(jq -sr --arg repo "$REPO" '[.[].workflow_runs[] | select(.head_branch=="main" and .conclusion=="success" and .head_repository.full_name==$repo)] | sort_by(.run_started_at) | last | .id // empty' "$RUNNER_TEMP/pages.yml.json" "$RUNNER_TEMP/nba-pages.yml.json")
+          test -n "$run_id"
+          gh api "repos/$REPO/actions/runs/$run_id/jobs" | jq -e '.jobs | any(.name=="deploy" and .conclusion=="success")' >/dev/null
+          gh api "repos/$REPO/actions/runs/$run_id/artifacts" | jq -e '.artifacts | any(.name=="github-pages" and .expired==false)' >/dev/null
+          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v8
+        with:
+          name: github-pages
+          path: baseline-pages
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.baseline.outputs.run_id }}
+      - name: Replace only NBA JSON; verify all other site files are unchanged
+        id: replace
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib, shutil, tarfile
+          root = pathlib.Path('_site')
+          root.mkdir()
+          with tarfile.open('baseline-pages/artifact.tar') as archive:
+              if any(not (entry.isfile() or entry.isdir()) for entry in archive.getmembers()):
+                  raise SystemExit('Unexpected archive member type')
+              archive.extractall(root, filter='data')
+          snapshot = root / 'nba/data.json'
+          for required in ('index.html', 'data/articles.json', 'nba/data.json'):
+              if not (root / required).is_file():
+                  raise SystemExit('Missing baseline file: ' + required)
+          def manifest():
+              return {str(p.relative_to(root)): hashlib.file_digest(p.open('rb'), 'sha256').hexdigest()
+                      for p in root.rglob('*') if p.is_file() and p != snapshot}
+          before = manifest()
+          shutil.copyfile('nba/data.json', snapshot)
+          if before != manifest() or snapshot.read_bytes() != pathlib.Path('nba/data.json').read_bytes():
+              raise SystemExit('Unexpected output changes')
+          print('Verified unchanged static files:', len(before))
+          PY
+          echo "sha=$(sha256sum _site/nba/data.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          retention-days: 7
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy validated NBA snapshot
+        id: deployment
+        uses: actions/deploy-pages@v5
+      - name: Verify the deployed public snapshot
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          EXPECTED_SHA: ${{ needs.build.outputs.snapshot_sha }}
+        run: |
+          set -euo pipefail
+          test -n "$EXPECTED_SHA"
+          for attempt in {1..12}; do
+            if curl --proto '=https' --fail --silent --show-error --location --max-time 15 "${PAGE_URL%/}/nba/data.json?verify=$GITHUB_RUN_ID-$attempt" -o live-nba.json &&
+               [[ "$(sha256sum live-nba.json | cut -d' ' -f1)" == "$EXPECTED_SHA" ]]; then
+              echo "Public NBA snapshot matches the validated data."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Public snapshot could not be verified." >&2
+          exit 1

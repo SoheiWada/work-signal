@@ -49,8 +49,8 @@ jobs:
           git commit -m 'Refresh NBA display snapshot'
           git pull --rebase origin main
           git push origin HEAD:main
-          # A GITHUB_TOKEN push does not trigger the Pages push workflow.
-          gh workflow run pages.yml --ref main
+          # Publish only the validated NBA snapshot against the last successful site artifact.
+          gh workflow run nba-pages.yml --ref main
       - name: Report provider failure after preserving the last good snapshot
         if: steps.fetch.outcome == 'failure'
         run: exit 1

@@ -6,6 +6,9 @@ on:
     # writes must not cancel builds or re-trigger social publisher workflows.
     paths-ignore:
       - '.github/social-post-ledger.json'
+      - '.github/workflows/nba-pages.yml'
+      - '.github/workflows/nba-data.yml'
+      - 'nba/data.json'
   workflow_dispatch:
   # NBA updates dispatch this workflow after a changed snapshot; no hourly rebuild.
 

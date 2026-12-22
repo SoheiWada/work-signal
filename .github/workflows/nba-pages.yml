@@ -72,8 +72,12 @@ jobs:
               if not (root / required).is_file():
                   raise SystemExit('Missing baseline file: ' + required)
           def manifest():
-              return {str(p.relative_to(root)): hashlib.file_digest(p.open('rb'), 'sha256').hexdigest()
-                      for p in root.rglob('*') if p.is_file() and p != snapshot}
+              hashes = {}
+              for p in root.rglob('*'):
+                  if p.is_file() and p != snapshot:
+                      with p.open('rb') as stream:
+                          hashes[str(p.relative_to(root))] = hashlib.file_digest(stream, 'sha256').hexdigest()
+              return hashes
           before = manifest()
           shutil.copyfile('nba/data.json', snapshot)
           if before != manifest() or snapshot.read_bytes() != pathlib.Path('nba/data.json').read_bytes():

@@ -2,13 +2,13 @@
   "version": 1,
   "provider": "balldontlie",
   "season": 2026,
-  "throughDate": "2026-12-25",
-  "fetchedAt": "2026-12-26T02:25:41.221Z",
-  "lastAttemptAt": "2026-12-26T02:25:41.221Z",
+  "throughDate": "2026-12-26",
+  "fetchedAt": "2026-12-26T16:29:01.647Z",
+  "lastAttemptAt": "2026-12-26T16:29:01.647Z",
   "refreshState": "ok",
   "paginationComplete": true,
   "standingsAvailable": true,
-  "countedGames": 455,
+  "countedGames": 457,
   "standingsReason": null,
   "teams": [
     {
@@ -64,7 +64,7 @@
       "code": "DEN",
       "name": "Denver Nuggets",
       "conference": "West",
-      "wins": 16,
+      "wins": 17,
       "losses": 12
     },
     {
@@ -79,7 +79,7 @@
       "name": "Golden State Warriors",
       "conference": "West",
       "wins": 15,
-      "losses": 15
+      "losses": 16
     },
     {
       "code": "HOU",
@@ -135,7 +135,7 @@
       "name": "Minnesota Timberwolves",
       "conference": "West",
       "wins": 21,
-      "losses": 10
+      "losses": 11
     },
     {
       "code": "NOP",
@@ -155,7 +155,7 @@
       "code": "OKC",
       "name": "Oklahoma City Thunder",
       "conference": "West",
-      "wins": 16,
+      "wins": 17,
       "losses": 14
     },
     {
@@ -224,6 +224,26 @@
   ],
   "sets": [
     [
+      {
+        "id": "21717868",
+        "date": "2026-12-25",
+        "home": "GSW",
+        "away": "DEN",
+        "homeScore": 108,
+        "awayScore": 116,
+        "competition": "regular",
+        "countsForStandings": true
+      },
+      {
+        "id": "21717867",
+        "date": "2026-12-25",
+        "home": "MIN",
+        "away": "OKC",
+        "homeScore": 107,
+        "awayScore": 114,
+        "competition": "regular",
+        "countsForStandings": true
+      },
       {
         "id": "21717866",
         "date": "2026-12-25",

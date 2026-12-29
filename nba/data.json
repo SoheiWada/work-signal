@@ -2,13 +2,13 @@
   "version": 1,
   "provider": "balldontlie",
   "season": 2026,
-  "throughDate": "2026-12-28",
-  "fetchedAt": "2026-12-29T04:14:48.443Z",
-  "lastAttemptAt": "2026-12-29T04:14:48.443Z",
+  "throughDate": "2026-12-29",
+  "fetchedAt": "2026-12-29T18:08:34.290Z",
+  "lastAttemptAt": "2026-12-29T18:08:34.290Z",
   "refreshState": "ok",
   "paginationComplete": true,
   "standingsAvailable": true,
-  "countedGames": 479,
+  "countedGames": 481,
   "standingsReason": null,
   "teams": [
     {
@@ -65,7 +65,7 @@
       "name": "Denver Nuggets",
       "conference": "West",
       "wins": 18,
-      "losses": 12
+      "losses": 13
     },
     {
       "code": "DET",
@@ -79,7 +79,7 @@
       "name": "Golden State Warriors",
       "conference": "West",
       "wins": 16,
-      "losses": 16
+      "losses": 17
     },
     {
       "code": "HOU",
@@ -134,7 +134,7 @@
       "code": "MIN",
       "name": "Minnesota Timberwolves",
       "conference": "West",
-      "wins": 21,
+      "wins": 22,
       "losses": 12
     },
     {
@@ -176,7 +176,7 @@
       "code": "PHX",
       "name": "Phoenix Suns",
       "conference": "West",
-      "wins": 15,
+      "wins": 16,
       "losses": 16
     },
     {
@@ -224,6 +224,26 @@
   ],
   "sets": [
     [
+      {
+        "id": "21718379",
+        "date": "2026-12-28",
+        "home": "DEN",
+        "away": "MIN",
+        "homeScore": 101,
+        "awayScore": 113,
+        "competition": "regular",
+        "countsForStandings": true
+      },
+      {
+        "id": "21718378",
+        "date": "2026-12-28",
+        "home": "PHX",
+        "away": "GSW",
+        "homeScore": 110,
+        "awayScore": 107,
+        "competition": "regular",
+        "countsForStandings": true
+      },
       {
         "id": "21718377",
         "date": "2026-12-28",

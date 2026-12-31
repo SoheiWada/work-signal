@@ -2,13 +2,13 @@
   "version": 1,
   "provider": "balldontlie",
   "season": 2026,
-  "throughDate": "2026-12-30",
-  "fetchedAt": "2026-12-31T02:50:03.980Z",
-  "lastAttemptAt": "2026-12-31T02:50:03.980Z",
+  "throughDate": "2026-12-31",
+  "fetchedAt": "2026-12-31T17:57:30.765Z",
+  "lastAttemptAt": "2026-12-31T17:57:30.765Z",
   "refreshState": "ok",
   "paginationComplete": true,
   "standingsAvailable": true,
-  "countedGames": 491,
+  "countedGames": 496,
   "standingsReason": null,
   "teams": [
     {
@@ -22,7 +22,7 @@
       "code": "BOS",
       "name": "Boston Celtics",
       "conference": "East",
-      "wins": 24,
+      "wins": 25,
       "losses": 8
     },
     {
@@ -44,7 +44,7 @@
       "name": "Chicago Bulls",
       "conference": "East",
       "wins": 13,
-      "losses": 19
+      "losses": 20
     },
     {
       "code": "CLE",
@@ -78,7 +78,7 @@
       "code": "GSW",
       "name": "Golden State Warriors",
       "conference": "West",
-      "wins": 16,
+      "wins": 17,
       "losses": 17
     },
     {
@@ -86,7 +86,7 @@
       "name": "Houston Rockets",
       "conference": "West",
       "wins": 22,
-      "losses": 10
+      "losses": 11
     },
     {
       "code": "IND",
@@ -148,7 +148,7 @@
       "code": "NYK",
       "name": "New York Knicks",
       "conference": "East",
-      "wins": 16,
+      "wins": 17,
       "losses": 16
     },
     {
@@ -170,13 +170,13 @@
       "name": "Philadelphia 76ers",
       "conference": "East",
       "wins": 22,
-      "losses": 11
+      "losses": 12
     },
     {
       "code": "PHX",
       "name": "Phoenix Suns",
       "conference": "West",
-      "wins": 16,
+      "wins": 17,
       "losses": 16
     },
     {
@@ -204,7 +204,7 @@
       "code": "TOR",
       "name": "Toronto Raptors",
       "conference": "East",
-      "wins": 13,
+      "wins": 14,
       "losses": 19
     },
     {
@@ -212,18 +212,68 @@
       "name": "Utah Jazz",
       "conference": "West",
       "wins": 9,
-      "losses": 24
+      "losses": 25
     },
     {
       "code": "WAS",
       "name": "Washington Wizards",
       "conference": "East",
       "wins": 12,
-      "losses": 21
+      "losses": 22
     }
   ],
   "sets": [
     [
+      {
+        "id": "21718396",
+        "date": "2026-12-30",
+        "home": "GSW",
+        "away": "HOU",
+        "homeScore": 106,
+        "awayScore": 105,
+        "competition": "regular",
+        "countsForStandings": true
+      },
+      {
+        "id": "21718395",
+        "date": "2026-12-30",
+        "home": "UTA",
+        "away": "NYK",
+        "homeScore": 111,
+        "awayScore": 115,
+        "competition": "regular",
+        "countsForStandings": true
+      },
+      {
+        "id": "21718394",
+        "date": "2026-12-30",
+        "home": "PHX",
+        "away": "PHI",
+        "homeScore": 123,
+        "awayScore": 117,
+        "competition": "regular",
+        "countsForStandings": true
+      },
+      {
+        "id": "21718393",
+        "date": "2026-12-30",
+        "home": "CHI",
+        "away": "BOS",
+        "homeScore": 100,
+        "awayScore": 115,
+        "competition": "regular",
+        "countsForStandings": true
+      },
+      {
+        "id": "21718392",
+        "date": "2026-12-30",
+        "home": "TOR",
+        "away": "WAS",
+        "homeScore": 113,
+        "awayScore": 100,
+        "competition": "regular",
+        "countsForStandings": true
+      },
       {
         "id": "21718390",
         "date": "2026-12-30",
@@ -778,5 +828,5 @@
       }
     ]
   ],
-  "requests": 9
+  "requests": 10
 }

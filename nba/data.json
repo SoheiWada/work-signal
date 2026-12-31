@@ -3,12 +3,12 @@
   "provider": "balldontlie",
   "season": 2026,
   "throughDate": "2026-12-30",
-  "fetchedAt": "2026-12-30T21:06:55.541Z",
-  "lastAttemptAt": "2026-12-30T21:06:55.541Z",
+  "fetchedAt": "2026-12-31T02:50:03.980Z",
+  "lastAttemptAt": "2026-12-31T02:50:03.980Z",
   "refreshState": "ok",
   "paginationComplete": true,
   "standingsAvailable": true,
-  "countedGames": 490,
+  "countedGames": 491,
   "standingsReason": null,
   "teams": [
     {
@@ -71,7 +71,7 @@
       "code": "DET",
       "name": "Detroit Pistons",
       "conference": "East",
-      "wins": 19,
+      "wins": 20,
       "losses": 13
     },
     {
@@ -142,7 +142,7 @@
       "name": "New Orleans Pelicans",
       "conference": "West",
       "wins": 8,
-      "losses": 26
+      "losses": 27
     },
     {
       "code": "NYK",
@@ -223,6 +223,18 @@
     }
   ],
   "sets": [
+    [
+      {
+        "id": "21718390",
+        "date": "2026-12-30",
+        "home": "DET",
+        "away": "NOP",
+        "homeScore": 115,
+        "awayScore": 97,
+        "competition": "regular",
+        "countsForStandings": true
+      }
+    ],
     [
       {
         "id": "21718389",
@@ -760,38 +772,6 @@
         "home": "ATL",
         "away": "DET",
         "homeScore": 129,
-        "awayScore": 102,
-        "competition": "regular",
-        "countsForStandings": true
-      }
-    ],
-    [
-      {
-        "id": "21718334",
-        "date": "2026-12-22",
-        "home": "GSW",
-        "away": "DAL",
-        "homeScore": 118,
-        "awayScore": 128,
-        "competition": "regular",
-        "countsForStandings": true
-      },
-      {
-        "id": "21718333",
-        "date": "2026-12-22",
-        "home": "OKC",
-        "away": "DET",
-        "homeScore": 117,
-        "awayScore": 127,
-        "competition": "regular",
-        "countsForStandings": true
-      },
-      {
-        "id": "21718332",
-        "date": "2026-12-22",
-        "home": "WAS",
-        "away": "TOR",
-        "homeScore": 109,
         "awayScore": 102,
         "competition": "regular",
         "countsForStandings": true

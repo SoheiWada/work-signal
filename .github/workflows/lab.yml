@@ -49,7 +49,8 @@ jobs:
           python3 signal_memory.py --report live/enriched.json --state live/memory.json --out live
           python3 durable_memory.py --report live/enriched.json --state ledger/memory.json --expected live/memory.json --out live/verified-memory.json
           python3 trend_history.py --report live/enriched.json --baseline ledger/memory.json --history ledger/trend-history.json --out live
-          python3 editor.py --mode simulate --report live/ranked.json --memory-state live/memory.json --out live
+          python3 impact.py --report live/enriched.json --baseline ledger/memory.json --out live
+          python3 editor.py --mode simulate --report live/impact-ranked.json --memory-state live/memory.json --out live
           python3 connect.py --report live/enriched.json --baseline ledger/memory.json --out live
           echo 'healthy=true' >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v7

@@ -110,6 +110,8 @@ def observe(report,state,now=None):
            "topics":sorted(set(c["topics"])),"feed_version":fv,"page_version":effective_page,
            "first_seen":previous["first_seen"] if previous else observed.isoformat(),
            "last_seen":observed.isoformat(),"status":status}
+        if status=="DRAFT_READY" and previous and previous.get("draft_digest"):
+            r["draft_digest"]=previous["draft_digest"]
         if len(state["entries"])>=MAX_ENTRIES and not previous:
             raise ValueError("memory full; explicit archival required")
         state["entries"][cid]=r

@@ -1,4 +1,4 @@
-# WORK SIGNAL / Next — Intelligence Lab v0.9
+# WORK SIGNAL / Next — Intelligence Lab v0.10
 
 Information is everywhere. Intelligence is not.
 
@@ -192,3 +192,26 @@ or continuous observation; each acquisition remains bounded. Partial source scan
 do not supply qualifying coverage. A registry/theme configuration change requires
 an explicit journal migration. No historical coverage was fabricated/backfilled.
 No cron, new cloud services, or publishing enabled. Older public Git commits remain.
+
+ 
+## IMPACT ANALYSIS (v0.10)
+```sh
+python3 impact.py --report live/enriched.json --baseline ledger/memory.json --out live
+```
+For each fresh page-matched candidate, link up to two narrowly matched technical
+themes to an exact title or checked-excerpt anchor and source page digest.
+Eight deterministic lenses generate conditional research hypotheses: relevant
+stakeholders, adoption condition, possible mechanism, implications for organizations
+and people, risk, controlled comparison, falsification condition, and a broader
+social question. These are explicitly not verified effects, model-generated
+analysis, market estimates, or forecasts. No context is fabricated for opaque
+releases. Unclassified or unchecked signals remain in ordinary memory and the
+priority report; they are held out of the specialized impact editorial queue.
+Completed drafts are not requeued. The original report and ranking are not changed.
+The review-only impact-ranked.json contains eligible candidates in priority order
+with concrete comparison and rejection questions; its questions feed the existing
+simulation editor. impact.json and impact.html are review artifacts, never
+production output or durable state. The existing draft digest is now preserved
+when an already-completed unchanged signal is re-observed, preventing a
+state-schema failure; changed signals reopen as pending. No change to the trend
+configuration fingerprint, no new resources, scheduled execution, AI or publication.

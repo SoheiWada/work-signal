@@ -89,6 +89,7 @@ def evaluate(items,now,seen):
         if score<60: continue
         candidates.append({k:v for k,v in item.items() if k!="description"} | {
             "id":key,"score":score,"topics":topics,"type":"DEEP DIVE candidate" if score>=85 else "DAILY SIGNAL candidate",
+            "evidence_excerpt":" ".join(item["description"].split()[:12])[:120],
             "evidence_status":"PRIMARY_FEED_ONLY","editorial_status":"REVIEW_REQUIRED",
             "questions":[IMPACT[t] for t in topics],"evidence":[{"id":"E1","url":url,"source":item["source"],"kind":"publisher feed metadata"}]})
     return sorted(candidates,key=lambda x:(x["score"],x["published"]),reverse=True)[:MAX_CANDIDATES]

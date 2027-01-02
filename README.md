@@ -1,4 +1,4 @@
-# WORK SIGNAL / Next — Intelligence Lab v0.1
+# WORK SIGNAL / Next — Intelligence Lab v0.2
 
 Information is everywhere. Intelligence is not.
 
@@ -20,13 +20,37 @@ Live is a bounded probe, not a publisher. Only configured HTTPS publisher feeds,
 
 ## Architecture / stage
 - DETECT: RSS and Atom from explicit allowlist.
-- CONNECT: topic tags, deduplication, candidate prioritization; cross-source entity and event graph not implemented.
-- ANALYZE: editorial questions and routing to ordinary or deep-dive queues; no model generation yet.
+- CONNECT: topic tags, deduplication, candidate prioritization; topic-related evidence bundles, not independent corroboration; event graph not implemented.
+- ANALYZE: editorial questions, routing and review-only structured AI adapter. Actual provider call has not been enabled or tested.
 - VERIFY: date, URL, XML, source metadata checks. No independent corroboration yet.
-- ANTICIPATE: not implemented; future hypotheses must be labeled and linked to evidence.
+- ANTICIPATE: conditional forecasts are accepted only as unverified hypotheses linked to evidence.
 - EVOLVE: basic seen-item persistence; no autonomous model updates.
-- No AI API calls; no publication; no scheduled runs; no Cloudflare resources. CI artifact only, two-day retention.
+- No AI API calls in CI; no publication; no scheduled runs; no new Cloudflare resources. CI artifact only, two-day retention.
 - CI runs only on public-repo next-lab ref with least permissions; no secrets.
 
 ## Next gate
-Verify Cloudflare account is truly on Workers Free (not Paid or prepaid AI Gateway). Add a bounded provider adapter with explicit enablement, an account-wide usage check and shared durable budget before autonomous runs. Validate Japanese quality, provenance, unsupported claims, and multi-source corroboration using fixtures and observed source material. Keep public publishing disabled until approved. Migrate articles and legacy URLs separately; never merge this branch directly.
+Verify Cloudflare account is truly on Workers Free (not Paid or prepaid AI Gateway). Before any live model test, verify plan, current pricing/model eligibility, and account usage. Shared durable usage accounting remains required before automated operation. Validate Japanese quality, provenance, unsupported claims, and multi-source corroboration using fixtures and observed source material. Keep public publishing disabled until approved. Migrate articles and legacy URLs separately; never merge this branch directly.
+
+## Editor (v0.2)
+```sh
+python3 editor.py --mode simulate --report demo/report.json --out demo
+python3 editor.py --mode prepare --report live/report.json --out live
+```
+Open editor.html for review. Simulation is deterministic and is not AI. Prepare creates review-only
+model input packets (publisher title, short feed excerpt, related topic leads and questions).
+This is not corroboration; no claim is fact-checked merely by matching an anchor. The provider
+interface enforces exact evidence IDs, verbatim anchors, distinct publishers in connections,
+conditional forecasts, bounded JSON, and never accepts a model publication decision.
+Full-page evidence extraction and semantic/independent verification remain future work.
+
+Live Cloudflare trial is deliberately NOT wired to CI. It requires a user/operator to verify
+Workers Free (not Paid or prepaid Gateway) in the actual account dashboard on that UTC date,
+then set WS_AI_ENABLE=1, WS_CF_FREE_PLAN_ATTESTED_UTC=YYYY-MM-DD,
+WS_CF_FREE_PLAN_ATTESTED_ACCOUNT (same account ID as CLOUDFLARE_ACCOUNT_ID),
+CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN (scoped to Workers AI) through secure local
+environment and run editor.py --mode cloudflare --report live/report.json --out live
+--ledger /persistent/private/path/budget.json. Never store credentials or ledger on GitHub.
+The manual flag is an attestation, not an API verification. No fallback or retries. Explicitly blocked under GitHub Actions. The test
+limit is at most ONE attempt per UTC day on the same persistent host and journal (including
+failed calls), max output 600 tokens. It does not count account-wide Neurons. Do not enable
+if the verified free plan is not the hard billing boundary. No actual inference has occurred.

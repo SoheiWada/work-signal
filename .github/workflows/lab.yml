@@ -42,8 +42,8 @@ jobs:
         id: live
         run: |
           python3 engine.py --mode live --out live
-          python3 source_check.py --report live/report.json --out live/enriched.json
-          python3 -c 'import json; assert json.load(open("live/enriched.json"))["status"]=="OK"'
+          python3 synthesis.py --core live/report.json --out live
+          python3 source_check.py --report live/integrated.json --out live/enriched.json
           cp ledger/memory.json live/memory.json
           python3 signal_memory.py --report live/enriched.json --state live/memory.json --out live
           python3 durable_memory.py --report live/enriched.json --state ledger/memory.json --expected live/memory.json --out live/verified-memory.json
@@ -101,21 +101,3 @@ jobs:
           test "$(git -C ledger diff --cached --name-only)" = "memory.json"
           git -C ledger commit -m "Update isolated WORK SIGNAL observation memory"
           git -C ledger push origin HEAD:refs/heads/next-lab-memory
-  observatory:
-    if: github.event.repository.private == false && github.ref == 'refs/heads/next-lab'
-    permissions:
-      contents: read
-    runs-on: ubuntu-latest
-    timeout-minutes: 3
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - name: Probe new official-source channels (isolated trial, no AI)
-        run: python3 observatory.py --out observatory
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: observatory-trial
-          path: observatory/
-          retention-days: 2

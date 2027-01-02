@@ -43,10 +43,12 @@ def controlled_text(value, size=280):
 
 def evidence(item, index, now):
     # Only URLs of explicitly configured publisher sources, not arbitrary model links.
-    sources=json.loads((Path(__file__).parent/"sources.json").read_text())
-    source=next((s for s in sources if s["name"]==item.get("source")),None)
+    from source_registry import sources as registry
+    from source_check import allowed
+    source=registry().get(item.get("source"))
     if not source or not valid_url(item.get("url",""),source["hosts"]):
         raise ValueError("unapproved evidence source")
+    if source["tier"]=="EXTENSION" and not allowed(item["url"],source): raise ValueError("unapproved extension path")
     title=controlled_text(item.get("title"),240)
     published=timestamp(item.get("published",""))
     if not published or published>now+dt.timedelta(minutes=10) or now-published>dt.timedelta(days=14):
@@ -57,7 +59,7 @@ def evidence(item, index, now):
         checked=timestamp(page.get("checked_at",""))
         if not checked or checked>now+dt.timedelta(minutes=10) or now-checked>dt.timedelta(hours=24):
             raise ValueError("stale primary page evidence")
-        if not valid_url(page.get("url",""),source["hosts"]) or not re.fullmatch(r"[0-9a-f]{64}",page.get("sha256","")):
+        if not allowed(page.get("url",""),source) or not re.fullmatch(r"[0-9a-f]{64}",page.get("sha256","")):
             raise ValueError("invalid primary page reference")
         excerpt=controlled_text(page.get("excerpt"),120)
         scope="publisher page matched; excerpt only"
@@ -66,7 +68,8 @@ def evidence(item, index, now):
         scope="feed metadata only"
     return {"id":"E"+str(index),"publisher":source["name"],"title":title,
             "url":page["url"] if matched else item["url"],"published":published.isoformat(),"scope":scope,
-            "excerpt":excerpt,"page_digest":page.get("sha256") if matched else None}
+            "excerpt":excerpt,"page_digest":page.get("sha256") if matched else None,
+            "timestamp_basis":item.get("timestamp_basis","FEED_DATE"),"source_channel":source.get("channel","Official feed")}
 
 def prepare(report, now=None, memory=None):
     now=now or dt.datetime.now(dt.timezone.utc)
@@ -83,13 +86,14 @@ def prepare(report, now=None, memory=None):
         from signal_memory import pending_ids
         pending=pending_ids(report,memory,now)
     else: pending={c["id"] for c in candidates}
-    for main in [c for c in candidates if c["id"] in pending][:MAX_JOBS]:
+    eligible=[c for c in candidates if report["mode"]=="demo" or c.get("page_evidence",{}).get("status")=="PAGE_TITLE_AND_EXCERPT_MATCH"]
+    for main in [c for c in eligible if c["id"] in pending][:MAX_JOBS]:
         eid=main.get("id")
         if not isinstance(eid,str) or not re.fullmatch(r"[a-f0-9]{20}",eid):
             raise ValueError("invalid candidate id")
         # Topic overlap is a lead, NOT corroboration. Only one peer per publisher.
         peers=[]; publishers={main["source"]}
-        for item in candidates:
+        for item in eligible:
             if item["source"] in publishers or not set(main["topics"]) & set(item["topics"]):
                 continue
             peers.append(item); publishers.add(item["source"])
@@ -147,7 +151,7 @@ def validate(packet, raw, provider):
             "provider":provider,"input_digest":packet["input_digest"],
             "status":"REVIEW_REQUIRED","publication_allowed":False,
             "verification":"SCHEMA_AND_ANCHOR_ONLY_NOT_SEMANTIC_VERIFICATION",
-            "facts":[{"publisher":e["publisher"],"reported_title":e["title"],"source_url":e["url"],"published":e["published"],"evidence_id":e["id"],"scope":e["scope"],"page_digest":e["page_digest"]} for e in packet["evidence"]],
+            "facts":[{"publisher":e["publisher"],"reported_title":e["title"],"source_url":e["url"],"published":e["published"],"evidence_id":e["id"],"scope":e["scope"],"page_digest":e["page_digest"],"timestamp_basis":e.get("timestamp_basis","FEED_DATE"),"source_channel":e.get("source_channel","Official feed")} for e in packet["evidence"]],
             "analysis":result}
 
 def simulate(packet):
@@ -182,7 +186,7 @@ def envelope(packet, env, now):
     # cannot prove billing state, so never automate this in CI or cron.
     if packet["mode"]!="live" or env.get("WS_AI_ENABLE")!="1" or env.get("GITHUB_ACTIONS")=="true":
         raise ValueError("live AI disabled")
-    if packet["evidence"][0].get("scope")!="publisher page matched; excerpt only":
+    if not packet["evidence"] or any(e.get("scope")!="publisher page matched; excerpt only" or not re.fullmatch(r"[0-9a-f]{64}",e.get("page_digest") or "") for e in packet["evidence"]):
         raise ValueError("primary source page not checked; hold live inference")
     if env.get("WS_CF_FREE_PLAN_ATTESTED_UTC")!=now.astimezone(dt.timezone.utc).date().isoformat():
         raise ValueError("verify Workers Free account today before any API call")

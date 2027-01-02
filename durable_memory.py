@@ -18,7 +18,8 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 def sources():
-    return {s["name"]:s for s in json.loads((engine.ROOT/"sources.json").read_text())}
+    from source_registry import sources as registry
+    return registry()
 
 def validate(state,now):
     memory.validate_state(state,"live",now)
@@ -43,11 +44,18 @@ def validate(state,now):
         if not first<=seen<=last: raise ValueError("invalid record chronology")
 
 def health(report):
-    if report.get("mode")!="live" or report.get("status")!="OK" or report.get("AI_calls")!=0 or report.get("published")!=0:
-        raise ValueError("only complete, non-publishing live scans can persist")
+    if report.get("mode")!="live" or report.get("status") not in {"OK","PARTIAL"} or report.get("AI_calls")!=0 or report.get("published")!=0:
+        raise ValueError("only safe non-publishing live scans can persist")
+    registry=sources()
     statuses=report["sources"]
-    if len(statuses)!=len(sources()) or {s["source"] for s in statuses}!=set(sources()) or any(s["state"]!="OK" for s in statuses):
+    if len(statuses)!=len(registry) or {s["source"] for s in statuses}!=set(registry):
         raise ValueError("source coverage incomplete; keep previous snapshot")
+    by_name={s["source"]:s["state"] for s in statuses}
+    if any(v not in {"OK","HOLD","ERROR"} for v in by_name.values()) or any(by_name[k]!="OK" for k,s in registry.items() if s["tier"]=="CORE"):
+        raise ValueError("required source unavailable")
+    expected="OK" if all(v=="OK" for v in by_name.values()) else "PARTIAL"
+    if report["status"]!=expected or any(by_name.get(c["source"])!="OK" for c in report["candidates"]):
+        raise ValueError("inconsistent source health")
 
 def transaction(state,report,now=None):
     now=now or dt.datetime.now(dt.timezone.utc)

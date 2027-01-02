@@ -1,4 +1,4 @@
-# WORK SIGNAL / Next — Intelligence Lab v0.7
+# WORK SIGNAL / Next — Intelligence Lab v0.8
 
 Information is everywhere. Intelligence is not.
 
@@ -141,3 +141,29 @@ No trial result enters core durable memory, CONNECT, or the editor until deliber
 promotion after observed successful retrieval and validation. Current coverage
 is a sample, not a comprehensive industry news feed. No scheduling, publication,
 new service or AI call has been enabled.
+
+
+## SYNTHESIS / unified observation (v0.8)
+The v0.7 five probationary feed endpoints passed live retrieval. They are now
+extension sources in the unified registry, while the original three remain required
+core sources. The former trial job is replaced by one integrated read-only job:
+```sh
+python3 engine.py --mode live --out live
+python3 synthesis.py --core live/report.json --out live
+python3 source_check.py --report live/integrated.json --out live/enriched.json
+```
+Synthesis admits only valid candidates from healthy allowlisted channels. It has a
+12-candidate global limit, sharing six places per group before filling spare places.
+Core acquisition failure blocks persistence; an optional channel failure is PARTIAL
+and admits no candidates from the failed channel. Existing unexpired historical
+records remain available. Source statuses are checked against the entire registry.
+Memory schema is unchanged, and publication remains disabled. The raw Observatory
+report represents the acquisition stage before integration, not the final admission.
+Primary-page checks are capped at three core and three extension candidates. Release
+pages must match the exact release tag in a heading and at least two tokens of the
+short feed excerpt in the checked page text; weaker results stay on HOLD.
+Editor selection now excludes all live items without matched pages, including
+related candidates; actual provider invocation rejects unchecked peer evidence.
+Release date basis is retained in CONNECT and editor packets, not mislabeled as
+confirmed publication time. CONNECT remains title-based and intentionally does not
+infer technical trends from opaque version strings. No AI or scheduled runs.

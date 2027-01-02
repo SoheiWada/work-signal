@@ -32,6 +32,7 @@ def validate_candidate(c,sources):
         raise ValueError("invalid candidate ID")
     source=sources.get(c.get("source"))
     if not source or not valid_url(c.get("url",""),source["hosts"]): raise ValueError("unapproved source")
+    if source.get("tier")=="EXTENSION" and not allowed(c["url"],source): raise ValueError("unapproved extension path")
     if hashlib.sha256(canonical(c["url"]).encode()).hexdigest()[:20]!=cid: raise ValueError("ID does not match URL")
     if not timestamp(c.get("published","")) or not norm(c.get("title")): raise ValueError("invalid candidate metadata")
     if not isinstance(c.get("topics"),list) or not c["topics"] or any(t not in {"AI","SECURITY","INFRASTRUCTURE","EFFICIENCY"} for t in c["topics"]):
@@ -80,7 +81,8 @@ def observe(report,state,now=None):
         raise ValueError("stale or invalid report")
     last=validate_state(state,mode,now)
     if last and observed<last: raise ValueError("older report cannot overwrite state")
-    sources={s["name"]:s for s in json.loads((ROOT/"sources.json").read_text())}
+    from source_registry import sources as registry
+    sources=registry()
     candidates=report.get("candidates")
     if not isinstance(candidates,list) or len(candidates)>MAX_REPORT_CANDIDATES: raise ValueError("candidate bound")
     # Copy before changes: malformed publication cannot partially mutate input state.

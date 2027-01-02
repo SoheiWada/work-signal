@@ -86,7 +86,7 @@ def thematic_report(report, baseline, now=None):
                      and matches(page.get("page_title",""),key))
             current.append({"id":c["id"],"source":c["source"],"title":c["title"],
                             "url":c["url"] if mode=="live" else None,
-                            "published":c["published"],"publisher_page_matched":bool(checked),
+                            "published":c["published"],"timestamp_basis":c.get("timestamp_basis","FEED_DATE"),"publisher_page_matched":bool(checked),
                             "new_to_memory":c["id"] not in baseline["entries"]})
         historical=[]
         for cid,r in state["entries"].items():

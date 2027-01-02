@@ -19,7 +19,7 @@ class EditorTest(unittest.TestCase):
         self.job=editor.prepare(self.report,now=NOW)[0]
     def live_job(self):
         # Synthetic data never leaves test process. Only exercise mocked transport.
-        job=json.loads(json.dumps(self.job));job["mode"]="live";job["evidence"][0]["scope"]="publisher page matched; excerpt only";job["evidence"][0]["page_digest"]="a"*64;job["input_digest"]=editor.digest(job);return job
+        job=json.loads(json.dumps(self.job));job["mode"]="live";[e.update(scope="publisher page matched; excerpt only",page_digest="a"*64) for e in job["evidence"]];job["input_digest"]=editor.digest(job);return job
     def change(self,fn):
         body=json.loads(editor.simulate(self.job));fn(body)
         return json.dumps(body,ensure_ascii=False)

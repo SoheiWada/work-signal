@@ -15,6 +15,7 @@ from engine import NoRedirect, atomic, valid_url, timestamp
 ROOT=Path(__file__).resolve().parent
 MAX_PAGE_BYTES=2_000_000
 MAX_PAGES=3
+MAX_EXTENSION_PAGES=3
 MAX_REDIRECTS=2
 MAX_PARAGRAPHS=80
 MAX_EXCERPT_WORDS=12
@@ -27,6 +28,9 @@ STOP={"the","and","for","with","from","now","more","adds","new","this","that","i
 def norm(value): return re.sub(r"\s+"," ",value).strip()
 def tokens(s): return set(re.findall(r"[a-z0-9]+",s.casefold()))-STOP
 def allowed(url,source):
+    if source.get("tier")=="EXTENSION":
+        from observatory import article_url
+        return article_url(url,source)
     if not valid_url(url,source["hosts"]): return False
     p=urlsplit(url)
     return (not p.query and not p.fragment and not "%" in p.path and
@@ -34,7 +38,8 @@ def allowed(url,source):
             any(p.path.startswith(pref) and len(p.path)>len(pref) for pref in PREFIXES.get(source["name"],())))
 
 class ArticleParser(HTMLParser):
-    def __init__(self):
+    def __init__(self,release=False):
+        self.release=release
         super().__init__(convert_charrefs=True)
         self.stack=[];self.capture=None;self.parts=[];self.headings=[];self.paragraphs=[]
     def handle_starttag(self,tag,attrs):
@@ -42,8 +47,8 @@ class ArticleParser(HTMLParser):
         self.stack.append(tag)
         if (tag=="h1" or (tag=="h2" and any(t in {"main","article"} for t in self.stack))) and not any(t in SKIP for t in self.stack):
             self.capture=tag;self.parts=[]
-        elif tag=="p" and any(t in {"main","article"} for t in self.stack) and not any(t in SKIP for t in self.stack):
-            self.capture="p";self.parts=[]
+        elif (tag=="p" or (self.release and tag=="li")) and any(t in {"main","article"} for t in self.stack) and not any(t in SKIP for t in self.stack):
+            self.capture=tag;self.parts=[]
     def handle_endtag(self,tag):
         if self.capture==tag:
             value=norm("".join(self.parts))
@@ -78,13 +83,13 @@ def retrieve(url, source, transport=None):
             url=urljoin(url,e.headers["Location"])
     raise ValueError("redirect limit")
 
-def excerpt(paragraphs,title):
+def excerpt(paragraphs,title,min_overlap=1):
     target=tokens(title)
     eligible=[p for p in paragraphs if 35<=len(p)<=1800 and not re.search(r"subscribe|cookie|privacy policy|sign in|javascript|newsletter",p,re.I)]
     matches=[(len(target&tokens(p)),i,p) for i,p in enumerate(eligible)]
     if not matches: return ""
     score,_,p=max(matches,key=lambda x:(x[0],-x[1]))
-    if score<1: return ""
+    if score<min_overlap: return ""
     short=" ".join(p.split()[:MAX_EXCERPT_WORDS])
     if len(short)>MAX_EXCERPT_CHARS:
         short=short[:MAX_EXCERPT_CHARS].rsplit(" ",1)[0]
@@ -93,13 +98,18 @@ def excerpt(paragraphs,title):
 
 def inspect_page(candidate,source,now,transport=None):
     url,data,hops=retrieve(candidate["url"],source,transport)
-    parser=ArticleParser();parser.feed(data.decode("utf-8","replace"))
+    release=source.get("kind")=="release_atom"
+    parser=ArticleParser(release);parser.feed(data.decode("utf-8","replace"))
     target=tokens(candidate["title"])
     if not target: raise ValueError("invalid feed title")
     best=max(parser.headings,key=lambda h:len(tokens(h)&target),default="")
     overlap=len(tokens(best)&target)/len(target)
     if overlap<0.7: raise ValueError("page title does not match feed")
-    snippet=excerpt(parser.paragraphs,candidate["title"])
+    if release:
+        tag=urlsplit(url).path.rstrip("/").rsplit("/",1)[-1]
+        if not re.search(r"(?<![A-Za-z0-9.])"+re.escape(tag)+r"(?![A-Za-z0-9.])",best,re.I):
+            raise ValueError("release tag not confirmed by heading")
+    snippet=excerpt(parser.paragraphs,candidate.get("evidence_excerpt","") if release else candidate["title"],2 if release else 1)
     if not snippet: raise ValueError("no matching article paragraph")
     return {"status":"PAGE_TITLE_AND_EXCERPT_MATCH","checked_at":now.isoformat(),
             "url":url,"page_title":best,"excerpt":snippet,"sha256":hashlib.sha256(data).hexdigest(),
@@ -110,17 +120,21 @@ def enrich(report,now=None,transport=None):
     if report.get("schema")!=1 or report.get("mode")!="live": raise ValueError("requires live feed report")
     at=timestamp(report.get("as_of",""))
     if not at or at>now+dt.timedelta(minutes=10) or now-at>dt.timedelta(hours=24): raise ValueError("stale report")
-    sources={s["name"]:s for s in json.loads((ROOT/"sources.json").read_text())}
+    from source_registry import sources as registry
+    sources=registry()
     result=json.loads(json.dumps(report))
-    for i,c in enumerate(result["candidates"]):
-        if i>=MAX_PAGES:
+    attempts={"CORE":0,"EXTENSION":0}
+    for c in result["candidates"]:
+        tier=sources[c["source"]]["tier"]
+        if attempts[tier]>=(MAX_PAGES if tier=="CORE" else MAX_EXTENSION_PAGES):
             c["page_evidence"]={"status":"NOT_CHECKED_LIMIT"}
             continue
+        attempts[tier]+=1
         try:
             c["page_evidence"]=inspect_page(c,sources[c["source"]],now,transport)
         except (ValueError,OSError,KeyError,TypeError) as e:
             c["page_evidence"]={"status":"HOLD","reason":type(e).__name__}
-    result["page_checks"]={"attempted":min(MAX_PAGES,len(result["candidates"])),
+    result["page_checks"]={"attempted":sum(attempts.values()),"by_tier":attempts,
                             "matched":sum(c.get("page_evidence",{}).get("status")=="PAGE_TITLE_AND_EXCERPT_MATCH" for c in result["candidates"]),
                             "checked_at":now.isoformat()}
     return result

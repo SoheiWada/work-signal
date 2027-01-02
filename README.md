@@ -51,7 +51,7 @@ then set WS_AI_ENABLE=1, WS_CF_FREE_PLAN_ATTESTED_UTC=YYYY-MM-DD,
 WS_CF_FREE_PLAN_ATTESTED_ACCOUNT (same account ID as CLOUDFLARE_ACCOUNT_ID),
 CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN (scoped to Workers AI) through secure local
 environment and run editor.py --mode cloudflare --report live/enriched.json --out live
---ledger /persistent/private/path/budget.json --memory-state /persistent/private/path/memory.json. Never store credentials or ledger on GitHub.
+--ledger /persistent/private/path/budget.json --memory-state /persistent/private/path/memory.json. Never store credentials, the private AI budget ledger, or private live AI state on GitHub.
 The manual flag is an attestation, not an API verification. No fallback or retries. Explicitly blocked under GitHub Actions. The test
 limit is at most ONE attempt per UTC day on the same persistent host and journal (including
 failed calls), max output 600 tokens. It does not count account-wide Neurons. Do not enable
@@ -79,10 +79,9 @@ New or changed signals remain PENDING until a real provider response passes vali
 Only the actual live adapter path may acknowledge a draft; simulations do not.
 DRAFT_READY means completed review draft, not approved for publication.
 Topic and title overlap links never claim independent corroboration.
-CI runs an intentional replay twice to verify new -> unchanged and stores a two-day
-artifact with memory.html. CI has read-only repository permissions, so the test ledger
-does not persist across CI runs. Persistent cloud/CI storage and scheduling have not
-been enabled.
+The v0.4 CI replay verified new -> unchanged; the demo still runs this replay.
+The v0.5 live path now uses the durable memory transaction below instead. Scheduling
+remains disabled; review artifacts expire after two days.
 
 ## Durable observation memory (v0.5)
 `next-lab-memory` is a separate public branch containing only the metadata snapshot and

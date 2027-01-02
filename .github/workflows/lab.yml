@@ -27,6 +27,7 @@ jobs:
           python3 signal_memory.py --report demo/report.json --state demo/memory.json --out demo
           python3 signal_memory.py --report demo/report.json --state demo/memory.json --out demo
           python3 editor.py --mode simulate --report demo/report.json --memory-state demo/memory.json --out demo
+          python3 connect.py --report demo/report.json --baseline demo/memory.json --out demo
       - uses: actions/checkout@v6
         with:
           ref: next-lab-memory
@@ -47,6 +48,7 @@ jobs:
           python3 signal_memory.py --report live/enriched.json --state live/memory.json --out live
           python3 durable_memory.py --report live/enriched.json --state ledger/memory.json --expected live/memory.json --out live/verified-memory.json
           python3 editor.py --mode simulate --report live/enriched.json --memory-state live/memory.json --out live
+          python3 connect.py --report live/enriched.json --baseline ledger/memory.json --out live
           echo 'healthy=true' >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v7
         if: always()

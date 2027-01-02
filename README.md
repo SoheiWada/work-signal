@@ -1,4 +1,4 @@
-# WORK SIGNAL / Next — Intelligence Lab v0.5
+# WORK SIGNAL / Next — Intelligence Lab v0.6
 
 Information is everywhere. Intelligence is not.
 
@@ -95,3 +95,24 @@ branch. The active snapshot retains 90 days / 1,200 records; Git commit history 
 public and is not automatically erased. Failed feeds, missing state, unexpected fields,
 stale reports, or a concurrent state update block persistence rather than resetting history.
 No cron, production deployment or automatic AI invocation is enabled.
+
+
+## CONNECT / specific thematic leads (v0.6)
+```sh
+python3 connect.py --report live/enriched.json --baseline ledger/memory.json --out live
+```
+Connect produces connect.json and connect.html in the existing review artifact, not
+the public site. Six explicit, conjunctive title rules cover agent runtime, scheduling,
+inference efficiency, security monitoring, runtime efficiency and edge deployment.
+Generic AI or cloud keywords alone do not qualify. Distinct publisher names, not
+article counts, determine multi-publisher status; a current page match requires a
+fresh successful primary-page check and theme match in its title. A multi-publisher
+match is a research lead, not corroboration, proof of a sector-wide trend or an
+assessment of publisher independence. Missing/failed pages remain feed-only leads.
+Each theme offers a research question and counter-checks before editorial use.
+Historical counts are unique URLs first observed in the latest 7-day and preceding
+7-day windows, classified with their latest retained title. They do not count all
+published items or prove growth; repeat scans do not add observations, and historical
+publishers cannot upgrade present-day evidence. Demo results are labeled and cannot
+qualify as live leads. A degraded scan fails closed. No AI, new state schema, new cloud
+resources, scheduling or publishing is enabled by this feature.

@@ -7,12 +7,15 @@ permissions:
   contents: read
 concurrency:
   group: next-lab
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   validate:
     if: github.event.repository.private == false && github.ref == 'refs/heads/next-lab'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    outputs:
+      base: ${{ steps.base.outputs.sha }}
+      healthy: ${{ steps.live.outputs.healthy }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -24,19 +27,75 @@ jobs:
           python3 signal_memory.py --report demo/report.json --state demo/memory.json --out demo
           python3 signal_memory.py --report demo/report.json --state demo/memory.json --out demo
           python3 editor.py --mode simulate --report demo/report.json --memory-state demo/memory.json --out demo
-      - name: Probe official feeds (no AI, no writes to repo)
+      - uses: actions/checkout@v6
+        with:
+          ref: next-lab-memory
+          path: ledger
+          persist-credentials: false
+      - name: Record baseline
+        id: base
+        run: |
+          git -C ledger rev-parse HEAD | sed 's/^/sha=/' >> "$GITHUB_OUTPUT"
+          test -f ledger/memory.json
+      - name: Probe official feeds and restore durable memory (read-only)
         id: live
-        continue-on-error: true
         run: |
           python3 engine.py --mode live --out live
           python3 source_check.py --report live/report.json --out live/enriched.json
+          python3 -c 'import json; assert json.load(open("live/enriched.json"))["status"]=="OK"'
+          cp ledger/memory.json live/memory.json
           python3 signal_memory.py --report live/enriched.json --state live/memory.json --out live
-          python3 signal_memory.py --report live/enriched.json --state live/memory.json --out live
+          python3 durable_memory.py --report live/enriched.json --state ledger/memory.json --expected live/memory.json --out live/verified-memory.json
           python3 editor.py --mode simulate --report live/enriched.json --memory-state live/memory.json --out live
+          echo 'healthy=true' >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v7
+        if: always()
         with:
           name: intelligence-lab
           path: |
             demo/
             live/
           retention-days: 2
+      - uses: actions/upload-artifact@v7
+        if: steps.live.outputs.healthy == 'true'
+        with:
+          name: memory-transaction
+          path: |
+            live/enriched.json
+            live/verified-memory.json
+          if-no-files-found: error
+          retention-days: 1
+  persist:
+    needs: validate
+    if: github.event.repository.private == false && github.ref == 'refs/heads/next-lab' && needs.validate.outputs.healthy == 'true'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: lab
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: next-lab-memory
+          path: ledger
+          persist-credentials: true
+      - uses: actions/download-artifact@v5
+        with:
+          name: memory-transaction
+          path: transaction
+      - name: Verify and commit only the public metadata snapshot
+        env:
+          EXPECTED: ${{ needs.validate.outputs.base }}
+        run: |
+          test "$(git -C ledger rev-parse HEAD)" = "$EXPECTED"
+          python3 lab/durable_memory.py --report transaction/enriched.json --state ledger/memory.json --expected transaction/verified-memory.json --out ledger/memory.json
+          git -C ledger config user.name 'github-actions[bot]'
+          git -C ledger config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C ledger add -- memory.json
+          if git -C ledger diff --cached --quiet; then exit 0; fi
+          test "$(git -C ledger diff --cached --name-only)" = "memory.json"
+          git -C ledger commit -m "Update isolated WORK SIGNAL observation memory"
+          git -C ledger push origin HEAD:refs/heads/next-lab-memory

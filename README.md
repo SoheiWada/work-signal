@@ -1,4 +1,4 @@
-# WORK SIGNAL / Next — Intelligence Lab v0.4
+# WORK SIGNAL / Next — Intelligence Lab v0.5
 
 Information is everywhere. Intelligence is not.
 
@@ -25,7 +25,7 @@ Live is a bounded probe, not a publisher. Only configured HTTPS publisher feeds,
 - VERIFY: date, URL, XML, source metadata checks. No independent corroboration yet.
 - ANTICIPATE: conditional forecasts are accepted only as unverified hypotheses linked to evidence.
 - EVOLVE: bounded version-aware memory and pending/draft-ready queue. No autonomous model updates.
-- No AI API calls in CI; no publication; no scheduled runs; no new Cloudflare resources. CI artifact only, two-day retention.
+- No AI API calls in CI; no publication; no scheduled runs; no new Cloudflare resources. CI review artifacts have two-day retention; the metadata-only memory branch is durable.
 - CI runs only on public-repo next-lab ref with least permissions; no secrets.
 
 ## Next gate
@@ -83,3 +83,16 @@ CI runs an intentional replay twice to verify new -> unchanged and stores a two-
 artifact with memory.html. CI has read-only repository permissions, so the test ledger
 does not persist across CI runs. Persistent cloud/CI storage and scheduling have not
 been enabled.
+
+## Durable observation memory (v0.5)
+`next-lab-memory` is a separate public branch containing only the metadata snapshot and
+a README. It has no workflow and is not a publishing target. Each successful lab push
+(or explicit manual run, if available) restores the snapshot, collects current feeds,
+and computes the new version. A separate write job verifies the original branch head,
+recomputes the snapshot from the same observation, and pushes only memory.json without
+force. The collector has read-only permissions; the writer makes no external feed or AI
+requests. No private editorial drafts, excerpts, credentials or budget ledger enter this
+branch. The active snapshot retains 90 days / 1,200 records; Git commit history remains
+public and is not automatically erased. Failed feeds, missing state, unexpected fields,
+stale reports, or a concurrent state update block persistence rather than resetting history.
+No cron, production deployment or automatic AI invocation is enabled.

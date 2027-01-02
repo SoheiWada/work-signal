@@ -1,4 +1,4 @@
-# WORK SIGNAL / Next — Intelligence Lab v0.10
+# WORK SIGNAL / Next — Intelligence Lab v0.11
 
 Information is everywhere. Intelligence is not.
 
@@ -215,3 +215,28 @@ production output or durable state. The existing draft digest is now preserved
 when an already-completed unchanged signal is re-observed, preventing a
 state-schema failure; changed signals reopen as pending. No change to the trend
 configuration fingerprint, no new resources, scheduled execution, AI or publication.
+
+ 
+## ANTICIPATE (v0.11)
+```sh
+python3 anticipate.py --report live/enriched.json --baseline ledger/memory.json --history ledger/trend-history.json --out live
+```
+Five original cross-theme research questions: resilient automation, governed
+defensive security, efficient inference, distributed runtime, and creative
+prototyping. The engine recomputes score and observation coverage from validated
+inputs. It requires a current matched page with a theme-specific exact title or
+checked-excerpt anchor in each of the two required themes, two different candidate
+IDs and publisher identities, current full eight-channel sample with no global
+candidate-cap omissions, fourteen qualifying prior JST days, and a sampled
+increase in at least one of the relevant themes. Only all four gates together
+permit a conditional review scenario with opposing path and explicit conditions.
+Without this, a two-publisher pair is a WATCH question only, without a directional
+scenario; single-sided evidence remains INSUFFICIENT_CURRENT_EVIDENCE. If neither
+theme is observed, omit the scenario entirely. Each visible question includes tests,
+disconfirmation criteria and observation indicators. The suggested seven-day
+review interval is not an event prediction or an active scheduled task.
+Publisher diversity and observed sampled counts do not prove independence,
+actual adoption, a causal relationship, or future outcomes.
+anticipate.json/html are read-only review artifacts. No scenario is automatically
+inserted into model packets or published. No new durable schema or trend
+configuration change, no AI, no new cloud resources or scheduling.

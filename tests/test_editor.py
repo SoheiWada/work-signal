@@ -66,7 +66,18 @@ class EditorTest(unittest.TestCase):
         req=transport.call_args.args[0]
         self.assertIn("api.cloudflare.com",req.full_url)
         self.assertEqual(json.loads(req.data)["max_tokens"],editor.MAX_OUTPUT_TOKENS)
+        self.assertEqual(json.loads(req.data)["chat_template_kwargs"],{"enable_thinking":False})
+        self.assertEqual(json.loads(req.data)["response_format"],{"type":"json_object"})
         with self.assertRaises(ValueError): editor.cloudflare(job,self.p/"ledger.json",ENV,NOW,transport)
+        self.assertEqual(transport.call_count,1)
+    def test_reject_truncated_real_trial_shape(self):
+        job=self.live_job()
+        fixture={"success":True,"result":{"choices":[{"finish_reason":"length","message":{"content":None}}]}}
+        transport=Mock(return_value=io.BytesIO(json.dumps(fixture).encode()))
+        with self.assertRaisesRegex(ValueError,"incomplete model response"):
+            editor.cloudflare(job,self.p/"ledger.json",ENV,NOW,transport)
+        with self.assertRaises(ValueError):
+            editor.cloudflare(job,self.p/"ledger.json",ENV,NOW,transport)
         self.assertEqual(transport.call_count,1)
     def test_failed_attempt_consumes_slot(self):
         job=self.live_job();transport=Mock(side_effect=OSError("test"))

@@ -172,7 +172,9 @@ def envelope(packet, env, now):
     if not re.fullmatch(r"[0-9a-fA-F]{32}",account) or not token or env.get("WS_CF_FREE_PLAN_ATTESTED_ACCOUNT")!=account:
         raise ValueError("missing valid account ID or scoped token")
     url=f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{MODEL}"
-    body=json.dumps({"messages":messages(packet),"max_tokens":MAX_OUTPUT_TOKENS},ensure_ascii=False).encode()
+    body=json.dumps({"messages":messages(packet),"max_tokens":MAX_OUTPUT_TOKENS,
+                     "chat_template_kwargs":{"enable_thinking":False},
+                     "temperature":0.2,"response_format":{"type":"json_object"}},ensure_ascii=False).encode()
     return account,Request(url,data=body,headers={"Authorization":"Bearer "+token,"Content-Type":"application/json"},method="POST")
 
 def cloudflare(packet, ledger, env=None, now=None, transport=None):

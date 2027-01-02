@@ -1,4 +1,4 @@
-# WORK SIGNAL / Next — Intelligence Lab v0.2
+# WORK SIGNAL / Next — Intelligence Lab v0.2.1
 
 Information is everywhere. Intelligence is not.
 
@@ -21,7 +21,7 @@ Live is a bounded probe, not a publisher. Only configured HTTPS publisher feeds,
 ## Architecture / stage
 - DETECT: RSS and Atom from explicit allowlist.
 - CONNECT: topic tags, deduplication, candidate prioritization; topic-related evidence bundles, not independent corroboration; event graph not implemented.
-- ANALYZE: editorial questions, routing and review-only structured AI adapter. Actual provider call has not been enabled or tested.
+- ANALYZE: editorial questions, routing and review-only structured AI adapter. A one-off manual connector trial reached the provider but returned no complete draft; scheduled inference remains disabled.
 - VERIFY: date, URL, XML, source metadata checks. No independent corroboration yet.
 - ANTICIPATE: conditional forecasts are accepted only as unverified hypotheses linked to evidence.
 - EVOLVE: basic seen-item persistence; no autonomous model updates.
@@ -53,4 +53,4 @@ environment and run editor.py --mode cloudflare --report live/report.json --out 
 The manual flag is an attestation, not an API verification. No fallback or retries. Explicitly blocked under GitHub Actions. The test
 limit is at most ONE attempt per UTC day on the same persistent host and journal (including
 failed calls), max output 600 tokens. It does not count account-wide Neurons. Do not enable
-if the verified free plan is not the hard billing boundary. No actual inference has occurred.
+if the verified free plan is not the hard billing boundary. The one-off manual connector test on 2027-01-03 JST consumed 21.97 Neurons (617 input, 600 completion tokens). Provider returned success with finish_reason=length and no answer. Rejected; no retry, no output published. The adapter now disables thinking for this bounded editorial task and requests JSON output, per the supported Gemma model parameters. Actual corrected response is not yet tested.

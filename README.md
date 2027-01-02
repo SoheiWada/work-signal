@@ -1,4 +1,4 @@
-# WORK SIGNAL / Next — Intelligence Lab v0.8
+# WORK SIGNAL / Next — Intelligence Lab v0.9
 
 Information is everywhere. Intelligence is not.
 
@@ -167,3 +167,28 @@ related candidates; actual provider invocation rejects unchecked peer evidence.
 Release date basis is retained in CONNECT and editor packets, not mislabeled as
 confirmed publication time. CONNECT remains title-based and intentionally does not
 infer technical trends from opaque version strings. No AI or scheduled runs.
+
+
+## SIGNAL SCORE / TREND DETECTION (v0.9)
+The scoring stage assigns a transparent review priority (not probability or market
+impact): specific theme 0/20/30, current publisher-page evidence 10/30, explicit
+operational relevance 0/20, newly observed/changed event 0/6/10, distinct publisher
+theme overlap 0/5/10. A hold never outranks an eligible item for editorial preparation.
+Themes may be detected in a title or fresh checked excerpt separately; an opaque
+release title alone does not imply a trend. No independent corroboration is claimed.
+The read-only job produces signal-score.json, signal-score.html, trend.json, and a
+ranked report consumed by the existing simulation editor. No AI invocation.
+`trend-history.json` on the isolated public metadata branch contains only coverage
+dates, last observation timestamps, complete-sample flags, and a configuration digest.
+The writer recomputes it and memory.json before a single non-force commit; no
+additional write paths. Coverage uses Japan time, retaining 35 days in the active
+snapshot, excluding today from comparisons. A day qualifies only after all eight
+configured channels responded and no candidates were dropped by the global cap.
+Fourteen previous qualifying days are required before comparing adjacent seven-day
+samples. Count unique URLs first observed, categorized by latest retained title;
+only a rise of at least two to at least three URLs from at least two publishers
+flags a sampled increase. Even that is not sector-wide growth, forecast, causation,
+or continuous observation; each acquisition remains bounded. Partial source scans
+do not supply qualifying coverage. A registry/theme configuration change requires
+an explicit journal migration. No historical coverage was fabricated/backfilled.
+No cron, new cloud services, or publishing enabled. Older public Git commits remain.

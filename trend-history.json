@@ -1,5 +1,10 @@
 {
   "configuration": "1d321b4eb477f1898cbd7101b0603ff1ef57597a8b0165c9fb0014600bf7fc02",
-  "days": {},
+  "days": {
+    "2027-01-03": {
+      "complete": true,
+      "last_observed": "2027-01-02T16:37:14.723552+00:00"
+    }
+  },
   "schema": 1
 }

@@ -3,12 +3,12 @@
   "provider": "balldontlie",
   "season": 2026,
   "throughDate": "2027-01-01",
-  "fetchedAt": "2027-01-01T18:19:10.270Z",
-  "lastAttemptAt": "2027-01-01T18:19:10.270Z",
+  "fetchedAt": "2027-01-02T02:44:10.016Z",
+  "lastAttemptAt": "2027-01-02T02:44:10.016Z",
   "refreshState": "ok",
   "paginationComplete": true,
   "standingsAvailable": true,
-  "countedGames": 505,
+  "countedGames": 506,
   "standingsReason": null,
   "teams": [
     {
@@ -197,7 +197,7 @@
       "code": "SAS",
       "name": "San Antonio Spurs",
       "conference": "West",
-      "wins": 30,
+      "wins": 31,
       "losses": 6
     },
     {
@@ -219,10 +219,22 @@
       "name": "Washington Wizards",
       "conference": "East",
       "wins": 12,
-      "losses": 22
+      "losses": 23
     }
   ],
   "sets": [
+    [
+      {
+        "id": "21718407",
+        "date": "2027-01-01",
+        "home": "WAS",
+        "away": "SAS",
+        "homeScore": 101,
+        "awayScore": 120,
+        "competition": "regular",
+        "countsForStandings": true
+      }
+    ],
     [
       {
         "id": "21718406",
@@ -711,58 +723,6 @@
         "away": "POR",
         "homeScore": 123,
         "awayScore": 113,
-        "competition": "regular",
-        "countsForStandings": true
-      }
-    ],
-    [
-      {
-        "id": "21717868",
-        "date": "2026-12-25",
-        "home": "GSW",
-        "away": "DEN",
-        "homeScore": 108,
-        "awayScore": 116,
-        "competition": "regular",
-        "countsForStandings": true
-      },
-      {
-        "id": "21717867",
-        "date": "2026-12-25",
-        "home": "MIN",
-        "away": "OKC",
-        "homeScore": 107,
-        "awayScore": 114,
-        "competition": "regular",
-        "countsForStandings": true
-      },
-      {
-        "id": "21717866",
-        "date": "2026-12-25",
-        "home": "LAL",
-        "away": "PHI",
-        "homeScore": 104,
-        "awayScore": 126,
-        "competition": "regular",
-        "countsForStandings": true
-      },
-      {
-        "id": "21717865",
-        "date": "2026-12-25",
-        "home": "BOS",
-        "away": "MIA",
-        "homeScore": 131,
-        "awayScore": 85,
-        "competition": "regular",
-        "countsForStandings": true
-      },
-      {
-        "id": "21717864",
-        "date": "2026-12-25",
-        "home": "NYK",
-        "away": "SAS",
-        "homeScore": 91,
-        "awayScore": 93,
         "competition": "regular",
         "countsForStandings": true
       }

@@ -79,7 +79,7 @@ def evaluate(items,now,seen):
     candidates=[]; urls=set(); titles=set()
     for item in sorted(items,key=lambda x:x["published"],reverse=True):
         url=item["url"]; key=hashlib.sha256(url.encode()).hexdigest()[:20]
-        title=re.sub(r"[^\w]","",item["title"].casefold())
+        title=(item["source"],re.sub(r"[^\w]","",item["title"].casefold()))
         if key in seen or url in urls or title in titles: continue
         urls.add(url); titles.add(title)
         topics=[k for k,v in TOPICS.items() if re.search(v,item["title"]+" "+item["description"],re.I)]

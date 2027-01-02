@@ -1,4 +1,4 @@
-# WORK SIGNAL / Next — Intelligence Lab v0.3
+# WORK SIGNAL / Next — Intelligence Lab v0.4
 
 Information is everywhere. Intelligence is not.
 
@@ -20,11 +20,11 @@ Live is a bounded probe, not a publisher. Only configured HTTPS publisher feeds,
 
 ## Architecture / stage
 - DETECT: RSS and Atom from explicit allowlist.
-- CONNECT: topic tags, deduplication, candidate prioritization; topic-related evidence bundles, not independent corroboration; event graph not implemented.
+- CONNECT: topic tags, deduplication, candidate prioritization; topic-linked evidence bundles and deterministic relationship graph; no independent corroboration.
 - ANALYZE: editorial questions, routing and review-only structured AI adapter. A one-off manual connector trial reached the provider but returned no complete draft; scheduled inference remains disabled.
 - VERIFY: date, URL, XML, source metadata checks. No independent corroboration yet.
 - ANTICIPATE: conditional forecasts are accepted only as unverified hypotheses linked to evidence.
-- EVOLVE: basic seen-item persistence; no autonomous model updates.
+- EVOLVE: bounded version-aware memory and pending/draft-ready queue. No autonomous model updates.
 - No AI API calls in CI; no publication; no scheduled runs; no new Cloudflare resources. CI artifact only, two-day retention.
 - CI runs only on public-repo next-lab ref with least permissions; no secrets.
 
@@ -35,7 +35,8 @@ Verify Cloudflare account is truly on Workers Free (not Paid or prepaid AI Gatew
 ```sh
 python3 editor.py --mode simulate --report demo/report.json --out demo
 python3 source_check.py --report live/report.json --out live/enriched.json
-python3 editor.py --mode prepare --report live/enriched.json --out live
+python3 signal_memory.py --report live/enriched.json --state live/memory.json --out live
+python3 editor.py --mode prepare --report live/enriched.json --memory-state live/memory.json --out live
 ```
 Open editor.html for review. Simulation is deterministic and is not AI. Prepare creates review-only
 model input packets (publisher title, short feed excerpt, related topic leads and questions).
@@ -50,7 +51,7 @@ then set WS_AI_ENABLE=1, WS_CF_FREE_PLAN_ATTESTED_UTC=YYYY-MM-DD,
 WS_CF_FREE_PLAN_ATTESTED_ACCOUNT (same account ID as CLOUDFLARE_ACCOUNT_ID),
 CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN (scoped to Workers AI) through secure local
 environment and run editor.py --mode cloudflare --report live/enriched.json --out live
---ledger /persistent/private/path/budget.json. Never store credentials or ledger on GitHub.
+--ledger /persistent/private/path/budget.json --memory-state /persistent/private/path/memory.json. Never store credentials or ledger on GitHub.
 The manual flag is an attestation, not an API verification. No fallback or retries. Explicitly blocked under GitHub Actions. The test
 limit is at most ONE attempt per UTC day on the same persistent host and journal (including
 failed calls), max output 600 tokens. It does not count account-wide Neurons. Do not enable
@@ -65,3 +66,20 @@ We store the retrieval timestamp, source URL and content hash, not the entire pu
 A successful check proves the primary page was reachable and metadata matched, not that
 a claim is true. A failed check is a hold. Live AI inference now refuses a candidate without
 a checked primary page. Related publisher leads are never labeled as corroboration.
+
+## Signal memory (v0.4)
+Use the same persistent path for each run. Do not pass the older engine --state flag when
+using this new ledger: that flag filters observations before revision detection.
+The memory compares normalized feed title and short excerpt, and tracks the checked
+page excerpt independently. Retrieval timestamps, raw page hash and score changes
+alone are not new events. It retains up to 1,200 metadata entries for 90 days, with
+explicit capacity failure instead of silently evicting active state.
+A transient page failure retains the historical fingerprint, but holds live analysis.
+New or changed signals remain PENDING until a real provider response passes validation.
+Only the actual live adapter path may acknowledge a draft; simulations do not.
+DRAFT_READY means completed review draft, not approved for publication.
+Topic and title overlap links never claim independent corroboration.
+CI runs an intentional replay twice to verify new -> unchanged and stores a two-day
+artifact with memory.html. CI has read-only repository permissions, so the test ledger
+does not persist across CI runs. Persistent cloud/CI storage and scheduling have not
+been enabled.

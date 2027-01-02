@@ -68,7 +68,7 @@ def evidence(item, index, now):
             "url":page["url"] if matched else item["url"],"published":published.isoformat(),"scope":scope,
             "excerpt":excerpt,"page_digest":page.get("sha256") if matched else None}
 
-def prepare(report, now=None):
+def prepare(report, now=None, memory=None):
     now=now or dt.datetime.now(dt.timezone.utc)
     if report.get("schema")!=1 or report.get("mode") not in {"live","demo"}:
         raise ValueError("invalid report")
@@ -79,7 +79,11 @@ def prepare(report, now=None):
     if not isinstance(candidates,list) or len(candidates)>12:
         raise ValueError("invalid candidate count")
     jobs=[]
-    for main in candidates[:MAX_JOBS]:
+    if memory is not None:
+        from signal_memory import pending_ids
+        pending=pending_ids(report,memory,now)
+    else: pending={c["id"] for c in candidates}
+    for main in [c for c in candidates if c["id"] in pending][:MAX_JOBS]:
         eid=main.get("id")
         if not isinstance(eid,str) or not re.fullmatch(r"[a-f0-9]{20}",eid):
             raise ValueError("invalid candidate id")
@@ -233,12 +237,14 @@ def main():
     parser.add_argument("--out",required=True,type=Path)
     parser.add_argument("--mode",choices=["prepare","simulate","cloudflare"],required=True)
     parser.add_argument("--ledger",type=Path)
+    parser.add_argument("--memory-state",type=Path)
     args=parser.parse_args()
     report=json.loads(args.report.read_text())
-    jobs=prepare(report)
+    memory=json.loads(args.memory_state.read_text()) if args.memory_state else None
+    jobs=prepare(report,memory=memory)
     atomic(args.out/"editor-requests.json",json.dumps(jobs,ensure_ascii=False,indent=2))
     if args.mode=="prepare": print("Prepared",len(jobs),"review-only jobs; AI calls: 0"); return
-    if args.mode=="cloudflare" and not args.ledger: parser.error("--ledger is required")
+    if args.mode=="cloudflare" and (not args.ledger or not args.memory_state): parser.error("--ledger and --memory-state are required")
     drafts=[]
     for job in (jobs[:1] if args.mode=="cloudflare" else jobs):
         draft=(cloudflare(job,args.ledger) if args.mode=="cloudflare"
@@ -246,6 +252,10 @@ def main():
         drafts.append(draft)
     atomic(args.out/"editor-drafts.json",json.dumps(drafts,ensure_ascii=False,indent=2))
     atomic(args.out/"editor.html",render(drafts,report["mode"]))
+    if args.mode=="cloudflare" and drafts:
+        from signal_memory import acknowledge_valid_draft
+        memory=acknowledge_valid_draft(memory,report,jobs[0],drafts[0])
+        atomic(args.memory_state,json.dumps(memory,ensure_ascii=False,indent=2))
     print("Review-only drafts:",len(drafts),"; Published: 0")
 if __name__=="__main__":
     try: main()

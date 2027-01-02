@@ -51,9 +51,22 @@ def evidence(item, index, now):
     published=timestamp(item.get("published",""))
     if not published or published>now+dt.timedelta(minutes=10) or now-published>dt.timedelta(days=14):
         raise ValueError("stale or invalid evidence")
+    page=item.get("page_evidence",{})
+    matched=page.get("status")=="PAGE_TITLE_AND_EXCERPT_MATCH"
+    if matched:
+        checked=timestamp(page.get("checked_at",""))
+        if not checked or checked>now+dt.timedelta(minutes=10) or now-checked>dt.timedelta(hours=24):
+            raise ValueError("stale primary page evidence")
+        if not valid_url(page.get("url",""),source["hosts"]) or not re.fullmatch(r"[0-9a-f]{64}",page.get("sha256","")):
+            raise ValueError("invalid primary page reference")
+        excerpt=controlled_text(page.get("excerpt"),120)
+        scope="publisher page matched; excerpt only"
+    else:
+        excerpt=controlled_text(item["evidence_excerpt"],120) if item.get("evidence_excerpt") and not re.search(r"https?://|www\.|<|>",item["evidence_excerpt"],re.I) else ""
+        scope="feed metadata only"
     return {"id":"E"+str(index),"publisher":source["name"],"title":title,
-            "url":item["url"],"published":published.isoformat(),"scope":"feed metadata only",
-            "excerpt":controlled_text(item["evidence_excerpt"],120) if item.get("evidence_excerpt") and not re.search(r"https?://|www\.|<|>",item["evidence_excerpt"],re.I) else ""}
+            "url":page["url"] if matched else item["url"],"published":published.isoformat(),"scope":scope,
+            "excerpt":excerpt,"page_digest":page.get("sha256") if matched else None}
 
 def prepare(report, now=None):
     now=now or dt.datetime.now(dt.timezone.utc)
@@ -130,7 +143,7 @@ def validate(packet, raw, provider):
             "provider":provider,"input_digest":packet["input_digest"],
             "status":"REVIEW_REQUIRED","publication_allowed":False,
             "verification":"SCHEMA_AND_ANCHOR_ONLY_NOT_SEMANTIC_VERIFICATION",
-            "facts":[{"publisher":e["publisher"],"reported_title":e["title"],"source_url":e["url"],"published":e["published"],"evidence_id":e["id"]} for e in packet["evidence"]],
+            "facts":[{"publisher":e["publisher"],"reported_title":e["title"],"source_url":e["url"],"published":e["published"],"evidence_id":e["id"],"scope":e["scope"],"page_digest":e["page_digest"]} for e in packet["evidence"]],
             "analysis":result}
 
 def simulate(packet):
@@ -165,6 +178,8 @@ def envelope(packet, env, now):
     # cannot prove billing state, so never automate this in CI or cron.
     if packet["mode"]!="live" or env.get("WS_AI_ENABLE")!="1" or env.get("GITHUB_ACTIONS")=="true":
         raise ValueError("live AI disabled")
+    if packet["evidence"][0].get("scope")!="publisher page matched; excerpt only":
+        raise ValueError("primary source page not checked; hold live inference")
     if env.get("WS_CF_FREE_PLAN_ATTESTED_UTC")!=now.astimezone(dt.timezone.utc).date().isoformat():
         raise ValueError("verify Workers Free account today before any API call")
     account=env.get("CLOUDFLARE_ACCOUNT_ID","")
@@ -206,7 +221,7 @@ def render(drafts,mode):
         for x in d["facts"]:
             title=e(x["reported_title"])
             link=title if mode=="demo" else f'<a href="{e(x["source_url"])}" rel="noopener noreferrer">{title}</a>'
-            facts.append(f'<li>{e(x["evidence_id"])}: {e(x["publisher"])} — {link}</li>')
+            facts.append(f'<li>{e(x["evidence_id"])}: {e(x["publisher"])} — {link} <small>{e(x["scope"])}</small></li>')
         def section(key,label):
             return f"<h3>{label}</h3><ul>"+''.join(f'<li>{e(x["text"])} <small>{e(", ".join(x["evidence_ids"]))}</small></li>' for x in a[key])+"</ul>" if a[key] else ""
         parts.append(f'<article><small>{e(d["provider"])} · 要レビュー</small><h2>{e(d["facts"][0]["reported_title"])}</h2><h3>一次情報の記録</h3><ul>{"".join(facts)}</ul>{section("significance","重要性：解釈")}{section("connections","関連性：仮説")}{section("forecast","今後の可能性：条件付き仮説")}<h3>検証すべきこと</h3><ul>{"".join("<li>"+e(q)+"</li>" for q in a["questions"])}</ul></article>')

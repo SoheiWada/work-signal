@@ -19,7 +19,7 @@ class EditorTest(unittest.TestCase):
         self.job=editor.prepare(self.report,now=NOW)[0]
     def live_job(self):
         # Synthetic data never leaves test process. Only exercise mocked transport.
-        job=dict(self.job,mode="live");job["input_digest"]=editor.digest(job);return job
+        job=json.loads(json.dumps(self.job));job["mode"]="live";job["evidence"][0]["scope"]="publisher page matched; excerpt only";job["evidence"][0]["page_digest"]="a"*64;job["input_digest"]=editor.digest(job);return job
     def change(self,fn):
         body=json.loads(editor.simulate(self.job));fn(body)
         return json.dumps(body,ensure_ascii=False)
@@ -57,6 +57,12 @@ class EditorTest(unittest.TestCase):
         for job,env in [(self.job,ENV),(self.live_job(),{}),(self.live_job(),dict(ENV,WS_CF_FREE_PLAN_ATTESTED_UTC="2027-01-02")),(self.live_job(),dict(ENV,WS_CF_FREE_PLAN_ATTESTED_ACCOUNT="other")),(self.live_job(),dict(ENV,GITHUB_ACTIONS="true"))]:
             with self.assertRaises(ValueError): editor.cloudflare(job,self.p/"ledger.json",env,now=NOW,transport=transport)
         transport.assert_not_called();self.assertFalse((self.p/"ledger.json").exists())
+    def test_live_without_primary_page_held(self):
+        job=dict(self.job,mode="live")
+        transport=Mock()
+        with self.assertRaisesRegex(ValueError,"primary source page"):
+            editor.cloudflare(job,self.p/"ledger.json",ENV,NOW,transport)
+        transport.assert_not_called()
     def test_valid_mock_transport_one_call_only(self):
         job=self.live_job()
         fixture={"success":True,"result":{"choices":[{"finish_reason":"stop","message":{"content":editor.simulate(job)}}]}}

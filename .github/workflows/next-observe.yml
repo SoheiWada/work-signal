@@ -1,0 +1,109 @@
+name: WORK SIGNAL Next / daily observation
+on:
+  schedule:
+    - cron: '17 22 * * *' # 07:17 JST daily
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/next-observe.yml']
+permissions:
+  contents: read
+concurrency:
+  group: next-lab
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      base: ${{ steps.base.outputs.sha }}
+      healthy: ${{ steps.live.outputs.healthy }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 54c3c061e41a25c1f66f98d273aa31c3e64aa591
+          path: lab
+          persist-credentials: false
+      - name: Test pinned observation engine (no network or AI)
+        working-directory: lab
+        run: |
+          python3 -m unittest discover -s tests -v
+      - uses: actions/checkout@v6
+        with:
+          ref: next-lab-memory
+          path: ledger
+          persist-credentials: false
+      - name: Record baseline
+        id: base
+        run: |
+          git -C ledger rev-parse HEAD | sed 's/^/sha=/' >> "$GITHUB_OUTPUT"
+          test -f ledger/memory.json
+          test -f ledger/trend-history.json
+      - name: Probe official feeds and restore durable memory (read-only)
+        id: live
+        run: |
+          python3 lab/engine.py --mode live --out live
+          python3 lab/synthesis.py --core live/report.json --out live
+          python3 lab/source_check.py --report live/integrated.json --out live/enriched.json
+          cp ledger/memory.json live/memory.json
+          python3 lab/signal_memory.py --report live/enriched.json --state live/memory.json --out live
+          python3 lab/durable_memory.py --report live/enriched.json --state ledger/memory.json --expected live/memory.json --out live/verified-memory.json
+          python3 lab/trend_history.py --report live/enriched.json --baseline ledger/memory.json --history ledger/trend-history.json --out live
+          python3 lab/impact.py --report live/enriched.json --baseline ledger/memory.json --out live
+          python3 lab/anticipate.py --report live/enriched.json --baseline ledger/memory.json --history ledger/trend-history.json --out live
+          python3 lab/connect.py --report live/enriched.json --baseline ledger/memory.json --out live
+          echo 'healthy=true' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: daily-observation
+          path: live/
+          retention-days: 2
+      - uses: actions/upload-artifact@v7
+        if: steps.live.outputs.healthy == 'true'
+        with:
+          name: memory-transaction
+          path: |
+            live/enriched.json
+            live/verified-memory.json
+            live/trend-history.json
+          if-no-files-found: error
+          retention-days: 1
+  persist:
+    needs: validate
+    if: github.event.repository.private == false && github.ref == 'refs/heads/main' && needs.validate.outputs.healthy == 'true'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 54c3c061e41a25c1f66f98d273aa31c3e64aa591
+          path: lab
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: next-lab-memory
+          path: ledger
+          persist-credentials: true
+      - uses: actions/download-artifact@v5
+        with:
+          name: memory-transaction
+          path: transaction
+      - name: Verify and commit only the public metadata snapshot
+        env:
+          EXPECTED: ${{ needs.validate.outputs.base }}
+        run: |
+          test "$(git -C ledger rev-parse HEAD)" = "$EXPECTED"
+          python3 lab/trend_history.py --report transaction/enriched.json --baseline ledger/memory.json --history ledger/trend-history.json --expected transaction/trend-history.json --out transaction/recomputed
+          python3 lab/durable_memory.py --report transaction/enriched.json --state ledger/memory.json --expected transaction/verified-memory.json --out ledger/memory.json
+          cp transaction/recomputed/trend-history.json ledger/trend-history.json
+          git -C ledger config user.name 'github-actions[bot]'
+          git -C ledger config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C ledger add -- memory.json trend-history.json
+          if git -C ledger diff --cached --quiet; then exit 0; fi
+          test -z "$(git -C ledger diff --cached --name-only | grep -v -Ex 'memory[.]json|trend-history[.]json' || true)"
+          git -C ledger commit -m "Update daily WORK SIGNAL observation memory and coverage"
+          git -C ledger push origin HEAD:refs/heads/next-lab-memory

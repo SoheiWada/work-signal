@@ -1,10 +1,6 @@
 name: Deploy NBA snapshot only
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/nba-pages.yml'
 permissions:
   contents: read
   actions: read
@@ -13,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: github.ref == 'refs/heads/main'
+    if: ${{ false }} # Paused by owner
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
@@ -90,7 +86,7 @@ jobs:
           path: _site
           retention-days: 7
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: ${{ false }} # Paused by owner
     needs: build
     runs-on: ubuntu-latest
     permissions:

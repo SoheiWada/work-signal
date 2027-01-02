@@ -1,0 +1,7 @@
+[
+  {"name":"OpenAI","channel":"Official News","feed":"https://openai.com/news/rss.xml","host":"openai.com","article_pattern":"/index/[a-zA-Z0-9._-]+/?","category":"AI research and products","kind":"rss"},
+  {"name":"Anthropic","channel":"Claude Code releases","feed":"https://github.com/anthropics/claude-code/releases.atom","host":"github.com","article_pattern":"/anthropics/claude-code/releases/tag/[A-Za-z0-9._-]+/?","category":"Developer agents","kind":"release_atom"},
+  {"name":"Google","channel":"Gemini CLI releases","feed":"https://github.com/google-gemini/gemini-cli/releases.atom","host":"github.com","article_pattern":"/google-gemini/gemini-cli/releases/tag/v?[0-9]+\\.[0-9]+\\.[0-9]+/?","category":"Developer agents","kind":"release_atom"},
+  {"name":"Microsoft","channel":"Agent Framework releases","feed":"https://github.com/microsoft/agent-framework/releases.atom","host":"github.com","article_pattern":"/microsoft/agent-framework/releases/tag/[A-Za-z0-9._-]+/?","category":"Agent runtime","kind":"release_atom"},
+  {"name":"Hugging Face","channel":"Main editorial blog (including guest authors)","feed":"https://huggingface.co/blog/feed.xml","host":"huggingface.co","article_pattern":"/blog/[A-Za-z0-9._-]+/?","category":"Open models and tooling","kind":"rss"}
+]

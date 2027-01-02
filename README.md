@@ -1,4 +1,4 @@
-# WORK SIGNAL / Next — Intelligence Lab v0.6
+# WORK SIGNAL / Next — Intelligence Lab v0.7
 
 Information is everywhere. Intelligence is not.
 
@@ -116,3 +116,28 @@ published items or prove growth; repeat scans do not add observations, and histo
 publishers cannot upgrade present-day evidence. Demo results are labeled and cannot
 qualify as live leads. A degraded scan fails closed. No AI, new state schema, new cloud
 resources, scheduling or publishing is enabled by this feature.
+
+
+## OBSERVATORY / source trials (v0.7)
+```sh
+python3 observatory.py --out observatory
+```
+Five probationary channels are configured separately from the three-source core:
+OpenAI News RSS, Anthropic Claude Code releases, Google Gemini CLI releases,
+Microsoft Agent Framework releases, and Hugging Face main editorial blog RSS.
+Release channels are product-specific, not full corporate news coverage.
+Hugging Face may host guest authors; author identity is not inferred from domain.
+Nested community-blog paths are excluded. Exact allowlisted host and article-path
+patterns prevent another GitHub repository from being attributed to a publisher.
+RSS link or explicit permalink GUID and Atom alternate links are supported;
+release updates without a published timestamp are labeled UPDATED. Recognizable
+unstable release tags are excluded, and Gemini CLI accepts stable-version tags only.
+One bounded request per channel (8-second socket timeout, 8 MB response cap, no
+redirects, no retry), at most 40 entries inspected and 2 candidates per channel.
+No eligible item is different from a failed or malformed feed. Per-channel failures
+are HOLD, not an interruption of the core scan. An independent read-only CI job
+produces observatory.json and observatory.html in a two-day trial artifact.
+No trial result enters core durable memory, CONNECT, or the editor until deliberate
+promotion after observed successful retrieval and validation. Current coverage
+is a sample, not a comprehensive industry news feed. No scheduling, publication,
+new service or AI call has been enabled.

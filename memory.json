@@ -4,7 +4,7 @@
       "feed_version": "3dbd0822888c2ca7dac40210bf1d092ff1d41e4c7cc9a28256f78e50046cca2a",
       "first_seen": "2027-01-02T16:14:07.529165+00:00",
       "id": "73cfd9bd3408e35a7a39",
-      "last_seen": "2027-01-02T16:20:10.806939+00:00",
+      "last_seen": "2027-01-02T16:25:06.709777+00:00",
       "page_version": "837dd02b7ebfa2e6b172e30b0174efcda41402d28b38c2e216241f125d0d492d",
       "source": "Cloudflare",
       "status": "PENDING",
@@ -18,7 +18,7 @@
       "feed_version": "8af6dd50da4ec1b199bea9676d10f0e758df527be8ad4dee9a7df86bdff8235b",
       "first_seen": "2027-01-02T16:14:07.529165+00:00",
       "id": "b7b8145ad21e8d82c538",
-      "last_seen": "2027-01-02T16:20:10.806939+00:00",
+      "last_seen": "2027-01-02T16:25:06.709777+00:00",
       "page_version": "8af6dd50da4ec1b199bea9676d10f0e758df527be8ad4dee9a7df86bdff8235b",
       "source": "GitHub",
       "status": "PENDING",
@@ -32,7 +32,7 @@
       "feed_version": "46b7679c4a2a740c2dcbd3544b7192937b100bc0f553fdbe0736bb3d2142de14",
       "first_seen": "2027-01-02T16:14:07.529165+00:00",
       "id": "dd9edaaf9449f4f98269",
-      "last_seen": "2027-01-02T16:20:10.806939+00:00",
+      "last_seen": "2027-01-02T16:25:06.709777+00:00",
       "page_version": "46b7679c4a2a740c2dcbd3544b7192937b100bc0f553fdbe0736bb3d2142de14",
       "source": "GitHub",
       "status": "PENDING",
@@ -43,7 +43,7 @@
       "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains"
     }
   },
-  "last_observed": "2027-01-02T16:20:10.806939+00:00",
+  "last_observed": "2027-01-02T16:25:06.709777+00:00",
   "mode": "live",
   "schema": 1
 }

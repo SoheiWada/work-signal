@@ -22,6 +22,7 @@ concurrency:
 
 jobs:
   validate-site:
+    if: ${{ false }} # Owner paused legacy website refresh
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -60,6 +61,7 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_nba_assets.py'
           python3 -m unittest discover -s tests -p 'test_social_asset_design.py'
   build:
+    if: ${{ false }} # Owner paused legacy website refresh
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -134,7 +136,7 @@ jobs:
         with:
           path: _site
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: ${{ false }} # Owner paused legacy website deployment
     needs: [build, validate-site]
     runs-on: ubuntu-latest
     permissions:

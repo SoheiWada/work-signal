@@ -39,6 +39,7 @@ jobs:
           git -C ledger rev-parse HEAD | sed 's/^/sha=/' >> "$GITHUB_OUTPUT"
           test -f ledger/memory.json
           test -f ledger/trend-history.json
+          test -f ledger/learning-history.json
       - name: Probe official feeds and restore durable memory (read-only)
         id: live
         run: |
@@ -49,6 +50,7 @@ jobs:
           python3 signal_memory.py --report live/enriched.json --state live/memory.json --out live
           python3 durable_memory.py --report live/enriched.json --state ledger/memory.json --expected live/memory.json --out live/verified-memory.json
           python3 trend_history.py --report live/enriched.json --baseline ledger/memory.json --history ledger/trend-history.json --out live
+          python3 learning.py --report live/enriched.json --baseline ledger/memory.json --history ledger/learning-history.json --out live
           python3 impact.py --report live/enriched.json --baseline ledger/memory.json --out live
           python3 anticipate.py --report live/enriched.json --baseline ledger/memory.json --history ledger/trend-history.json --out live
           python3 editor.py --mode simulate --report live/impact-ranked.json --memory-state live/memory.json --out live
@@ -70,6 +72,7 @@ jobs:
             live/enriched.json
             live/verified-memory.json
             live/trend-history.json
+            live/learning-history.json
           if-no-files-found: error
           retention-days: 1
   persist:
@@ -99,12 +102,14 @@ jobs:
         run: |
           test "$(git -C ledger rev-parse HEAD)" = "$EXPECTED"
           python3 lab/trend_history.py --report transaction/enriched.json --baseline ledger/memory.json --history ledger/trend-history.json --expected transaction/trend-history.json --out transaction/recomputed
+          python3 lab/learning.py --report transaction/enriched.json --baseline ledger/memory.json --history ledger/learning-history.json --expected transaction/learning-history.json --out transaction/recomputed
           python3 lab/durable_memory.py --report transaction/enriched.json --state ledger/memory.json --expected transaction/verified-memory.json --out ledger/memory.json
           cp transaction/recomputed/trend-history.json ledger/trend-history.json
+          cp transaction/recomputed/learning-history.json ledger/learning-history.json
           git -C ledger config user.name 'github-actions[bot]'
           git -C ledger config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git -C ledger add -- memory.json trend-history.json
+          git -C ledger add -- memory.json trend-history.json learning-history.json
           if git -C ledger diff --cached --quiet; then exit 0; fi
-          test -z "$(git -C ledger diff --cached --name-only | grep -v -Ex 'memory[.]json|trend-history[.]json' || true)"
+          test -z "$(git -C ledger diff --cached --name-only | grep -v -Ex 'memory[.]json|trend-history[.]json|learning-history[.]json' || true)"
           git -C ledger commit -m "Update isolated WORK SIGNAL observation memory and coverage"
           git -C ledger push origin HEAD:refs/heads/next-lab-memory

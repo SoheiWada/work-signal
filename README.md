@@ -240,3 +240,23 @@ actual adoption, a causal relationship, or future outcomes.
 anticipate.json/html are read-only review artifacts. No scenario is automatically
 inserted into model packets or published. No new durable schema or trend
 configuration change, no AI, no new cloud resources or scheduling.
+
+## AUTONOMY / LEARNING LEDGER (v0.12–0.13)
+The default branch schedule triggers the pinned lab engine at 07:17 JST daily.
+The legacy website and NBA workflows are paused; no AI invocation or publication.
+The isolated memory branch now includes learning-history.json, initialized
+explicitly with an empty journal and no fabricated past samples. Each JST day's
+first complete bounded sample freezes its source-health states and the candidate
+IDs, publisher identities and title themes of URLs first observed on that day.
+Partial samples can be replaced by a complete one; later complete runs never
+rewrite the frozen classification or count a repeated URL again. Missing days
+are not zero observations. The 35-day ledger contains no page text or secrets.
+learning.json reports 14 prior days' completeness, missing and partial days,
+per-source response-day counts and adjacent 7-day sampled novelty comparisons.
+Only 14 complete prior days permit increase/decrease thresholds; at least
+three unique URLs in the larger window, a difference of two and two publishers
+are required. This is deterministic historical evidence, not model training,
+independent corroboration, or sector-wide trends. Existing scenario gates are
+unchanged pending real coverage. Both workflows recompute the new ledger with
+the original baseline and verify expected output before a non-force atomic
+commit of the three metadata files. No new cloud resource.
